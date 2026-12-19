@@ -202,7 +202,7 @@ const CHS=[['L11','L10','L9'],['B1','B2','B3'],['M1','M2','M3']],CH=CHS.flat(),C
 const cc=id=>chT&&CC[id]?CC[id]:'';
 let AC=null;
 function beep(){try{if(!AC)return;const o=AC.createOscillator(),g=AC.createGain();o.type='square';o.frequency.value=1000;g.gain.setValueAtTime(.0001,AC.currentTime);g.gain.exponentialRampToValueAtTime(.25,AC.currentTime+.02);g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+.25);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+.3);}catch(e){}}let chT=null,chI=0;
-function chase(go){clearInterval(chT);chT=null;if(!go)return;chI=0;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume();}catch(e){}const step=()=>{const i=chI++%3;S.on=S.on.filter(x=>!CH.includes(x)&&!FL.includes(x));S.on.push(...FL);for(const c of CHS)S.on.push(c[i]);if(i===0)beep();render();};chT=setInterval(step,600);}
+function chase(go){clearInterval(chT);chT=null;if(!go)return;chI=0;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume();}catch(e){}const step=()=>{const i=chI++%3;S.on=S.on.filter(x=>!CH.includes(x)&&!FL.includes(x));S.on.push(...FL);for(const c of CHS)S.on.push(c[i]);if(i===0)beep();render();};chT=setInterval(step,500);}
 
 function draw(){
  const svg=document.getElementById('plan');
