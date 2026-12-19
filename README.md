@@ -22,7 +22,12 @@ That's why I created a wearable. Assistant One is here to help with your living 
 - **Hands-free.** You talk to it by voice while your hands stay on the job.
 - **Modular.** The core is hardwired. Power, Bluetooth and mobile internet are swappable modules with safe, interlocking plugs.
 - **Powered for the field.** A power bank lives in its tech bag, wired with custom lime green cables.
-- **Private by design.** Safety and network security are the number one priority.
+- **Private by design.** Built with security and safety at its core.
+
+## Our priorities
+
+1. **Internet security.** Your network and your data come first.
+2. **Human health.** Your well-being and safety come right after.
 
 ## How it works
 
