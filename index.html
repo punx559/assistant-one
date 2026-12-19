@@ -46,6 +46,9 @@ li{margin:4px 0}
 @keyframes march{to{stroke-dashoffset:-4}}
 .route{animation:march 1s linear infinite}
 @media(prefers-reduced-motion:reduce){.route{animation:none}.sw::after{transition:none}}
+.help{background:#c0392b!important;color:#fff!important;font-weight:800;letter-spacing:.08em}
+.listen.on{background:#3da5ff!important;color:#06121c!important}
+.helpnote{max-width:1300px;margin:0 auto;padding:0 20px 8px;font-size:.85em;opacity:.8}
 </style>
 </head>
 <body>
@@ -56,7 +59,10 @@ li{margin:4px 0}
 <div class="modes" role="tablist">
 <button id="mLight" role="tab">Lighting plan</button>
 <button id="mEscape" role="tab">Escape routes</button>
+<button id="helpBtn" class="help">HELP</button>
+<button id="listenBtn" class="listen">Listen for "help": off</button>
 </div>
+<p class="helpnote">Press HELP, or turn on listening and say "help". Assistant One answers: "Calmly follow the green. Go to the blue."</p>
 <main>
 <div class="map"><svg id="plan" viewBox="-1 -3 42 60" aria-label="Floor plan"></svg></div>
 <div class="side" id="side"></div>
@@ -253,7 +259,7 @@ function draw(){
   h+=paw(FRONT[0]+2.2,Y(FRONT[1])+1.45)+`<text x="${FRONT[0]+3.2}" y="${Y(FRONT[1])+1.8}" font-size=".9" fill="#a8e61d">Blu safety point</text>`;
   h+=paw(REAR[0]+12.2,Y(REAR[1])+.2)+`<text x="${REAR[0]+13.2}" y="${Y(REAR[1])+.6}" font-size=".9" fill="#a8e61d">Blu safety point</text>`;
   for(const [p,t] of [[FRONT,'Street meet-up'],[REAR,'Rear meet-up']])
-   {const L=false;h+=`<circle cx="${p[0]}" cy="${Y(p[1])}" r="1" fill="#a8e61d"/><text x="${p[0]+(L?-1.6:1.6)}" y="${Y(p[1])+.4}" font-size="1.05" font-weight="700" fill="#a8e61d" text-anchor="${L?'end':'start'}">${t}</text>`;}
+   {const L=false;h+=`<circle cx="${p[0]}" cy="${Y(p[1])}" r="1.1" fill="#3da5ff" stroke="#bfe3ff" stroke-width=".2"/><text x="${p[0]+(L?-1.6:1.6)}" y="${Y(p[1])+.4}" font-size="1.05" font-weight="700" fill="#3da5ff" text-anchor="${L?'end':'start'}">${t}</text>`;}
  }
  svg.innerHTML=h;
 }
@@ -283,6 +289,8 @@ function toggle(id){S.on=S.on.includes(id)?S.on.filter(x=>x!==id):[...S.on,id];r
 
 document.addEventListener('click',e=>{
  const t=e.target.closest('[data-light],[data-scene],[data-pick],[data-all],[data-room],#mLight,#mEscape,#copy');if(!t)return;
+ if(t.id==='helpBtn'){return helpNow();}
+ if(t.id==='listenBtn'){return toggleListen(t);}
  if(t.id==='mLight'){S.mode='light';return render();}
  if(t.id==='mEscape'){S.mode='escape';return render();}
  if(t.id==='copy'){const data={name:'Assistant One home escape plan',units:'feet',rooms,doors,windows,lights,sensors,scenes,rules:rules.map(r=>({when:r[0],then:r[1]})),routes};
@@ -298,6 +306,17 @@ document.addEventListener('keydown',e=>{const t=e.target.closest?.('.lt');if(t&&
 const start=d=>{if(d&&d.mode)S=Object.assign(S,d);else S.on=[...scenes['Night path']];render();};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
+
+const HELP_MSG='Calmly follow the green. Go to the blue.';
+function sayHelp(){try{const u=new SpeechSynthesisUtterance(HELP_MSG);u.rate=.9;u.pitch=1;speechSynthesis.cancel();speechSynthesis.speak(u);const u2=new SpeechSynthesisUtterance(HELP_MSG);u2.rate=.9;speechSynthesis.speak(u2);}catch(e){}}
+function helpNow(){S.mode='light';S.on=[...scenes['Exit chase']];chase(true);render();sayHelp();}
+let REC=null,listening=false;
+function toggleListen(b){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){b.textContent='Voice listening not supported in this browser';return;}
+ if(listening){listening=false;try{REC&&REC.stop();}catch(e){}b.classList.remove('on');b.textContent='Listen for "help": off';return;}
+ REC=new SR();REC.continuous=true;REC.interimResults=true;REC.lang='en-US';
+ REC.onresult=ev=>{for(let i=ev.resultIndex;i<ev.results.length;i++){const w=ev.results[i][0].transcript.toLowerCase();if(/\b(help|ayuda)\b/.test(w)){helpNow();break;}}};
+ REC.onend=()=>{if(listening){try{REC.start();}catch(e){}}};
+ try{REC.start();listening=true;b.classList.add('on');b.textContent='Listen for "help": on';}catch(e){}}
 </script>
 </body>
 </html>
