@@ -204,7 +204,7 @@ const rules=[
 
 let S={mode:'light',on:[],room:'bed2',all:false};
 const FL=['L13','L14','L5','L6','L10'];
-const CHS=[['L11','L10','L9'],['B1','B2','B3'],['M1','M2','M3']],CH=CHS.flat(),CC={L11:'R',L10:'O',L9:'G',B1:'O',B2:'G',B3:'G',M1:'R',M2:'O',M3:'G',L13:'G',L14:'G',L5:'G',L6:'B'};
+const CHS=[['L11','L10','L9'],['B1','B2','B3'],['M1','M2','M3']],CH=CHS.flat(),CC={L11:'G',L10:'O',L9:'G',B1:'O',B2:'G',B3:'G',M1:'R',M2:'O',M3:'G',L13:'G',L14:'G',L5:'G',L6:'B'};
 const cc=id=>chT&&CC[id]?CC[id]:'';
 let AC=null;
 function beep(){try{if(!AC)return;const o=AC.createOscillator(),g=AC.createGain();o.type='square';o.frequency.value=1000;g.gain.setValueAtTime(.0001,AC.currentTime);g.gain.exponentialRampToValueAtTime(.25,AC.currentTime+.02);g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+.25);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+.3);}catch(e){}}let chT=null,chI=0;
