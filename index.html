@@ -60,9 +60,9 @@ li{margin:4px 0}
 <button id="mLight" role="tab">Lighting plan</button>
 <button id="mEscape" role="tab">Escape routes</button>
 <button id="helpBtn" class="help">HELP</button>
-<button id="listenBtn" class="listen">Listen for "help": off</button>
+<button id="listenBtn" class="listen">Listen for help: off</button>
 </div>
-<p class="helpnote">Press HELP, or turn on listening and say "help". Assistant One answers: "Calmly follow the green. Go to the blue."</p>
+<p class="helpnote">Press HELP, or turn on listening and say "help", "danger", "fire" or "alarm" (or "ayuda", "peligro", "fuego"). Assistant One answers: "Calmly follow the green. Go to the blue."</p>
 <main>
 <div class="map"><svg id="plan" viewBox="-1 -3 42 60" aria-label="Floor plan"></svg></div>
 <div class="side" id="side"></div>
@@ -275,7 +275,7 @@ function side(){
   const R=routes[S.room],rn=rooms.find(r=>r.id===S.room).name;
   h+='<section><h2>Pick a room</h2><div class="row">'+rooms.filter(r=>!r.out).map(r=>`<button data-pick="${r.id}" class="${!S.all&&S.room===r.id?'on':''}">${r.name}</button>`).join('')+`<button data-all="1" class="${S.all?'on':''}">Fire drill: show all</button></div></section>`;
   if(!S.all)h+=`<section><h2>${rn}</h2><p><span class="tag t1">Way out 1</span></p><ol>${R.at.map(t=>`<li>${t}</li>`).join('')}</ol><p><span class="tag t2">Way out 2</span></p><ol>${R.bt.map(t=>`<li>${t}</li>`).join('')}</ol>${R.c?`<p><span class="tag t2">Way out 3</span></p><ol>${R.ct.map(t=>`<li>${t}</li>`).join('')}</ol>`:''}</section>`;
-  else h+='<section><h2>Fire drill</h2><p>Every room\'s first way out is drawn, red where you start and green at the way out. Pick a room to see its second way out.</p></section>';
+  else h+='<section><h2>Fire drill</h2><p>Every room shows two ways out: one to the blue meet-up spot out front, one to the blue meet-up spot out back. Long dashes are way out 1, dots are way out 2. Red is where you start, green is the way out.</p></section>';
   h+='<section><h2>Safety to-do</h2><ol><li>Add a smoke alarm inside each bedroom (white dashed boxes on the map).</li><li>Add a CO alarm near the door to the garage, since the garage is attached.</li><li>Keep the G-bag (go bag) on the back patio by the west fence, and grab it on the way out the back.</li><li>Blu\'s safety points are the two meet-up spots, out front by the street and out back past the gate.</li><li>All windows are treated as fixed, so every way out uses a door. Keep the hall, doors and back gate clear.</li><li>Show everyone the red release cord on the garage door.</li><li>Practice both ways out twice a year, once at night.</li></ol><p class="note">Suggestions for this plan. Local fire code has the final say. In a fire, get out first, then call 911.</p></section>';
  }
  h+='<section><div class="row"><button id="copy">Copy plan as JSON</button><span id="cmsg" class="copied" aria-live="polite"></span></div><p class="note">For Assistant One or n8n: rooms, lights, sensors, rules and routes.</p></section>';
@@ -309,14 +309,14 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 
 const HELP_MSG='Calmly follow the green. Go to the blue.';
 function sayHelp(){try{const u=new SpeechSynthesisUtterance(HELP_MSG);u.rate=.9;u.pitch=1;speechSynthesis.cancel();speechSynthesis.speak(u);const u2=new SpeechSynthesisUtterance(HELP_MSG);u2.rate=.9;speechSynthesis.speak(u2);}catch(e){}}
-function helpNow(){S.mode='light';S.on=[...scenes['Exit chase']];chase(true);render();sayHelp();}
+function helpNow(){S.on=[...scenes['Exit chase']];chase(true);S.mode='escape';S.all=true;render();sayHelp();}
 let REC=null,listening=false;
 function toggleListen(b){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){b.textContent='Voice listening not supported in this browser';return;}
- if(listening){listening=false;try{REC&&REC.stop();}catch(e){}b.classList.remove('on');b.textContent='Listen for "help": off';return;}
+ if(listening){listening=false;try{REC&&REC.stop();}catch(e){}b.classList.remove('on');b.textContent='Listen for help: off';return;}
  REC=new SR();REC.continuous=true;REC.interimResults=true;REC.lang='en-US';
- REC.onresult=ev=>{for(let i=ev.resultIndex;i<ev.results.length;i++){const w=ev.results[i][0].transcript.toLowerCase();if(/\b(help|ayuda)\b/.test(w)){helpNow();break;}}};
+ REC.onresult=ev=>{for(let i=ev.resultIndex;i<ev.results.length;i++){const w=ev.results[i][0].transcript.toLowerCase();if(/\b(help|ayuda|danger|fire|alarm|alarms|peligro|fuego|alarma)\b/.test(w)){helpNow();break;}}};
  REC.onend=()=>{if(listening){try{REC.start();}catch(e){}}};
- try{REC.start();listening=true;b.classList.add('on');b.textContent='Listen for "help": on';}catch(e){}}
+ try{REC.start();listening=true;b.classList.add('on');b.textContent='Listen for help: on';}catch(e){}}
 </script>
 </body>
 </html>
