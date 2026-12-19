@@ -164,7 +164,7 @@ const scenes={
  'Evening':['L4','L5','L7','L8','L10'],
  'Night path':['L9','L11','L16','L5','P1','P2','P3','P4','P5','P6','P7','P8','P9','P10','G1'],
  'Away':['L4','L5','L3','L18','L19'],
- 'Exit chase':['L5','L6'],
+ 'Exit chase':['L5','L6','L10'],
  'Emergency':lights.map(l=>l.id)
 };
 const FRONT=[29,-4.6],REAR=[1.6,51.4];
@@ -203,7 +203,7 @@ const rules=[
 ];
 
 let S={mode:'light',on:[],room:'bed2',all:false};
-const FL=['L13','L14','L5','L6'];
+const FL=['L13','L14','L5','L6','L10'];
 const CHS=[['L11','L10','L9'],['B1','B2','B3'],['M1','M2','M3']],CH=CHS.flat(),CC={L11:'R',L10:'G',L9:'G',B1:'O',B2:'G',B3:'G',M1:'R',M2:'O',M3:'G',L13:'G',L14:'G',L5:'G',L6:'B'};
 const cc=id=>chT&&CC[id]?CC[id]:'';
 let AC=null;
