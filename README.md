@@ -22,7 +22,13 @@ That's why I created a wearable. Assistant One is here to help with your living 
 - **Hands-free.** You talk to it by voice while your hands stay on the job.
 - **Modular.** The core is hardwired. Power, Bluetooth and mobile internet are swappable modules with safe, interlocking plugs.
 - **Powered for the field.** A power bank lives in its tech bag, wired with custom lime green cables.
-- **Private by design.** Safety and network security are the number one priority. A local-only option is planned, so your data can stay at home.
+- **Private by design.** Safety and network security are the number one priority.
+
+## How it works
+
+- **Central AI.** Assistant One's AI is centrally located, running as an agent in Docker.
+- **Completely local.** All of its information stays local. Nothing has to go to the cloud.
+- **Built for any job.** It handles day-to-day tasks for any type of work, from the job site to the office to the road.
 
 ## The home escape plan
 
