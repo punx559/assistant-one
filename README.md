@@ -8,6 +8,14 @@ Live demo: **[oliblack.xyz](https://oliblack.xyz)**
 
 ---
 
+## Why I built it
+
+I've spent years traveling around North America, living in and out of hotels. Some places were safe and some weren't. I met amazing people along the way, and I learned how to stay safe in places where some people feel uncomfortable.
+
+That's why I created a wearable. Assistant One is here to help with your living situation, your well-being and, above all, your safety, no matter where you are or what the situation is.
+
+— Oli Black
+
 ## What it is
 
 - **Wearable.** A telescoping cast-aluminum torso frame with a tablet and a phone mounted at the neck, about 4 ft tall and about 4 lb dry. It also runs on a tripod for testing and live streams.
