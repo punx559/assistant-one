@@ -250,7 +250,7 @@ function draw(){
   h+=s.k==='sug'?`<rect x="${s.x-.5}" y="${Y(s.y)-.5}" width="1" height="1" fill="none" stroke="${c}" stroke-width=".18" stroke-dasharray=".3 .2"><title>${s.n}</title></rect>`
    :`<rect x="${s.x-.45}" y="${Y(s.y)-.45}" width=".9" height=".9" rx=".2" fill="${c}"><title>${s.n}</title></rect>`;}
  if(S.mode==='escape'){
-  const ids=S.all?Object.keys(routes):[S.room];
+  const ids=S.all?Object.keys(routes):(S.room?[S.room]:[]);
   let gi=0;
   const line=(pts,dash,w)=>{const g='rg'+(gi++),a=pts[0],z=pts[pts.length-1];
    return `<linearGradient id="${g}" gradientUnits="userSpaceOnUse" x1="${a[0]}" y1="${Y(a[1])}" x2="${z[0]}" y2="${Y(z[1])}"><stop offset="0" stop-color="#ff3b30"/><stop offset=".5" stop-color="#ff9a1f"/><stop offset="1" stop-color="#7dff3a"/></linearGradient><polyline class="route" points="${pts.map(p=>p[0]+','+Y(p[1])).join(' ')}" fill="none" stroke="url(#${g})" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="${dash}" marker-end="url(#arA)"/><circle cx="${a[0]}" cy="${Y(a[1])}" r=".55" fill="#ff3b30"/>`;};
@@ -272,9 +272,10 @@ function side(){
   h+='<section><h2>Lights ('+S.on.length+' of '+lights.length+' on)</h2>'+Object.entries(groups).map(([g,ls])=>`<h3>${g}</h3>`+ls.map(l=>`<div class="light"><span>${l.n}</span><button class="sw ${S.on.includes(l.id)?'on':''}" data-light="${l.id}" aria-pressed="${S.on.includes(l.id)}" aria-label="${l.n}"></button></div>`).join('')).join('')+'</section>';
   h+='<section><h2>Automation plan</h2>'+rules.map(r=>`<div class="rule"><b>When</b> ${r[0]}<br><b>Then</b> ${r[1]}</div>`).join('')+'<p class="note">Rules to build in n8n once it is running. Light names are a starting point; rename them to match your real fixtures.</p></section>';
  }else{
-  const R=routes[S.room],rn=rooms.find(r=>r.id===S.room).name;
-  h+='<section><h2>Pick a room</h2><div class="row">'+rooms.filter(r=>!r.out).map(r=>`<button data-pick="${r.id}" class="${!S.all&&S.room===r.id?'on':''}">${r.name}</button>`).join('')+`<button data-all="1" class="${S.all?'on':''}">Fire drill: show all</button></div></section>`;
-  if(!S.all)h+=`<section><h2>${rn}</h2><p><span class="tag t1">Way out 1</span></p><ol>${R.at.map(t=>`<li>${t}</li>`).join('')}</ol><p><span class="tag t2">Way out 2</span></p><ol>${R.bt.map(t=>`<li>${t}</li>`).join('')}</ol>${R.c?`<p><span class="tag t2">Way out 3</span></p><ol>${R.ct.map(t=>`<li>${t}</li>`).join('')}</ol>`:''}</section>`;
+  const R=routes[S.room],rn=S.room?rooms.find(r=>r.id===S.room).name:'';
+  h+='<section><h2>Pick a room</h2><div class="row">'+rooms.filter(r=>!r.out).map(r=>`<button data-pick="${r.id}" class="${!S.all&&S.room===r.id?'on':''}">${r.name}</button>`).join('')+`<button data-none="1" class="${!S.all&&!S.room?'on':''}">None</button><button data-all="1" class="${S.all?'on':''}">Fire drill: show all</button></div></section>`;
+  if(!S.all&&!S.room)h+='<section><h2>No room picked</h2><p>The map is clear. Pick a room to see its ways out, or press Fire drill: show all.</p></section>';
+  else if(!S.all)h+=`<section><h2>${rn}</h2><p><span class="tag t1">Way out 1</span></p><ol>${R.at.map(t=>`<li>${t}</li>`).join('')}</ol><p><span class="tag t2">Way out 2</span></p><ol>${R.bt.map(t=>`<li>${t}</li>`).join('')}</ol>${R.c?`<p><span class="tag t2">Way out 3</span></p><ol>${R.ct.map(t=>`<li>${t}</li>`).join('')}</ol>`:''}</section>`;
   else h+='<section><h2>Fire drill</h2><p>Every room shows two ways out: one to the blue meet-up spot out front, one to the blue meet-up spot out back. Long dashes are way out 1, dots are way out 2. Red is where you start, green is the way out.</p></section>';
   h+='<section><h2>Safety to-do</h2><ol><li>Add a smoke alarm inside each bedroom (white dashed boxes on the map).</li><li>Add a CO alarm near the door to the garage, since the garage is attached.</li><li>Keep the G-bag (go bag) on the back patio by the west fence, and grab it on the way out the back.</li><li>Blu\'s safety points are the two meet-up spots, out front by the street and out back past the gate.</li><li>All windows are treated as fixed, so every way out uses a door. Keep the hall, doors and back gate clear.</li><li>Show everyone the red release cord on the garage door.</li><li>Practice both ways out twice a year, once at night.</li></ol><p class="note">Suggestions for this plan. Local fire code has the final say. In a fire, get out first, then call 911.</p></section>';
  }
@@ -299,6 +300,7 @@ document.addEventListener('click',e=>{
  if(t.dataset.scene){S.on=[...scenes[t.dataset.scene]];chase(t.dataset.scene==='Exit chase');return render();}
  if(t.dataset.pick){S.room=t.dataset.pick;S.all=false;return render();}
  if(t.dataset.all){S.all=true;return render();}
+ if(t.dataset.none){S.room=null;S.all=false;return render();}
  if(t.dataset.room&&S.mode==='escape'&&routes[t.dataset.room]){S.room=t.dataset.room;S.all=false;return render();}
 });
 document.addEventListener('keydown',e=>{const t=e.target.closest?.('.lt');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();toggle(t.dataset.light);}});
