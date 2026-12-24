@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Oli Black XYZ</title>
-<meta name="claude:search" content="Home page for Oli Black, the hub that leads to three projects: Assistant One, a wearable safety helper; Bludorant, a color deodorant; and Blu Dog Coin, a barter coin. Shows the Blu husky logo on a drawing board, the by Oli Black product tag, a color picker for the deodorant stick, and links to each project. Black and gray vector art, lime, hot pink and baby blue with checkerboard strips.">
+<meta name="claude:search" content="Home page for Oli Black, the hub that leads to three projects: Assistant One, a wearable safety helper; Bludorant, a color deodorant; and Blu Dog Coin, a barter coin. Includes a pool player version with cue locks, alarm and streaming, and snap-on modules. Shows the Blu husky logo on a drawing board, the by Oli Black product tag, a color picker for the deodorant stick, and links to each project. Black and gray vector art, lime, hot pink and baby blue with checkerboard strips.">
 <meta name="description" content="Oli Black's drawing board: Assistant One, Bludorant and Blu Dog Coin.">
 <link rel="canonical" href="https://oliblack.xyz/">
 <meta property="og:title" content="Oli Black XYZ">
@@ -79,6 +79,19 @@ nav a:hover{text-decoration:underline;text-underline-offset:5px}
 .pics{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
 .pics img{flex:var(--r) 1 0;width:0;aspect-ratio:var(--r);object-fit:cover}
 
+#pool{background:var(--ink);color:#fff}
+#pool .in{display:grid;gap:clamp(48px,7vw,110px)}
+#pool img{width:100%}
+#pool .btn{background:var(--lime);color:var(--ink)}
+.gear{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:10px}
+.gear li{border:2px solid var(--lime);border-radius:4px;padding:8px 16px;font-weight:700}
+h3{font-weight:850;font-stretch:118%;font-size:clamp(27px,2.7vw,38px);line-height:1.1;margin:0}
+#pool .two+.two{align-items:start}
+#pool img.phone{max-width:380px;margin:auto}
+.mods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:36px}
+.mods div{display:grid;gap:12px;align-content:start}
+.mods img{width:100%;aspect-ratio:1;object-fit:cover}
+
 footer{background:var(--ink);color:#fff}
 footer .in{padding-block:44px;display:flex;flex-wrap:wrap;align-items:center;gap:20px 32px}
 footer img{width:74px}
@@ -87,7 +100,7 @@ footer a{display:inline-block;padding:10px 0;margin-right:22px}
 
 @media(max-width:820px){
  header div{flex-wrap:wrap;gap:0}header nav{width:100%;justify-content:space-between}nav a{padding:11px 0;font-size:15px}
- .two{grid-template-columns:minmax(0,1fr)}
+ .two{grid-template-columns:minmax(0,1fr)}.mods{grid-template-columns:minmax(0,1fr);gap:44px}
  .hero{display:block;background-image:none;min-height:0}.hero>img{display:block;width:100%;padding:20px 12px 0}.hero>.txt{width:100%;padding:26px 18px 40px}
  #tag{display:block;background-size:132% auto;background-position:100% 0;padding-top:112vw}
  #tag .in{background:var(--screen)}.hang{transform:rotate(-1.5deg)}#tag .txt{width:100%}
@@ -117,10 +130,44 @@ footer a{display:inline-block;padding:10px 0;margin-right:22px}
 <div class="txt">
 <h2>Assistant One</h2>
 <p>A wearable helper that keeps you safe. It can show you the way out of a house: walk away from red, toward green.</p>
-<p>The leather case holds your Bludorant. This is a concept design.</p>
+<p>The leather case holds your Bludorant. Kitty Detector, the carbon monoxide alarm, comes standard. This is a concept design.</p>
 <a class="btn" href="assistant-one/">Try the escape plan</a>
 </div>
-<img src="img/assistant-one.webp" width="502" height="1343" alt="Assistant One: a white torso on a tripod with a tablet, a lime green cable, a power bank, and a black leather case holding three Bludorants">
+<img src="img/assistant-one.webp" width="449" height="1266" alt="Assistant One: a white torso on a tripod with a tablet, a lime green cable, a power bank, and a black leather case holding three Bludorants">
+</div></section>
+<div class="chk"></div>
+
+<section id="pool"><div class="in">
+<div class="two">
+<img src="img/pool-player.jpg" width="1300" height="1560" alt="Pool player Assistant One with four locked cues, a scoreboard tablet, siren, cameras, hot and cold cups, a towel, Kitty Detector and a power hub">
+<div class="txt">
+<h2>Leave your cues. Keep an eye on them.</h2>
+<p>Assistant One for pool players. It holds your gear, streams your match and watches your things when you walk away.</p>
+<ul class="gear"><li>4 cues, locked</li><li>Siren and keypad</li><li>Live camera</li><li>Scoreboard</li><li>Hot and cold cups</li><li>Video saved locally</li></ul>
+<p>This is a concept design. Next step: building the alarm.</p>
+</div></div>
+<div class="two">
+<div class="txt">
+<h3>Check it from your phone</h3>
+<p>See your cues live. Know every piece is still there.</p>
+<img class="phone" src="img/phone-app.webp" width="750" height="1613" alt="Phone screen showing live video of the rig, alarm on, and every item marked here">
+</div>
+<div class="txt">
+<h3>The real one, in testing</h3>
+<p>My working rig, with the alarm, the camera and the things players really leave by the table.</p>
+<img src="img/real-rig.jpg" width="1200" height="1600" alt="The real Assistant One rig with a cue, alarm keypad, camera, phone, wallet and keys, in front of a Go USA sign">
+</div></div>
+</div></section>
+<div class="chk"></div>
+
+<section id="modules"><div class="in">
+<h2>Snap on what you need</h2>
+<div class="mods">
+<div><img src="img/kitty.jpg" alt="Kitty Detector: a black glass carbon monoxide alarm with cat ears and green cat eyes"><h3>Kitty Detector</h3><p>A carbon monoxide alarm, standard on every Assistant One. Motel rooms don't always have one. It has its own battery and stays on the charger.</p></div>
+<div><img src="img/power-hub.jpg" alt="Power Hub: a 12 volt battery box with USB ports, an optional 110 inverter and a fan"><h3>Power Hub</h3><p>12 volt power for many devices at once. Add the 110 option to run a fan.</p></div>
+<div><img src="img/case.jpg" alt="Black leather case with white checkerboard stitching holding Bludorant sticks"><h3>Leather case</h3><p>Black leather, checkerboard stitching, velvet inside. Made for Bludorant.</p></div>
+</div>
+<p style="margin-top:32px">Concept designs. Not for sale yet.</p>
 </div></section>
 <div class="chk"></div>
 
