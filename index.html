@@ -3,322 +3,195 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Assistant One home escape plan</title>
-<meta name="claude:search" content="An interactive floor plan of a single-story house with a two-car garage, used as a home-safety planner. Switch between a lighting plan, where each light can be turned on or off and grouped into scenes, and an escape-route view that draws two ways out of every room to outdoor meet-up spots. Dark blueprint look with lime green accents, like a smart-home control panel or fire evacuation map.">
+<title>Oli Black XYZ</title>
+<meta name="claude:search" content="Home page for Oli Black, the hub that leads to three projects: Assistant One, a wearable safety helper; Bludorant, a color deodorant; and Blu Dog Coin, a barter coin. Shows the Blu husky logo on a drawing board, the by Oli Black product tag, a color picker for the deodorant stick, and links to each project. Screen grey, lime, hot pink and baby blue with checkerboard strips.">
+<meta name="description" content="Oli Black's drawing board: Assistant One, Bludorant and Blu Dog Coin.">
+<link rel="canonical" href="https://oliblack.xyz/">
+<meta property="og:title" content="Oli Black XYZ">
+<meta property="og:description" content="Assistant One, Bludorant and Blu Dog Coin.">
+<meta property="og:url" content="https://oliblack.xyz/">
+<meta property="og:image" content="https://oliblack.xyz/img/tag.jpg">
+<link rel="icon" type="image/png" href="img/logo-black.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap">
 <style>
-:root{color-scheme:dark;--bg:#101416;--panel:#181e21;--line:#2a3338;--ink:#eef3ea;--mute:#9fb0a8;--lime:#a8e61d;--fire:#ff5a36;--alt:#ffd34d;--glass:#4fd0e8;--warm:#ffcf6b}
+:root,:root[data-theme]{color-scheme:light;--ink:#08080a;--screen:#dce0e2;--lime:#a8e61d;--blue:#bfe3f5}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
-header{padding:20px 20px 8px;max-width:1300px;margin:auto}
-h1{font-size:clamp(28px,4.5vw,44px);line-height:1.05;margin:0 0 6px}
-header p{margin:0;color:var(--mute)}
-.modes{display:flex;gap:8px;flex-wrap:wrap;padding:12px 20px;max-width:1300px;margin:auto}
-button{font:inherit;color:var(--ink);background:var(--panel);border:2px solid var(--line);border-radius:12px;min-height:44px;padding:8px 16px;cursor:pointer}
-button:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
-button.on{background:var(--lime);color:#111;border-color:var(--lime);font-weight:700}
-main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;padding:0 20px 28px;max-width:1300px;margin:auto}
-@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
-.map{align-self:start;position:sticky;top:8px;background:#0b0f11;border:2px solid var(--line);border-radius:16px;padding:8px}
-svg{display:block;width:100%;height:auto;touch-action:manipulation}
-.side{display:flex;flex-direction:column;gap:14px}
-section{background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:16px}
-h2{font-size:22px;margin:0 0 10px}
-h3{font-size:18px;margin:14px 0 6px}
-.row{display:flex;flex-wrap:wrap;gap:8px}
-.light{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}
-.light:last-child{border:0}
-.sw{width:64px;min-width:64px;padding:0;border-radius:22px;position:relative}
-.sw::after{content:"";position:absolute;top:7px;left:8px;width:26px;height:26px;border-radius:50%;background:var(--mute);transition:left .15s}
-.sw.on::after{left:28px;background:#111}
-ol{margin:4px 0 0;padding-left:22px}
-li{margin:4px 0}
-.tag{display:inline-block;font-size:14px;padding:2px 10px;border-radius:20px;font-weight:700;color:#111}
-.t1{background:linear-gradient(90deg,#ff3b30,#ff9a1f,#7dff3a)}.t2{background:none;color:var(--ink);border:2px dotted #ff9a1f}
-.note{color:var(--mute);font-size:15px}
-.rule{padding:8px 0;border-bottom:1px solid var(--line)}.rule:last-child{border:0}
-.rule b{color:var(--lime)}
-.copied{color:var(--lime);margin-left:8px}
-.room{cursor:pointer}
-.room:hover rect{stroke:var(--lime)}
-.lt{cursor:pointer}
-@keyframes march{to{stroke-dashoffset:-4}}
-.route{animation:march 1s linear infinite}
-@media(prefers-reduced-motion:reduce){.route{animation:none}.sw::after{transition:none}}
-.help{background:#c0392b!important;color:#fff!important;font-weight:800;letter-spacing:.08em}
-.listen.on{background:#3da5ff!important;color:#06121c!important}
-.helpnote{max-width:1300px;margin:0 auto;padding:0 20px 8px;font-size:.85em;opacity:.8}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--screen);color:var(--ink);font:500 19px/1.5 Archivo,Verdana,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+h1,h2{font-weight:850;font-stretch:125%;line-height:1;margin:0;letter-spacing:-.02em}
+h1{font-size:clamp(46px,6vw,92px)}
+h2{font-size:clamp(36px,4.6vw,64px)}
+p{margin:0;max-width:34em}
+a{color:inherit}
+:focus-visible{outline:4px solid #0a5cff;outline-offset:3px}
+.in{max-width:1240px;margin:auto;padding:clamp(48px,7vw,104px) max(4vw,18px)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,88px);align-items:center}
+.txt{display:grid;gap:22px;justify-items:start}
+.btn{display:inline-flex;align-items:center;min-height:56px;padding:12px 26px;background:var(--ink);color:#fff;font-weight:750;text-decoration:none;border-radius:4px}
+.btn:hover{background:#33343a}
+.chk{height:28px;background:repeating-conic-gradient(#08080a 0 25%,#fff 0 50%) 0 0/28px 28px}
+
+header{position:sticky;top:0;z-index:9;background:var(--ink);color:#fff}
+header div{max-width:1400px;margin:auto;padding:8px max(3vw,14px);display:flex;align-items:center;justify-content:space-between;gap:12px}
+header a{text-decoration:none;font-weight:700}
+.mark{display:flex;align-items:center;gap:12px;font-size:20px;font-weight:850;font-stretch:125%;white-space:nowrap}
+.mark img{width:42px;height:47px}
+nav{display:flex;gap:4px}
+nav a{padding:12px;font-size:16px;white-space:nowrap}
+nav a:hover{text-decoration:underline;text-underline-offset:5px}
+
+.hero{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1fr);background:#d3d7d9;overflow:hidden}
+.hero>.txt{position:relative;align-content:end;padding:clamp(240px,23vw,400px) 3vw clamp(32px,4vw,64px) max(4vw,18px)}
+.shard{position:absolute;top:3%;left:-7%;width:96%;max-width:none}
+.hero>img{width:100%;height:100%;max-height:900px;object-fit:cover;object-position:50% 60%}
+.go{display:flex;flex-wrap:wrap;gap:10px}
+.pal{width:100%;height:clamp(34px,6vw,86px);object-fit:cover}
+
+#assistant{background:var(--lime)}
+#assistant svg{width:100%;max-width:500px;margin:auto;display:block}
+
+#bludorant{--c:#f5187f;--on:#08080a;background:var(--c);color:var(--on);transition:background .25s}
+.disc{background:radial-gradient(closest-side,#fff 99%,#fff0);width:min(100%,660px);aspect-ratio:1;margin:auto;display:grid;place-items:center}
+.stick{width:46%;color:#08080a}
+.cap{width:82%;height:clamp(50px,7vw,100px);margin:auto;background:var(--c);border:5px solid #08080a;border-bottom:0;border-radius:50% 50% 0 0/72% 72% 0 0}
+.neck,.base{height:22px;background:#fff;border:5px solid #08080a}
+.neck{border-radius:14px 14px 0 0;border-bottom:0}.base{width:94%;margin:auto;height:30px;border-top:0;border-radius:0 0 18px 18px}
+.body{border:5px solid #08080a;background:#fff;text-align:center;overflow:hidden}
+.body b{display:block;font-size:clamp(22px,2.6vw,38px);line-height:1;font-weight:850;margin:12px 0 2px}
+.body span{font-size:17px;font-weight:650}
+.body .chk{height:14px;background-size:14px 14px}
+.body img{width:100%;margin-top:10px;border-block:5px solid #08080a}
+.sw{display:flex;flex-wrap:wrap;gap:10px}
+.sw button{font:750 17px Archivo,Verdana,sans-serif;display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 18px 8px 10px;background:#fff;color:#08080a;border:4px solid #08080a;border-radius:4px;cursor:pointer}
+.sw i{width:30px;height:30px;border-radius:50%;background:var(--s)}
+.sw button[aria-pressed=true]{background:#08080a;color:#fff;border-color:#fff}
+.sw button[aria-pressed=true] i{box-shadow:0 0 0 2px #fff}
+
+#coin{background:var(--blue)}
+#coin img{width:min(100%,480px);margin:auto}
+
+#tag{position:relative;overflow:hidden;background:#a6abb2 url(img/halfwide.jpg) 100% 22%/cover no-repeat;min-height:min(58vw,820px);display:flex;align-items:center}
+#tag .in{width:100%}
+#tag .txt{width:min(44%,460px)}
+.hang{position:relative;padding:20px 20px 20px 66px;background:#f4f5f6;box-shadow:0 16px 34px #0005;transform:rotate(-3deg)}
+.hang::before{content:"";position:absolute;left:20px;top:50%;width:26px;height:26px;margin-top:-13px;border-radius:50%;background:#8f959c;box-shadow:inset 0 3px 4px #0006}
+
+.pics{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
+.pics img{flex:var(--r) 1 0;width:0;aspect-ratio:var(--r);object-fit:cover}
+
+footer{background:var(--ink);color:#fff}
+footer .in{padding-block:44px;display:flex;flex-wrap:wrap;align-items:center;gap:20px 32px}
+footer img{width:74px}
+footer p{flex:1 1 240px;font-size:22px;font-weight:750}
+footer a{display:inline-block;padding:10px 0;margin-right:22px}
+
+@media(max-width:820px){
+ header div{flex-wrap:wrap;gap:0}header nav{width:100%;justify-content:space-between}nav a{padding:11px 0;font-size:15px}
+ .two,.hero{grid-template-columns:minmax(0,1fr)}
+ .hero>img{order:-1;max-height:none}.hero>.txt{padding:30px 18px 40px}.shard{display:none}
+ #tag{display:block;background-size:132% auto;background-position:100% 0;padding-top:112vw}
+ #tag .in{background:var(--screen)}.hang{transform:rotate(-1.5deg)}#tag .txt{width:100%}
+ .pics img{flex:none;width:100%}.pics .tall{width:calc(50% - 7px)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#bludorant{transition:none}}
 </style>
 </head>
 <body>
-<header>
-<h1>Assistant One home escape plan</h1>
-<p>Assistant One home plan. North is the back of the house (greenbelt). South is the street. Kitchen, dining, hall and living room are open, with no walls between them.</p>
-</header>
-<div class="modes" role="tablist">
-<button id="mLight" role="tab">Lighting plan</button>
-<button id="mEscape" role="tab">Escape routes</button>
-<button id="helpBtn" class="help">HELP</button>
-<button id="listenBtn" class="listen">Listen for help: off</button>
+<header><div>
+<a class="mark" href="#top"><img src="img/logo-white.png" alt="">Oli Black</a>
+<nav aria-label="Projects"><a href="#assistant">Assistant One</a><a href="#bludorant">Bludorant</a><a href="#coin">Blu Dog Coin</a></nav>
+</div></header>
+
+<main id="top">
+<section class="hero">
+<div class="txt">
+<img class="shard" src="img/shard.png" alt="">
+<h1>Oli Black</h1>
+<p>Welcome to my drawing board. Three projects, one dog. His name is Blu.</p>
+<div class="go"><a class="btn" href="#assistant">Assistant One</a><a class="btn" href="#bludorant">Bludorant</a><a class="btn" href="#coin">Blu Dog Coin</a></div>
 </div>
-<p class="helpnote">Press HELP, or turn on listening and say "help", "danger", "fire" or "alarm" (or "ayuda", "peligro", "fuego"). Assistant One answers: "Calmly follow the green. Go to the blue."</p>
-<main>
-<div class="map"><svg id="plan" viewBox="-1 -3 42 60" aria-label="Floor plan"></svg></div>
-<div class="side" id="side"></div>
+<img src="img/board.jpg" width="1500" height="1691" alt="The Blu husky logo, by Oli Black, on a computer screen with warped pieces of a phone around it">
+</section>
+<img class="pal" src="img/palette.jpg" alt="">
+
+<section id="assistant"><div class="in two">
+<div class="txt">
+<h2>Assistant One</h2>
+<p>A wearable helper that keeps you safe. It can show you the way out of a house: walk away from red, toward green.</p>
+<a class="btn" href="assistant-one/">Try the escape plan</a>
+</div>
+<svg viewBox="0 0 500 540" role="img" aria-label="Drawing of Assistant One: a tablet with the Blu logo worn on a stand, with lime green cables and a power bank">
+<ellipse cx="250" cy="512" rx="190" ry="18" fill="#7fb20c"/>
+<g stroke="#08080a" stroke-width="14" stroke-linecap="round"><path d="M250 400V470M250 452L130 508M250 452L370 508"/></g>
+<path d="M214 34q36-16 72 0l-4 62q74 14 122 44 22 16 20 56l-38 96-20 126q-116 34-232 0l-20-126-38-96q-2-40 20-56 48-30 122-44z" fill="#fff" stroke="#08080a" stroke-width="7" stroke-linejoin="round"/>
+<path d="M282 96q74 14 122 44 22 16 20 56l-38 96-20 126q-34 10-70 14 40-170-14-336z" fill="#dfe4e6"/>
+<path d="M176 108L150 420M324 108L350 420" stroke="#08080a" stroke-width="16"/>
+<rect x="146" y="150" width="208" height="158" rx="16" fill="#08080a"/><rect x="158" y="162" width="184" height="134" rx="6" fill="#f4f6f7"/>
+<image href="img/logo-black.png" x="195" y="168" width="110" height="122"/>
+<rect x="190" y="334" width="120" height="58" rx="12" fill="#08080a"/><g fill="#a8e61d"><circle cx="212" cy="363" r="5"/><circle cx="230" cy="363" r="5"/><circle cx="248" cy="363" r="5"/></g>
+<path d="M310 362q74 4 74-64t-30-68" fill="none" stroke="#08080a" stroke-width="17" stroke-linecap="round"/><path d="M310 362q74 4 74-64t-30-68" fill="none" stroke="#a8e61d" stroke-width="9" stroke-linecap="round"/>
+</svg>
+</div></section>
+<div class="chk"></div>
+
+<section id="bludorant"><div class="in two">
+<div class="disc"><div class="stick" aria-hidden="true"><div class="cap"></div><div class="neck"></div><div class="body"><div class="chk"></div><b>Bludorant</b><span id="shade">Hot pink</span><img src="img/tag.jpg" alt=""><div class="chk"></div></div><div class="base"></div></div></div>
+<div class="txt">
+<h2>Bludorant</h2>
+<p>Color deodorant you wear like makeup. Pick a color.</p>
+<div class="sw" role="group" aria-label="Color">
+<button data-c="#f5187f" aria-pressed="true" style="--s:#f5187f"><i></i>Hot pink</button>
+<button data-c="#19b3c8" aria-pressed="false" style="--s:#19b3c8"><i></i>Teal blue</button>
+<button data-c="#111114" aria-pressed="false" style="--s:#111114"><i></i>Black</button>
+</div>
+<p><strong>Coming soon.</strong> This is the design. The formula is still in the works.</p>
+</div>
+</div></section>
+<div class="chk"></div>
+
+<section id="coin"><div class="in two">
+<div class="txt">
+<h2>Blu Dog Coin</h2>
+<p>A coin for trading skills, crafts and help. You do something good, you get a coin. No set price.</p>
+<a class="btn" href="https://bludogcoin.xyz">Visit Blu Dog Coin</a>
+</div>
+<img src="img/coin-new.png" width="1024" height="1024" alt="Blu Dog Coin with the Blu logo in the middle">
+</div></section>
+
+<section id="tag"><div class="in"><div class="txt">
+<div class="hang"><img src="img/tag.jpg" width="1160" height="765" alt="The tag: the Blu logo on grey, by Oli Black"></div>
+<h2>Look for the tag</h2>
+<p>If it has this tag, it came off my board.</p>
+</div></div></section>
+
+<section><div class="in">
+<h2>On the board</h2>
+<div class="pics">
+<img style="--r:1.457" src="img/glare.jpg" alt="The Blu logo on screen with orange light across the ears">
+<img style="--r:1.333" src="img/screen.jpg" alt="The logo being worked on, with a phone piece above it">
+<img class="tall" style="--r:.466" src="img/zoom.jpg" alt="Close-up of half of Blu's face on a phone">
+<img class="tall" style="--r:.466" src="img/phone.jpg" alt="The Blu logo as a phone wallpaper">
+</div>
+</div></section>
 </main>
 
+<footer><div class="chk"></div><div class="in">
+<img src="img/logo-white.png" alt="Blu logo">
+<p>Oli Black XYZ</p>
+<nav aria-label="Footer"><a href="#assistant">Assistant One</a><a href="#bludorant">Bludorant</a><a href="#coin">Blu Dog Coin</a></nav>
+</div></footer>
 <script>
 {
-const Y=y=>50-y;
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-
-const rooms=[
- {id:'patioW',name:'Exterior patio',x:0,y:24,w:10,h:23,out:1},
- {id:'entry',name:'Entry patio',x:22,y:0,w:14,h:10,out:1},
- {id:'garage',name:'2-car garage',x:0,y:0,w:22,h:24,fill:'#2b3235'},
- {id:'living',name:'Living room',x:22,y:10,w:14,h:14,fill:'#3a3226'},
- {id:'dining',name:'Dining',x:10,y:24,w:12,h:7.5,fill:'#3a2f28'},
- {id:'kitchen',name:'Kitchen',x:10,y:31.5,w:12,h:5.5,fill:'#3d3a2a'},
- {id:'hall',name:'Hall',x:22,y:24,w:3.5,h:13,fill:'#2f3a30',vert:1},
- {id:'bed2',name:'Bedroom 2',x:10,y:37,w:15.5,h:10,fill:'#2e3a2c'},
- {id:'primary',name:'Primary bedroom',x:25.5,y:34,w:10.5,h:13,fill:'#2e3a2c'},
- {id:'pbath',name:'Primary bath',x:25.5,y:29,w:10.5,h:5,fill:'#233538'},
- {id:'gbath',name:'Guest bath',x:25.5,y:24,w:10.5,h:5,fill:'#233538'}
-];
-// doors: x,y = centre, v = on a vertical wall, w = width, ext = goes outside
-const doors=[
- {n:'Front door',x:24,y:10,w:3,ext:1},
- {n:'Patio slider',x:10,y:27,w:5,v:1,ext:1},
- {n:'Bed 2 patio door',x:10,y:40,w:3,v:1,ext:1},
- {n:'Garage big door',x:11,y:0,w:16,ext:1},
- {n:'Dining to garage door',x:16.5,y:24,w:3},
- {n:'Garage to back patio door',x:5,y:24,w:3,ext:1},
- {n:'Bed 2 door',x:23.75,y:37,w:3},
- {n:'Primary door',x:25.5,y:35.6,w:2.6,v:1},
- {n:'Primary bath door',x:25.5,y:31.5,w:2.4,v:1},
- {n:'Guest bath door',x:25.5,y:26.5,w:2.4,v:1}
-];
-const windows=[
- {n:'Bed 2 window',x:17,y:47,w:4},
- {n:'Primary window',x:31,y:47,w:5},
- {n:'Kitchen window',x:10,y:34.3,w:3.5,v:1},
- {n:'Living window (east of fireplace)',x:34.05,y:10,w:3},
- {n:'Living window (west of fireplace)',x:27.45,y:10,w:3}
-];
-const lights=[
- {id:'L1',n:'Garage ceiling A',r:'garage',x:6,y:13,k:'ceiling'},
- {id:'L2',n:'Garage ceiling B',r:'garage',x:16,y:13,k:'ceiling'},
- {id:'L3',n:'Garage door flood (motion)',r:'outside',x:11,y:-1.6,k:'flood'},
- {id:'L4',n:'Living room ceiling',r:'living',x:29,y:17.5,k:'ceiling'},
- {id:'L5',n:'Front porch light',r:'outside',x:26.5,y:8.6,k:'flood'},
- {id:'L6',n:'Entry patio lantern',r:'outside',x:33,y:4,k:'path'},
- {id:'L7',n:'Dining pendant',r:'dining',x:16,y:27.75,k:'ceiling'},
- {id:'L8',n:'Kitchen ceiling',r:'kitchen',x:16,y:34.25,k:'ceiling'},
- {id:'L9',n:'Hall night light A',r:'hall',x:23.75,y:25.5,k:'path'},
- {id:'L10',n:'Hall ceiling',r:'hall',x:23.75,y:30,k:'ceiling'},
- {id:'L11',n:'Hall night light B',r:'hall',x:23.75,y:35.5,k:'path'},
- {id:'L12',n:'Bedroom 2 ceiling',r:'bed2',x:17.75,y:42,k:'ceiling'},
- {id:'B1',n:'Bed 2 path light 1 (orange)',r:'bed2',x:22,y:39.4,k:'path'},
- {id:'B2',n:'Bed 2 path light 2 (green)',r:'bed2',x:18.6,y:39.4,k:'path'},
- {id:'B3',n:'Bed 2 path light 3 (green)',r:'bed2',x:13.6,y:39.4,k:'path'},
- {id:'L13',n:'Bed 2 patio door light',r:'outside',x:8.3,y:41.8,k:'flood'},
- {id:'L14',n:'Patio slider flood (motion)',r:'outside',x:8.3,y:28.8,k:'flood'},
- {id:'L15',n:'Primary bedroom ceiling',r:'primary',x:30.75,y:40.5,k:'ceiling'},
- {id:'M1',n:'Primary path light 1 (red)',r:'primary',x:34.2,y:36,k:'path'},
- {id:'M2',n:'Primary path light 2 (orange)',r:'primary',x:31,y:36,k:'path'},
- {id:'M3',n:'Primary path light 3 (green)',r:'primary',x:27.6,y:36,k:'path'},
- {id:'L16',n:'Primary bath vanity',r:'pbath',x:30.75,y:31.5,k:'ceiling'},
- {id:'L17',n:'Guest bath vanity',r:'gbath',x:30.75,y:26.5,k:'ceiling'},
- {id:'L19',n:'Garage patio door light',r:'outside',x:7.4,y:25.6,k:'flood'},
- {id:'P1',n:'Yard path light 1',r:'yard',x:5,y:31,k:'path'},
- {id:'P2',n:'Yard path light 2',r:'yard',x:5,y:37.5,k:'path'},
- {id:'P3',n:'Yard path light 3',r:'yard',x:5,y:44,k:'path'},
- {id:'P4',n:'Yard path light 4',r:'yard',x:11,y:48.6,k:'path'},
- {id:'P5',n:'Yard path light 5',r:'yard',x:20,y:48.6,k:'path'},
- {id:'P6',n:'Yard path light 6',r:'yard',x:29,y:48.6,k:'path'},
- {id:'P7',n:'Yard path light 7',r:'yard',x:37.6,y:44,k:'path'},
- {id:'P8',n:'Yard path light 8',r:'yard',x:37.6,y:35,k:'path'},
- {id:'P9',n:'Yard path light 9',r:'yard',x:37.6,y:26,k:'path'},
- {id:'P10',n:'Yard path light 10',r:'yard',x:37.6,y:17,k:'path'},
- {id:'G1',n:'Back gate light',r:'yard',x:3.6,y:47.6,k:'flood'},
- {id:'L18',n:'Rear greenbelt flood',r:'outside',x:7,y:45.5,k:'flood'}
-];
-const sensors=[
- {n:'PIR hallway (motion)',x:23.75,y:28,k:'pir'},
- {n:'Kitty (smoke / CO, hall)',x:23.75,y:32.6,k:'co'},
- {n:'Alarm keypad / hub',x:23,y:12,k:'hub'},
- {n:'OC sensor: front door',x:22.6,y:10,k:'oc'},
- {n:'OC sensor: patio slider',x:10,y:30,k:'oc'},
- {n:'OC sensor: Bed 2 patio door',x:10,y:42,k:'oc'},
- {n:'OC sensor: garage big door',x:19.5,y:0,k:'oc'},
- {n:'OC sensor: garage to back patio door',x:3,y:24,k:'oc'},
- {n:'OC sensor: back gate',x:0.4,y:48.4,k:'oc'},
- {n:'OC sensor: dining to garage door',x:18.4,y:24,k:'oc'},
- {n:'Suggested: smoke alarm in Bedroom 2',x:12,y:43,k:'sug'},
- {n:'Suggested: smoke alarm in primary bedroom',x:34.5,y:42.5,k:'sug'},
- {n:'Suggested: CO alarm by garage door',x:19,y:26,k:'sug'}
-];
-const scenes={
- 'All off':[],
- 'Evening':['L4','L5','L7','L8','L10'],
- 'Night path':['L9','L11','L16','L5','P1','P2','P3','P4','P5','P6','P7','P8','P9','P10','G1'],
- 'Away':['L4','L5','L3','L18','L19'],
- 'Exit chase':['L5','L6','L10'],
- 'Emergency':lights.map(l=>l.id)
-};
-const FRONT=[29,-4.6],REAR=[1.6,51.4];
-const FW=[[23.75,5],[29,-4.6]];
-const viaSlider=[[10,27],[5,27],[5,48.2],[1.6,48.2],[1.6,51.4]];
-const routes={
- bed2:{a:[[17.75,42],[12,40],[10,40],[6,40],[5,48.2],[1.6,48.2],[1.6,51.4]],at:['Go out the Bed 2 patio door (west wall).','Cross the yard to the back gate (north-west corner).','Meet at the rear meet-up spot.'],
-       b:[[17.75,42],[22,40],[23.75,37],[23.75,10],...FW],bt:['If the patio door is blocked, go out the bedroom door into the hall.','Down the hall and through the living room.','Out the front door to the street meet-up spot.']},
- primary:{a:[[30.75,40.5],[27,35.6],[23.75,35.6],[23.75,10],...FW],at:['Out the bedroom door into the hall.','Straight down the hall and through the living room.','Out the front door to the street meet-up spot.'],
-          b:[[30.75,40.5],[27,35.6],[23.75,35.6],[23.75,31],[21,29],[11,27],...viaSlider],bt:['Out the bedroom door into the hall.','Turn into the dining area and out the patio slider.','Out the back gate to the rear meet-up spot.'],
-          c:[[30.75,40.5],[27,35.6],[23.75,35.6],[23.75,37.6],[21,40],[12,40],[10,40],[6,40],[5,48.2],[1.6,48.2],[1.6,51.4]],ct:['Out the bedroom door into the hall.','Through the Bedroom 2 door and out its patio door.','Out the back gate to the rear meet-up spot.']},
- kitchen:{a:[[16,34.25],[15,29],[11,27],...viaSlider],at:['Step into the dining area.','Out the patio slider.','Walk to the back gate and out to the rear meet-up spot.'],
-          b:[[16,34.25],[16.5,29],[16.5,24],[13,12],[11,0],[11,-3],[29,-4.6]],bt:['Step into the dining area, then through the door into the garage.','Open the big garage door. Pull the red release cord if the power is out.','Walk to the street meet-up spot.']},
- dining:{a:[[16,27.75],...viaSlider],at:['Out the patio slider.','Walk to the back gate and out to the rear meet-up spot.'],
-         b:[[16,27.75],[16.5,24],[13,12],[11,0],[11,-3],[29,-4.6]],bt:['Through the door into the garage.','Open the big garage door. Pull the red release cord if the power is out.','Walk to the street meet-up spot.']},
- hall:{a:[[23.75,31],[23.75,10],...FW],at:['Down the hall, through the living room.','Out the front door.'],
-       b:[[23.75,31],[21,29],[11,27],...viaSlider],bt:['Through the dining area.','Out the patio slider, then out the back gate to the rear meet-up spot.']},
- pbath:{a:[[30.75,31.5],[25.5,31.5],[23.75,31.5],[23.75,10],...FW],at:['Into the hall.','Down the hall, through the living room.','Out the front door.'],
-        b:[[30.75,31.5],[25.5,31.5],[23.75,30],[21,29],[11,27],...viaSlider],bt:['Into the hall.','Through the dining area and out the patio slider.']},
- gbath:{a:[[30.75,26.5],[25.5,26.5],[23.75,26],[23.75,10],...FW],at:['Into the hall.','Through the living room.','Out the front door.'],
-        b:[[30.75,26.5],[25.5,26.5],[23.75,27],[21,28],[11,27],...viaSlider],bt:['Into the hall.','Through the dining area and out the patio slider.']},
- living:{a:[[29,17.5],[24,11.5],[24,10],...FW],at:['Out the front door.','Walk to the street meet-up spot.'],
-         b:[[29,17.5],[23.75,22],[23.75,25],[20,27.5],[11,27],...viaSlider],bt:['Up into the hall, then the dining area.','Out the patio slider, then out the back gate to the rear meet-up spot.']},
- garage:{a:[[11,12],[11,0],[11,-3],[29,-4.6]],at:['Never go back into the house.','Open the big garage door (red release cord if no power).','Walk to the street meet-up spot.'],
-         b:[[11,12],[5,22],[5,24],[5,48.2],[1.6,48.2],[1.6,51.4]],bt:['Never go back into the house.','Out the back door of the garage onto the patio.','Walk to the back gate and out to the rear meet-up spot.']}
-};
-const rules=[
- ['Kitty (smoke / CO) goes off','Emergency scene: every light on, so every way out is lit. Hall lights chase toward the front door Bedroom 2 lights chase west to its patio door, and primary bedroom lights chase to its door, with a beep at the start of each loop.'],
- ['PIR hallway sees motion at night','Hall night lights A and B on for 2 minutes.'],
- ['Front door OC opens after dark','Front porch light on for 5 minutes.'],
- ['Patio slider, Bed 2 door or garage back door opens after dark','Patio slider flood, Bed 2 door light and garage patio door light on.'],
- ['Alarm armed to Away','Away scene.'],
- ['Alarm disarmed after dark','Evening scene.'],
- ['Back gate opens after dark','Back gate light and yard path lights on for 10 minutes.'],
- ['Any back door opens after dark, or sunset','Yard path lights along the fence on until midnight.']
-];
-
-let S={mode:'light',on:[],room:'bed2',all:false};
-const FL=['L13','L14','L5','L6','L10'];
-const CHS=[['L11','L10','L9'],['B1','B2','B3'],['M1','M2','M3']],CH=CHS.flat(),CC={L11:'G',L10:'O',L9:'G',B1:'O',B2:'G',B3:'G',M1:'R',M2:'O',M3:'G',L13:'G',L14:'G',L5:'G',L6:'G'};
-const cc=id=>chT&&CC[id]?CC[id]:'';
-let AC=null;
-function beep(){try{if(!AC)return;const o=AC.createOscillator(),g=AC.createGain();o.type='square';o.frequency.value=1000;g.gain.setValueAtTime(.0001,AC.currentTime);g.gain.exponentialRampToValueAtTime(.25,AC.currentTime+.02);g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+.25);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+.3);}catch(e){}}let chT=null,chI=0;
-function chase(go){clearInterval(chT);chT=null;if(!go)return;chI=0;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume();}catch(e){}const step=()=>{const i=chI++%3;S.on=S.on.filter(x=>!CH.includes(x)&&!FL.includes(x));S.on.push(...FL);for(const c of CHS)S.on.push(c[i]);if(i===0)beep();render();};chT=setInterval(step,500);}
-
-function draw(){
- const svg=document.getElementById('plan');
- let h='<defs><radialGradient id="glow"><stop offset="0" stop-color="#ffd98a" stop-opacity=".75"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient>'+
- '<radialGradient id="glowR"><stop offset="0" stop-color="#ff3b30" stop-opacity=".85"/><stop offset="1" stop-color="#ff3b30" stop-opacity="0"/></radialGradient><radialGradient id="glowO"><stop offset="0" stop-color="#ff9a1f" stop-opacity=".85"/><stop offset="1" stop-color="#ff9a1f" stop-opacity="0"/></radialGradient><radialGradient id="glowG"><stop offset="0" stop-color="#7dff3a" stop-opacity=".85"/><stop offset="1" stop-color="#7dff3a" stop-opacity="0"/></radialGradient><radialGradient id="glowB"><stop offset="0" stop-color="#3da5ff" stop-opacity=".9"/><stop offset="1" stop-color="#3da5ff" stop-opacity="0"/></radialGradient><pattern id="hatch" width="1.2" height="1.2" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="1.2" stroke="#1f2a2d" stroke-width=".5"/></pattern>'+
- '<marker id="arF" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ff5a36"/></marker>'+
- '<marker id="arA" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7dff3a"/></marker></defs>';
- // outside labels
- h+=`<text x="30" y="${Y(51.6)}" font-size="1.1" fill="#6f8a7c" text-anchor="middle">North: back greenbelt</text>`;
- h+=`<text x="12" y="${Y(-5.6)}" font-size="1.1" fill="#6f8a7c" text-anchor="middle">South: street</text>`;
- h+=`<polyline points="${[[0,24],[-0.6,24],[-0.6,49.4],[0.4,49.4]].map(p=>p[0]+','+Y(p[1])).join(' ')}" fill="none" stroke="#b48a5a" stroke-width=".3" stroke-dasharray="1 .35"><title>Fence</title></polyline>`;
- h+=`<polyline points="${[[2.8,49.4],[38.6,49.4],[38.6,13],[36,13]].map(p=>p[0]+','+Y(p[1])).join(' ')}" fill="none" stroke="#b48a5a" stroke-width=".3" stroke-dasharray="1 .35"/><line x1="0.4" y1="${Y(49.4)}" x2="2.8" y2="${Y(49.4)}" stroke="#a8e61d" stroke-width=".6"><title>Back gate</title></line><text x="3.4" y="${Y(49.9)}" font-size=".85" font-weight="700" fill="#a8e61d" text-anchor="start">Back gate</text>`;
- h+=`<text x="38.1" y="${Y(30)}" font-size=".8" fill="#b48a5a" transform="rotate(-90 38.1 ${Y(30)})" text-anchor="middle">Fence</text>`;
- for(const r of rooms){
-  const sel=S.mode==='escape'&&!r.out&&(S.room===r.id||S.all);
-  h+=`<g class="${r.out?'':'room'}" data-room="${r.id}"><rect x="${r.x}" y="${Y(r.y+r.h)}" width="${r.w}" height="${r.h}" fill="${r.out?'url(#hatch)':r.fill}" stroke="${sel?'#a8e61d':r.out?'#3e5a52':'#dfe8e2'}" stroke-width="${sel?.35:r.out?.18:.25}" ${r.out?'stroke-dasharray=".8 .6"':''}/>`;
-  const cx=r.x+r.w/2,cy=r.vert||r.out?Y(r.y+r.h/2):Y(r.y+r.h)+(r.h<6?1.5:1.8);
-  h+=r.vert?(S.mode==='light'?'':`<text transform="translate(${cx+.4} ${cy}) rotate(-90)" font-size=".95" fill="#dfe8e2" text-anchor="middle">${r.name}</text>`)
-          :`<text x="${cx}" y="${cy}" font-size="${r.w<11?1:1.15}" font-weight="700" fill="${r.out?'#7e978c':'#eef3ea'}" text-anchor="middle">${r.name}</text>`;
-  h+='</g>';
- }
- for(const [x1,y1,x2,y2] of [[10.15,31.5,21.85,31.5],[22,24.15,22,36.85],[22.15,24,25.35,24]])
-  h+=`<line x1="${x1}" y1="${Y(y1)}" x2="${x2}" y2="${Y(y2)}" stroke="#36322a" stroke-width=".32"/><line x1="${x1}" y1="${Y(y1)}" x2="${x2}" y2="${Y(y2)}" stroke="#8a948e" stroke-width=".08" stroke-dasharray=".4 .4"><title>Open, no wall</title></line>`;
- for(const w of windows){const [x1,y1,x2,y2]=w.v?[w.x,w.y-w.w/2,w.x,w.y+w.w/2]:[w.x-w.w/2,w.y,w.x+w.w/2,w.y];
-  h+=`<line x1="${x1}" y1="${Y(y1)}" x2="${x2}" y2="${Y(y2)}" stroke="#4fd0e8" stroke-width=".55"><title>${w.n}</title></line>`;}
- for(const d of doors){const [x1,y1,x2,y2]=d.v?[d.x,d.y-d.w/2,d.x,d.y+d.w/2]:[d.x-d.w/2,d.y,d.x+d.w/2,d.y];
-  h+=`<line x1="${x1}" y1="${Y(y1)}" x2="${x2}" y2="${Y(y2)}" stroke="${d.ext?'#a8e61d':'#9aa7ff'}" stroke-width="${d.ext?.7:.5}"><title>${d.n}</title></line>`;}
- h+=`<g><rect x="0.8" y="${Y(44.5)}" width="2.2" height="5" rx=".6" fill="#2f8cff"/><text transform="translate(2.25 ${Y(42)}) rotate(90)" font-size=".95" font-weight="700" fill="#fff" text-anchor="middle">G-BAG</text><title>G-bag (go bag)</title></g>`;
- // fireplace
- h+=`<rect x="29.45" y="${Y(11.3)}" width="2.6" height="1.3" fill="#c98a3c"><title>Fireplace</title></rect>`;
- if(S.mode==='light'){
-  for(const l of lights){const on=S.on.includes(l.id),rr=l.k==='flood'?4.2:l.k==='path'?2.4:3.6;
-   if(on)h+=`<circle cx="${l.x}" cy="${Y(l.y)}" r="${rr+(cc(l.id)?.6:0)}" fill="url(#glow${cc(l.id)})" pointer-events="none"/>`;}
-  for(const l of lights){const on=S.on.includes(l.id);
-   h+=`<g class="lt" data-light="${l.id}" tabindex="0" role="button" aria-label="${l.n}"><circle cx="${l.x}" cy="${Y(l.y)}" r="1.1" fill="transparent"/><circle cx="${l.x}" cy="${Y(l.y)}" r="${l.k==='path'?.45:.6}" fill="${on?({R:'#ff3b30',O:'#ff9a1f',G:'#7dff3a',B:'#3da5ff'}[cc(l.id)]||'#ffcf6b'):'#0b0f11'}" stroke="${({R:'#ff3b30',O:'#ff9a1f',G:'#7dff3a',B:'#3da5ff'}[cc(l.id)])||'#ffcf6b'}" stroke-width=".22"/><title>${l.n}</title></g>`;}
- }
- for(const s of sensors){const c=s.k==='co'?'#ff8f6b':s.k==='sug'?'#ffffff':'#a8e61d';
-  if(S.mode==='escape'&&s.k==='oc')continue;
-  h+=s.k==='sug'?`<rect x="${s.x-.5}" y="${Y(s.y)-.5}" width="1" height="1" fill="none" stroke="${c}" stroke-width=".18" stroke-dasharray=".3 .2"><title>${s.n}</title></rect>`
-   :`<rect x="${s.x-.45}" y="${Y(s.y)-.45}" width=".9" height=".9" rx=".2" fill="${c}"><title>${s.n}</title></rect>`;}
- if(S.mode==='escape'){
-  const ids=S.all?Object.keys(routes):(S.room?[S.room]:[]);
-  let gi=0;
-  const line=(pts,dash,w)=>{const g='rg'+(gi++),a=pts[0],z=pts[pts.length-1];
-   return `<linearGradient id="${g}" gradientUnits="userSpaceOnUse" x1="${a[0]}" y1="${Y(a[1])}" x2="${z[0]}" y2="${Y(z[1])}"><stop offset="0" stop-color="#ff3b30"/><stop offset=".5" stop-color="#ff9a1f"/><stop offset="1" stop-color="#7dff3a"/></linearGradient><polyline class="route" points="${pts.map(p=>p[0]+','+Y(p[1])).join(' ')}" fill="none" stroke="url(#${g})" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="${dash}" marker-end="url(#arA)"/><circle cx="${a[0]}" cy="${Y(a[1])}" r=".55" fill="#ff3b30"/>`;};
-  for(const id of ids){const R=routes[id];if(!S.all&&R.c)h+=line(R.c,'1 .5 .2 .5',.4);h+=line(R.b,'.2 .8',S.all?.32:.45);h+=line(R.a,'2 1.2',S.all?.4:.6);}
-  const paw=(x,y)=>`<g fill="#a8e61d"><ellipse cx="${x}" cy="${y+.35}" rx=".55" ry=".45"/><circle cx="${x-.55}" cy="${y-.3}" r=".2"/><circle cx="${x-.2}" cy="${y-.55}" r=".2"/><circle cx="${x+.2}" cy="${y-.55}" r=".2"/><circle cx="${x+.55}" cy="${y-.3}" r=".2"/></g>`;
-  h+=paw(FRONT[0]+2.2,Y(FRONT[1])+1.45)+`<text x="${FRONT[0]+3.2}" y="${Y(FRONT[1])+1.8}" font-size=".9" fill="#a8e61d">Blu safety point</text>`;
-  h+=paw(REAR[0]+12.2,Y(REAR[1])+.2)+`<text x="${REAR[0]+13.2}" y="${Y(REAR[1])+.6}" font-size=".9" fill="#a8e61d">Blu safety point</text>`;
-  for(const [p,t] of [[FRONT,'Street meet-up'],[REAR,'Rear meet-up']])
-   {const L=false;h+=`<circle cx="${p[0]}" cy="${Y(p[1])}" r="1.1" fill="#3da5ff" stroke="#bfe3ff" stroke-width=".2"/><text x="${p[0]+(L?-1.6:1.6)}" y="${Y(p[1])+.4}" font-size="1.05" font-weight="700" fill="#3da5ff" text-anchor="${L?'end':'start'}">${t}</text>`;}
- }
- svg.innerHTML=h;
+const sec=document.getElementById('bludorant'),btns=[...sec.querySelectorAll('[data-c]')];
+btns.forEach(b=>b.addEventListener('click',()=>{
+ btns.forEach(x=>x.setAttribute('aria-pressed',x===b));
+ const k=b.dataset.c==='#111114';
+ sec.style.setProperty('--c',b.dataset.c);sec.style.setProperty('--on',k?'#fff':'#08080a');
+ document.getElementById('shade').textContent=b.textContent.trim();
+}));
 }
-
-function side(){
- const el=document.getElementById('side');let h='';
- if(S.mode==='light'){
-  h+='<section><h2>Scenes</h2><div class="row">'+Object.keys(scenes).map(k=>`<button data-scene="${k}">${k}</button>`).join('')+'</div><p class="note">Tap a light on the map, or use the switches below. Exit chase runs three light paths, over and over: the hall lights toward the front door, the Bedroom 2 lights west to its patio door, and the primary bedroom lights west to its door into the hall. Hall: red, green, green. Bedroom 2: orange, green, green. Primary bedroom: red, orange, green. The lights outside the Bedroom 2 door, the patio slider and the front door stay solid green. One beep at the start of each loop.</p></section>';
-  const groups={};for(const l of lights){const g=l.r==='outside'?'Outside':l.r==='yard'?'Yard night path (along the fence)':rooms.find(r=>r.id===l.r).name;(groups[g]=groups[g]||[]).push(l);}
-  h+='<section><h2>Lights ('+S.on.length+' of '+lights.length+' on)</h2>'+Object.entries(groups).map(([g,ls])=>`<h3>${g}</h3>`+ls.map(l=>`<div class="light"><span>${l.n}</span><button class="sw ${S.on.includes(l.id)?'on':''}" data-light="${l.id}" aria-pressed="${S.on.includes(l.id)}" aria-label="${l.n}"></button></div>`).join('')).join('')+'</section>';
-  h+='<section><h2>Automation plan</h2>'+rules.map(r=>`<div class="rule"><b>When</b> ${r[0]}<br><b>Then</b> ${r[1]}</div>`).join('')+'<p class="note">Rules to build in n8n once it is running. Light names are a starting point; rename them to match your real fixtures.</p></section>';
- }else{
-  const R=routes[S.room],rn=S.room?rooms.find(r=>r.id===S.room).name:'';
-  h+='<section><h2>Pick a room</h2><div class="row">'+rooms.filter(r=>!r.out).map(r=>`<button data-pick="${r.id}" class="${!S.all&&S.room===r.id?'on':''}">${r.name}</button>`).join('')+`<button data-none="1" class="${!S.all&&!S.room?'on':''}">None</button><button data-all="1" class="${S.all?'on':''}">Fire drill: show all</button></div></section>`;
-  if(!S.all&&!S.room)h+='<section><h2>No room picked</h2><p>The map is clear. Pick a room to see its ways out, or press Fire drill: show all.</p></section>';
-  else if(!S.all)h+=`<section><h2>${rn}</h2><p><span class="tag t1">Way out 1</span></p><ol>${R.at.map(t=>`<li>${t}</li>`).join('')}</ol><p><span class="tag t2">Way out 2</span></p><ol>${R.bt.map(t=>`<li>${t}</li>`).join('')}</ol>${R.c?`<p><span class="tag t2">Way out 3</span></p><ol>${R.ct.map(t=>`<li>${t}</li>`).join('')}</ol>`:''}</section>`;
-  else h+='<section><h2>Fire drill</h2><p>Every room shows two ways out: one to the blue meet-up spot out front, one to the blue meet-up spot out back. Long dashes are way out 1, dots are way out 2. Red is where you start, green is the way out.</p></section>';
-  h+='<section><h2>Safety to-do</h2><ol><li>Add a smoke alarm inside each bedroom (white dashed boxes on the map).</li><li>Add a CO alarm near the door to the garage, since the garage is attached.</li><li>Keep the G-bag (go bag) on the back patio by the west fence, and grab it on the way out the back.</li><li>Blu\'s safety points are the two meet-up spots, out front by the street and out back past the gate.</li><li>All windows are treated as fixed, so every way out uses a door. Keep the hall, doors and back gate clear.</li><li>Show everyone the red release cord on the garage door.</li><li>Practice both ways out twice a year, once at night.</li></ol><p class="note">Suggestions for this plan. Local fire code has the final say. In a fire, get out first, then call 911.</p></section>';
- }
- h+='<section><div class="row"><button id="copy">Copy plan as JSON</button><span id="cmsg" class="copied" aria-live="polite"></span></div><p class="note">For Assistant One or n8n: rooms, lights, sensors, rules and routes.</p></section>';
- el.innerHTML=h;
- document.getElementById('mLight').className=S.mode==='light'?'on':'';
- document.getElementById('mEscape').className=S.mode==='escape'?'on':'';
-}
-
-function render(){draw();side();window.claude?.hot?.snapshot?.(()=>S);}
-function toggle(id){S.on=S.on.includes(id)?S.on.filter(x=>x!==id):[...S.on,id];render();}
-
-document.addEventListener('click',e=>{
- const t=e.target.closest('[data-light],[data-scene],[data-pick],[data-all],[data-room],#mLight,#mEscape,#copy');if(!t)return;
- if(t.id==='helpBtn'){return helpNow();}
- if(t.id==='listenBtn'){return toggleListen(t);}
- if(t.id==='mLight'){S.mode='light';return render();}
- if(t.id==='mEscape'){S.mode='escape';return render();}
- if(t.id==='copy'){const data={name:'Assistant One home escape plan',units:'feet',rooms,doors,windows,lights,sensors,scenes,rules:rules.map(r=>({when:r[0],then:r[1]})),routes};
-  navigator.clipboard.writeText(JSON.stringify(data,null,2)).then(()=>{document.getElementById('cmsg').textContent='Copied'},()=>{document.getElementById('cmsg').textContent='Copy blocked here'});return;}
- if(t.dataset.light){chase(false);return toggle(t.dataset.light);}
- if(t.dataset.scene){S.on=[...scenes[t.dataset.scene]];chase(t.dataset.scene==='Exit chase');return render();}
- if(t.dataset.pick){S.room=t.dataset.pick;S.all=false;return render();}
- if(t.dataset.all){S.all=true;return render();}
- if(t.dataset.none){S.room=null;S.all=false;return render();}
- if(t.dataset.room&&S.mode==='escape'&&routes[t.dataset.room]){S.room=t.dataset.room;S.all=false;return render();}
-});
-document.addEventListener('keydown',e=>{const t=e.target.closest?.('.lt');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();toggle(t.dataset.light);}});
-
-const start=d=>{if(d&&d.mode)S=Object.assign(S,d);else S.on=[...scenes['Night path']];render();};
-window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
-}
-
-const HELP_MSG='Calmly follow the green. Go to the blue.';
-function sayHelp(){try{const u=new SpeechSynthesisUtterance(HELP_MSG);u.rate=.9;u.pitch=1;speechSynthesis.cancel();speechSynthesis.speak(u);const u2=new SpeechSynthesisUtterance(HELP_MSG);u2.rate=.9;speechSynthesis.speak(u2);}catch(e){}}
-function helpNow(){S.on=[...scenes['Exit chase']];chase(true);S.mode='escape';S.all=true;render();sayHelp();}
-let REC=null,listening=false;
-function toggleListen(b){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){b.textContent='Voice listening not supported in this browser';return;}
- if(listening){listening=false;try{REC&&REC.stop();}catch(e){}b.classList.remove('on');b.textContent='Listen for help: off';return;}
- REC=new SR();REC.continuous=true;REC.interimResults=true;REC.lang='en-US';
- REC.onresult=ev=>{for(let i=ev.resultIndex;i<ev.results.length;i++){const w=ev.results[i][0].transcript.toLowerCase();if(/\b(help|ayuda|danger|fire|alarm|alarms|peligro|fuego|alarma)\b/.test(w)){helpNow();break;}}};
- REC.onend=()=>{if(listening){try{REC.start();}catch(e){}}};
- try{REC.start();listening=true;b.classList.add('on');b.textContent='Listen for help: on';}catch(e){}}
 </script>
 </body>
 </html>

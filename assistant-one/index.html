@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assistant One home escape plan</title>
+<meta name="claude:search" content="An interactive floor plan of a single-story house with a two-car garage, used as a home-safety planner. Switch between a lighting plan, where each light can be turned on or off and grouped into scenes, and an escape-route view that draws two ways out of every room to outdoor meet-up spots. Dark blueprint look with lime green accents, like a smart-home control panel or fire evacuation map.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#101416;--panel:#181e21;--line:#2a3338;--ink:#eef3ea;--mute:#9fb0a8;--lime:#a8e61d;--fire:#ff5a36;--alt:#ffd34d;--glass:#4fd0e8;--warm:#ffcf6b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+header{padding:20px 20px 8px;max-width:1300px;margin:auto}
+h1{font-size:clamp(28px,4.5vw,44px);line-height:1.05;margin:0 0 6px}
+header p{margin:0;color:var(--mute)}
+.modes{display:flex;gap:8px;flex-wrap:wrap;padding:12px 20px;max-width:1300px;margin:auto}
+button{font:inherit;color:var(--ink);background:var(--panel);border:2px solid var(--line);border-radius:12px;min-height:44px;padding:8px 16px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+button.on{background:var(--lime);color:#111;border-color:var(--lime);font-weight:700}
+main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;padding:0 20px 28px;max-width:1300px;margin:auto}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+.map{align-self:start;position:sticky;top:8px;background:#0b0f11;border:2px solid var(--line);border-radius:16px;padding:8px}
+svg{display:block;width:100%;height:auto;touch-action:manipulation}
+.side{display:flex;flex-direction:column;gap:14px}
+section{background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:16px}
+h2{font-size:22px;margin:0 0 10px}
+h3{font-size:18px;margin:14px 0 6px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.light{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}
+.light:last-child{border:0}
+.sw{width:64px;min-width:64px;padding:0;border-radius:22px;position:relative}
+.sw::after{content:"";position:absolute;top:7px;left:8px;width:26px;height:26px;border-radius:50%;background:var(--mute);transition:left .15s}
+.sw.on::after{left:28px;background:#111}
+ol{margin:4px 0 0;padding-left:22px}
+li{margin:4px 0}
+.tag{display:inline-block;font-size:14px;padding:2px 10px;border-radius:20px;font-weight:700;color:#111}
+.t1{background:linear-gradient(90deg,#ff3b30,#ff9a1f,#7dff3a)}.t2{background:none;color:var(--ink);border:2px dotted #ff9a1f}
+.note{color:var(--mute);font-size:15px}
+.rule{padding:8px 0;border-bottom:1px solid var(--line)}.rule:last-child{border:0}
+.rule b{color:var(--lime)}
+.copied{color:var(--lime);margin-left:8px}
+.room{cursor:pointer}
+.room:hover rect{stroke:var(--lime)}
+.lt{cursor:pointer}
+@keyframes march{to{stroke-dashoffset:-4}}
+.route{animation:march 1s linear infinite}
+@media(prefers-reduced-motion:reduce){.route{animation:none}.sw::after{transition:none}}
+.help{background:#c0392b!important;color:#fff!important;font-weight:800;letter-spacing:.08em}
+.listen.on{background:#3da5ff!important;color:#06121c!important}
+.helpnote{max-width:1300px;margin:0 auto;padding:0 20px 8px;font-size:.85em;opacity:.8}
+</style>
+</head>
+<body>
+<header>
+<h1>Assistant One home escape plan</h1>
+<p>Assistant One home plan. North is the back of the house (greenbelt). South is the street. Kitchen, dining, hall and living room are open, with no walls between them.</p>
+</header>
+<div class="modes" role="tablist">
+<button id="mLight" role="tab">Lighting plan</button>
+<button id="mEscape" role="tab">Escape routes</button>
+<button id="helpBtn" class="help">HELP</button>
+<button id="listenBtn" class="listen">Listen for help: off</button>
+</div>
+<p class="helpnote">Press HELP, or turn on listening and say "help", "danger", "fire" or "alarm" (or "ayuda", "peligro", "fuego"). Assistant One answers: "Calmly follow the green. Go to the blue."</p>
+<main>
+<div class="map"><svg id="plan" viewBox="-1 -3 42 60" aria-label="Floor plan"></svg></div>
+<div class="side" id="side"></div>
+</main>
+
+<script>
+{
+const Y=y=>50-y;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const rooms=[
+ {id:'patioW',name:'Exterior patio',x:0,y:24,w:10,h:23,out:1},
+ {id:'entry',name:'Entry patio',x:22,y:0,w:14,h:10,out:1},
+ {id:'garage',name:'2-car garage',x:0,y:0,w:22,h:24,fill:'#2b3235'},
+ {id:'living',name:'Living room',x:22,y:10,w:14,h:14,fill:'#3a3226'},
+ {id:'dining',name:'Dining',x:10,y:24,w:12,h:7.5,fill:'#3a2f28'},
+ {id:'kitchen',name:'Kitchen',x:10,y:31.5,w:12,h:5.5,fill:'#3d3a2a'},
+ {id:'hall',name:'Hall',x:22,y:24,w:3.5,h:13,fill:'#2f3a30',vert:1},
+ {id:'bed2',name:'Bedroom 2',x:10,y:37,w:15.5,h:10,fill:'#2e3a2c'},
+ {id:'primary',name:'Primary bedroom',x:25.5,y:34,w:10.5,h:13,fill:'#2e3a2c'},
+ {id:'pbath',name:'Primary bath',x:25.5,y:29,w:10.5,h:5,fill:'#233538'},
+ {id:'gbath',name:'Guest bath',x:25.5,y:24,w:10.5,h:5,fill:'#233538'}
+];
+// doors: x,y = centre, v = on a vertical wall, w = width, ext = goes outside
+const doors=[
+ {n:'Front door',x:24,y:10,w:3,ext:1},
+ {n:'Patio slider',x:10,y:27,w:5,v:1,ext:1},
+ {n:'Bed 2 patio door',x:10,y:40,w:3,v:1,ext:1},
+ {n:'Garage big door',x:11,y:0,w:16,ext:1},
+ {n:'Dining to garage door',x:16.5,y:24,w:3},
+ {n:'Garage to back patio door',x:5,y:24,w:3,ext:1},
+ {n:'Bed 2 door',x:23.75,y:37,w:3},
+ {n:'Primary door',x:25.5,y:35.6,w:2.6,v:1},
+ {n:'Primary bath door',x:25.5,y:31.5,w:2.4,v:1},
+ {n:'Guest bath door',x:25.5,y:26.5,w:2.4,v:1}
+];
+const windows=[
+ {n:'Bed 2 window',x:17,y:47,w:4},
+ {n:'Primary window',x:31,y:47,w:5},
+ {n:'Kitchen window',x:10,y:34.3,w:3.5,v:1},
+ {n:'Living window (east of fireplace)',x:34.05,y:10,w:3},
+ {n:'Living window (west of fireplace)',x:27.45,y:10,w:3}
+];
+const lights=[
+ {id:'L1',n:'Garage ceiling A',r:'garage',x:6,y:13,k:'ceiling'},
+ {id:'L2',n:'Garage ceiling B',r:'garage',x:16,y:13,k:'ceiling'},
+ {id:'L3',n:'Garage door flood (motion)',r:'outside',x:11,y:-1.6,k:'flood'},
+ {id:'L4',n:'Living room ceiling',r:'living',x:29,y:17.5,k:'ceiling'},
+ {id:'L5',n:'Front porch light',r:'outside',x:26.5,y:8.6,k:'flood'},
+ {id:'L6',n:'Entry patio lantern',r:'outside',x:33,y:4,k:'path'},
+ {id:'L7',n:'Dining pendant',r:'dining',x:16,y:27.75,k:'ceiling'},
+ {id:'L8',n:'Kitchen ceiling',r:'kitchen',x:16,y:34.25,k:'ceiling'},
+ {id:'L9',n:'Hall night light A',r:'hall',x:23.75,y:25.5,k:'path'},
+ {id:'L10',n:'Hall ceiling',r:'hall',x:23.75,y:30,k:'ceiling'},
+ {id:'L11',n:'Hall night light B',r:'hall',x:23.75,y:35.5,k:'path'},
+ {id:'L12',n:'Bedroom 2 ceiling',r:'bed2',x:17.75,y:42,k:'ceiling'},
+ {id:'B1',n:'Bed 2 path light 1 (orange)',r:'bed2',x:22,y:39.4,k:'path'},
+ {id:'B2',n:'Bed 2 path light 2 (green)',r:'bed2',x:18.6,y:39.4,k:'path'},
+ {id:'B3',n:'Bed 2 path light 3 (green)',r:'bed2',x:13.6,y:39.4,k:'path'},
+ {id:'L13',n:'Bed 2 patio door light',r:'outside',x:8.3,y:41.8,k:'flood'},
+ {id:'L14',n:'Patio slider flood (motion)',r:'outside',x:8.3,y:28.8,k:'flood'},
+ {id:'L15',n:'Primary bedroom ceiling',r:'primary',x:30.75,y:40.5,k:'ceiling'},
+ {id:'M1',n:'Primary path light 1 (red)',r:'primary',x:34.2,y:36,k:'path'},
+ {id:'M2',n:'Primary path light 2 (orange)',r:'primary',x:31,y:36,k:'path'},
+ {id:'M3',n:'Primary path light 3 (green)',r:'primary',x:27.6,y:36,k:'path'},
+ {id:'L16',n:'Primary bath vanity',r:'pbath',x:30.75,y:31.5,k:'ceiling'},
+ {id:'L17',n:'Guest bath vanity',r:'gbath',x:30.75,y:26.5,k:'ceiling'},
+ {id:'L19',n:'Garage patio door light',r:'outside',x:7.4,y:25.6,k:'flood'},
+ {id:'P1',n:'Yard path light 1',r:'yard',x:5,y:31,k:'path'},
+ {id:'P2',n:'Yard path light 2',r:'yard',x:5,y:37.5,k:'path'},
+ {id:'P3',n:'Yard path light 3',r:'yard',x:5,y:44,k:'path'},
+ {id:'P4',n:'Yard path light 4',r:'yard',x:11,y:48.6,k:'path'},
+ {id:'P5',n:'Yard path light 5',r:'yard',x:20,y:48.6,k:'path'},
+ {id:'P6',n:'Yard path light 6',r:'yard',x:29,y:48.6,k:'path'},
+ {id:'P7',n:'Yard path light 7',r:'yard',x:37.6,y:44,k:'path'},
+ {id:'P8',n:'Yard path light 8',r:'yard',x:37.6,y:35,k:'path'},
+ {id:'P9',n:'Yard path light 9',r:'yard',x:37.6,y:26,k:'path'},
+ {id:'P10',n:'Yard path light 10',r:'yard',x:37.6,y:17,k:'path'},
+ {id:'G1',n:'Back gate light',r:'yard',x:3.6,y:47.6,k:'flood'},
+ {id:'L18',n:'Rear greenbelt flood',r:'outside',x:7,y:45.5,k:'flood'}
+];
+const sensors=[
+ {n:'PIR hallway (motion)',x:23.75,y:28,k:'pir'},
+ {n:'Kitty (smoke / CO, hall)',x:23.75,y:32.6,k:'co'},
+ {n:'Alarm keypad / hub',x:23,y:12,k:'hub'},
+ {n:'OC sensor: front door',x:22.6,y:10,k:'oc'},
+ {n:'OC sensor: patio slider',x:10,y:30,k:'oc'},
+ {n:'OC sensor: Bed 2 patio door',x:10,y:42,k:'oc'},
+ {n:'OC sensor: garage big door',x:19.5,y:0,k:'oc'},
+ {n:'OC sensor: garage to back patio door',x:3,y:24,k:'oc'},
+ {n:'OC sensor: back gate',x:0.4,y:48.4,k:'oc'},
+ {n:'OC sensor: dining to garage door',x:18.4,y:24,k:'oc'},
+ {n:'Suggested: smoke alarm in Bedroom 2',x:12,y:43,k:'sug'},
+ {n:'Suggested: smoke alarm in primary bedroom',x:34.5,y:42.5,k:'sug'},
+ {n:'Suggested: CO alarm by garage door',x:19,y:26,k:'sug'}
+];
+const scenes={
+ 'All off':[],
+ 'Evening':['L4','L5','L7','L8','L10'],
+ 'Night path':['L9','L11','L16','L5','P1','P2','P3','P4','P5','P6','P7','P8','P9','P10','G1'],
+ 'Away':['L4','L5','L3','L18','L19'],
+ 'Exit chase':['L5','L6','L10'],
+ 'Emergency':lights.map(l=>l.id)
+};
+const FRONT=[29,-4.6],REAR=[1.6,51.4];
+const FW=[[23.75,5],[29,-4.6]];
+const viaSlider=[[10,27],[5,27],[5,48.2],[1.6,48.2],[1.6,51.4]];
+const routes={
+ bed2:{a:[[17.75,42],[12,40],[10,40],[6,40],[5,48.2],[1.6,48.2],[1.6,51.4]],at:['Go out the Bed 2 patio door (west wall).','Cross the yard to the back gate (north-west corner).','Meet at the rear meet-up spot.'],
+       b:[[17.75,42],[22,40],[23.75,37],[23.75,10],...FW],bt:['If the patio door is blocked, go out the bedroom door into the hall.','Down the hall and through the living room.','Out the front door to the street meet-up spot.']},
+ primary:{a:[[30.75,40.5],[27,35.6],[23.75,35.6],[23.75,10],...FW],at:['Out the bedroom door into the hall.','Straight down the hall and through the living room.','Out the front door to the street meet-up spot.'],
+          b:[[30.75,40.5],[27,35.6],[23.75,35.6],[23.75,31],[21,29],[11,27],...viaSlider],bt:['Out the bedroom door into the hall.','Turn into the dining area and out the patio slider.','Out the back gate to the rear meet-up spot.'],
+          c:[[30.75,40.5],[27,35.6],[23.75,35.6],[23.75,37.6],[21,40],[12,40],[10,40],[6,40],[5,48.2],[1.6,48.2],[1.6,51.4]],ct:['Out the bedroom door into the hall.','Through the Bedroom 2 door and out its patio door.','Out the back gate to the rear meet-up spot.']},
+ kitchen:{a:[[16,34.25],[15,29],[11,27],...viaSlider],at:['Step into the dining area.','Out the patio slider.','Walk to the back gate and out to the rear meet-up spot.'],
+          b:[[16,34.25],[16.5,29],[16.5,24],[13,12],[11,0],[11,-3],[29,-4.6]],bt:['Step into the dining area, then through the door into the garage.','Open the big garage door. Pull the red release cord if the power is out.','Walk to the street meet-up spot.']},
+ dining:{a:[[16,27.75],...viaSlider],at:['Out the patio slider.','Walk to the back gate and out to the rear meet-up spot.'],
+         b:[[16,27.75],[16.5,24],[13,12],[11,0],[11,-3],[29,-4.6]],bt:['Through the door into the garage.','Open the big garage door. Pull the red release cord if the power is out.','Walk to the street meet-up spot.']},
+ hall:{a:[[23.75,31],[23.75,10],...FW],at:['Down the hall, through the living room.','Out the front door.'],
+       b:[[23.75,31],[21,29],[11,27],...viaSlider],bt:['Through the dining area.','Out the patio slider, then out the back gate to the rear meet-up spot.']},
+ pbath:{a:[[30.75,31.5],[25.5,31.5],[23.75,31.5],[23.75,10],...FW],at:['Into the hall.','Down the hall, through the living room.','Out the front door.'],
+        b:[[30.75,31.5],[25.5,31.5],[23.75,30],[21,29],[11,27],...viaSlider],bt:['Into the hall.','Through the dining area and out the patio slider.']},
+ gbath:{a:[[30.75,26.5],[25.5,26.5],[23.75,26],[23.75,10],...FW],at:['Into the hall.','Through the living room.','Out the front door.'],
+        b:[[30.75,26.5],[25.5,26.5],[23.75,27],[21,28],[11,27],...viaSlider],bt:['Into the hall.','Through the dining area and out the patio slider.']},
+ living:{a:[[29,17.5],[24,11.5],[24,10],...FW],at:['Out the front door.','Walk to the street meet-up spot.'],
+         b:[[29,17.5],[23.75,22],[23.75,25],[20,27.5],[11,27],...viaSlider],bt:['Up into the hall, then the dining area.','Out the patio slider, then out the back gate to the rear meet-up spot.']},
+ garage:{a:[[11,12],[11,0],[11,-3],[29,-4.6]],at:['Never go back into the house.','Open the big garage door (red release cord if no power).','Walk to the street meet-up spot.'],
+         b:[[11,12],[5,22],[5,24],[5,48.2],[1.6,48.2],[1.6,51.4]],bt:['Never go back into the house.','Out the back door of the garage onto the patio.','Walk to the back gate and out to the rear meet-up spot.']}
+};
+const rules=[
+ ['Kitty (smoke / CO) goes off','Emergency scene: every light on, so every way out is lit. Hall lights chase toward the front door Bedroom 2 lights chase west to its patio door, and primary bedroom lights chase to its door, with a beep at the start of each loop.'],
+ ['PIR hallway sees motion at night','Hall night lights A and B on for 2 minutes.'],
+ ['Front door OC opens after dark','Front porch light on for 5 minutes.'],
+ ['Patio slider, Bed 2 door or garage back door opens after dark','Patio slider flood, Bed 2 door light and garage patio door light on.'],
+ ['Alarm armed to Away','Away scene.'],
+ ['Alarm disarmed after dark','Evening scene.'],
+ ['Back gate opens after dark','Back gate light and yard path lights on for 10 minutes.'],
+ ['Any back door opens after dark, or sunset','Yard path lights along the fence on until midnight.']
+];
+
+let S={mode:'light',on:[],room:'bed2',all:false};
+const FL=['L13','L14','L5','L6','L10'];
+const CHS=[['L11','L10','L9'],['B1','B2','B3'],['M1','M2','M3']],CH=CHS.flat(),CC={L11:'G',L10:'O',L9:'G',B1:'O',B2:'G',B3:'G',M1:'R',M2:'O',M3:'G',L13:'G',L14:'G',L5:'G',L6:'G'};
+const cc=id=>chT&&CC[id]?CC[id]:'';
+let AC=null;
+function beep(){try{if(!AC)return;const o=AC.createOscillator(),g=AC.createGain();o.type='square';o.frequency.value=1000;g.gain.setValueAtTime(.0001,AC.currentTime);g.gain.exponentialRampToValueAtTime(.25,AC.currentTime+.02);g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+.25);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+.3);}catch(e){}}let chT=null,chI=0;
+function chase(go){clearInterval(chT);chT=null;if(!go)return;chI=0;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume();}catch(e){}const step=()=>{const i=chI++%3;S.on=S.on.filter(x=>!CH.includes(x)&&!FL.includes(x));S.on.push(...FL);for(const c of CHS)S.on.push(c[i]);if(i===0)beep();render();};chT=setInterval(step,500);}
+
+function draw(){
+ const svg=document.getElementById('plan');
+ let h='<defs><radialGradient id="glow"><stop offset="0" stop-color="#ffd98a" stop-opacity=".75"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient>'+
+ '<radialGradient id="glowR"><stop offset="0" stop-color="#ff3b30" stop-opacity=".85"/><stop offset="1" stop-color="#ff3b30" stop-opacity="0"/></radialGradient><radialGradient id="glowO"><stop offset="0" stop-color="#ff9a1f" stop-opacity=".85"/><stop offset="1" stop-color="#ff9a1f" stop-opacity="0"/></radialGradient><radialGradient id="glowG"><stop offset="0" stop-color="#7dff3a" stop-opacity=".85"/><stop offset="1" stop-color="#7dff3a" stop-opacity="0"/></radialGradient><radialGradient id="glowB"><stop offset="0" stop-color="#3da5ff" stop-opacity=".9"/><stop offset="1" stop-color="#3da5ff" stop-opacity="0"/></radialGradient><pattern id="hatch" width="1.2" height="1.2" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="1.2" stroke="#1f2a2d" stroke-width=".5"/></pattern>'+
+ '<marker id="arF" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ff5a36"/></marker>'+
+ '<marker id="arA" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7dff3a"/></marker></defs>';
+ // outside labels
+ h+=`<text x="30" y="${Y(51.6)}" font-size="1.1" fill="#6f8a7c" text-anchor="middle">North: back greenbelt</text>`;
+ h+=`<text x="12" y="${Y(-5.6)}" font-size="1.1" fill="#6f8a7c" text-anchor="middle">South: street</text>`;
+ h+=`<polyline points="${[[0,24],[-0.6,24],[-0.6,49.4],[0.4,49.4]].map(p=>p[0]+','+Y(p[1])).join(' ')}" fill="none" stroke="#b48a5a" stroke-width=".3" stroke-dasharray="1 .35"><title>Fence</title></polyline>`;
+ h+=`<polyline points="${[[2.8,49.4],[38.6,49.4],[38.6,13],[36,13]].map(p=>p[0]+','+Y(p[1])).join(' ')}" fill="none" stroke="#b48a5a" stroke-width=".3" stroke-dasharray="1 .35"/><line x1="0.4" y1="${Y(49.4)}" x2="2.8" y2="${Y(49.4)}" stroke="#a8e61d" stroke-width=".6"><title>Back gate</title></line><text x="3.4" y="${Y(49.9)}" font-size=".85" font-weight="700" fill="#a8e61d" text-anchor="start">Back gate</text>`;
+ h+=`<text x="38.1" y="${Y(30)}" font-size=".8" fill="#b48a5a" transform="rotate(-90 38.1 ${Y(30)})" text-anchor="middle">Fence</text>`;
+ for(const r of rooms){
+  const sel=S.mode==='escape'&&!r.out&&(S.room===r.id||S.all);
+  h+=`<g class="${r.out?'':'room'}" data-room="${r.id}"><rect x="${r.x}" y="${Y(r.y+r.h)}" width="${r.w}" height="${r.h}" fill="${r.out?'url(#hatch)':r.fill}" stroke="${sel?'#a8e61d':r.out?'#3e5a52':'#dfe8e2'}" stroke-width="${sel?.35:r.out?.18:.25}" ${r.out?'stroke-dasharray=".8 .6"':''}/>`;
+  const cx=r.x+r.w/2,cy=r.vert||r.out?Y(r.y+r.h/2):Y(r.y+r.h)+(r.h<6?1.5:1.8);
+  h+=r.vert?(S.mode==='light'?'':`<text transform="translate(${cx+.4} ${cy}) rotate(-90)" font-size=".95" fill="#dfe8e2" text-anchor="middle">${r.name}</text>`)
+          :`<text x="${cx}" y="${cy}" font-size="${r.w<11?1:1.15}" font-weight="700" fill="${r.out?'#7e978c':'#eef3ea'}" text-anchor="middle">${r.name}</text>`;
+  h+='</g>';
+ }
+ for(const [x1,y1,x2,y2] of [[10.15,31.5,21.85,31.5],[22,24.15,22,36.85],[22.15,24,25.35,24]])
+  h+=`<line x1="${x1}" y1="${Y(y1)}" x2="${x2}" y2="${Y(y2)}" stroke="#36322a" stroke-width=".32"/><line x1="${x1}" y1="${Y(y1)}" x2="${x2}" y2="${Y(y2)}" stroke="#8a948e" stroke-width=".08" stroke-dasharray=".4 .4"><title>Open, no wall</title></line>`;
+ for(const w of windows){const [x1,y1,x2,y2]=w.v?[w.x,w.y-w.w/2,w.x,w.y+w.w/2]:[w.x-w.w/2,w.y,w.x+w.w/2,w.y];
+  h+=`<line x1="${x1}" y1="${Y(y1)}" x2="${x2}" y2="${Y(y2)}" stroke="#4fd0e8" stroke-width=".55"><title>${w.n}</title></line>`;}
+ for(const d of doors){const [x1,y1,x2,y2]=d.v?[d.x,d.y-d.w/2,d.x,d.y+d.w/2]:[d.x-d.w/2,d.y,d.x+d.w/2,d.y];
+  h+=`<line x1="${x1}" y1="${Y(y1)}" x2="${x2}" y2="${Y(y2)}" stroke="${d.ext?'#a8e61d':'#9aa7ff'}" stroke-width="${d.ext?.7:.5}"><title>${d.n}</title></line>`;}
+ h+=`<g><rect x="0.8" y="${Y(44.5)}" width="2.2" height="5" rx=".6" fill="#2f8cff"/><text transform="translate(2.25 ${Y(42)}) rotate(90)" font-size=".95" font-weight="700" fill="#fff" text-anchor="middle">G-BAG</text><title>G-bag (go bag)</title></g>`;
+ // fireplace
+ h+=`<rect x="29.45" y="${Y(11.3)}" width="2.6" height="1.3" fill="#c98a3c"><title>Fireplace</title></rect>`;
+ if(S.mode==='light'){
+  for(const l of lights){const on=S.on.includes(l.id),rr=l.k==='flood'?4.2:l.k==='path'?2.4:3.6;
+   if(on)h+=`<circle cx="${l.x}" cy="${Y(l.y)}" r="${rr+(cc(l.id)?.6:0)}" fill="url(#glow${cc(l.id)})" pointer-events="none"/>`;}
+  for(const l of lights){const on=S.on.includes(l.id);
+   h+=`<g class="lt" data-light="${l.id}" tabindex="0" role="button" aria-label="${l.n}"><circle cx="${l.x}" cy="${Y(l.y)}" r="1.1" fill="transparent"/><circle cx="${l.x}" cy="${Y(l.y)}" r="${l.k==='path'?.45:.6}" fill="${on?({R:'#ff3b30',O:'#ff9a1f',G:'#7dff3a',B:'#3da5ff'}[cc(l.id)]||'#ffcf6b'):'#0b0f11'}" stroke="${({R:'#ff3b30',O:'#ff9a1f',G:'#7dff3a',B:'#3da5ff'}[cc(l.id)])||'#ffcf6b'}" stroke-width=".22"/><title>${l.n}</title></g>`;}
+ }
+ for(const s of sensors){const c=s.k==='co'?'#ff8f6b':s.k==='sug'?'#ffffff':'#a8e61d';
+  if(S.mode==='escape'&&s.k==='oc')continue;
+  h+=s.k==='sug'?`<rect x="${s.x-.5}" y="${Y(s.y)-.5}" width="1" height="1" fill="none" stroke="${c}" stroke-width=".18" stroke-dasharray=".3 .2"><title>${s.n}</title></rect>`
+   :`<rect x="${s.x-.45}" y="${Y(s.y)-.45}" width=".9" height=".9" rx=".2" fill="${c}"><title>${s.n}</title></rect>`;}
+ if(S.mode==='escape'){
+  const ids=S.all?Object.keys(routes):(S.room?[S.room]:[]);
+  let gi=0;
+  const line=(pts,dash,w)=>{const g='rg'+(gi++),a=pts[0],z=pts[pts.length-1];
+   return `<linearGradient id="${g}" gradientUnits="userSpaceOnUse" x1="${a[0]}" y1="${Y(a[1])}" x2="${z[0]}" y2="${Y(z[1])}"><stop offset="0" stop-color="#ff3b30"/><stop offset=".5" stop-color="#ff9a1f"/><stop offset="1" stop-color="#7dff3a"/></linearGradient><polyline class="route" points="${pts.map(p=>p[0]+','+Y(p[1])).join(' ')}" fill="none" stroke="url(#${g})" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="${dash}" marker-end="url(#arA)"/><circle cx="${a[0]}" cy="${Y(a[1])}" r=".55" fill="#ff3b30"/>`;};
+  for(const id of ids){const R=routes[id];if(!S.all&&R.c)h+=line(R.c,'1 .5 .2 .5',.4);h+=line(R.b,'.2 .8',S.all?.32:.45);h+=line(R.a,'2 1.2',S.all?.4:.6);}
+  const paw=(x,y)=>`<g fill="#a8e61d"><ellipse cx="${x}" cy="${y+.35}" rx=".55" ry=".45"/><circle cx="${x-.55}" cy="${y-.3}" r=".2"/><circle cx="${x-.2}" cy="${y-.55}" r=".2"/><circle cx="${x+.2}" cy="${y-.55}" r=".2"/><circle cx="${x+.55}" cy="${y-.3}" r=".2"/></g>`;
+  h+=paw(FRONT[0]+2.2,Y(FRONT[1])+1.45)+`<text x="${FRONT[0]+3.2}" y="${Y(FRONT[1])+1.8}" font-size=".9" fill="#a8e61d">Blu safety point</text>`;
+  h+=paw(REAR[0]+12.2,Y(REAR[1])+.2)+`<text x="${REAR[0]+13.2}" y="${Y(REAR[1])+.6}" font-size=".9" fill="#a8e61d">Blu safety point</text>`;
+  for(const [p,t] of [[FRONT,'Street meet-up'],[REAR,'Rear meet-up']])
+   {const L=false;h+=`<circle cx="${p[0]}" cy="${Y(p[1])}" r="1.1" fill="#3da5ff" stroke="#bfe3ff" stroke-width=".2"/><text x="${p[0]+(L?-1.6:1.6)}" y="${Y(p[1])+.4}" font-size="1.05" font-weight="700" fill="#3da5ff" text-anchor="${L?'end':'start'}">${t}</text>`;}
+ }
+ svg.innerHTML=h;
+}
+
+function side(){
+ const el=document.getElementById('side');let h='';
+ if(S.mode==='light'){
+  h+='<section><h2>Scenes</h2><div class="row">'+Object.keys(scenes).map(k=>`<button data-scene="${k}">${k}</button>`).join('')+'</div><p class="note">Tap a light on the map, or use the switches below. Exit chase runs three light paths, over and over: the hall lights toward the front door, the Bedroom 2 lights west to its patio door, and the primary bedroom lights west to its door into the hall. Hall: red, green, green. Bedroom 2: orange, green, green. Primary bedroom: red, orange, green. The lights outside the Bedroom 2 door, the patio slider and the front door stay solid green. One beep at the start of each loop.</p></section>';
+  const groups={};for(const l of lights){const g=l.r==='outside'?'Outside':l.r==='yard'?'Yard night path (along the fence)':rooms.find(r=>r.id===l.r).name;(groups[g]=groups[g]||[]).push(l);}
+  h+='<section><h2>Lights ('+S.on.length+' of '+lights.length+' on)</h2>'+Object.entries(groups).map(([g,ls])=>`<h3>${g}</h3>`+ls.map(l=>`<div class="light"><span>${l.n}</span><button class="sw ${S.on.includes(l.id)?'on':''}" data-light="${l.id}" aria-pressed="${S.on.includes(l.id)}" aria-label="${l.n}"></button></div>`).join('')).join('')+'</section>';
+  h+='<section><h2>Automation plan</h2>'+rules.map(r=>`<div class="rule"><b>When</b> ${r[0]}<br><b>Then</b> ${r[1]}</div>`).join('')+'<p class="note">Rules to build in n8n once it is running. Light names are a starting point; rename them to match your real fixtures.</p></section>';
+ }else{
+  const R=routes[S.room],rn=S.room?rooms.find(r=>r.id===S.room).name:'';
+  h+='<section><h2>Pick a room</h2><div class="row">'+rooms.filter(r=>!r.out).map(r=>`<button data-pick="${r.id}" class="${!S.all&&S.room===r.id?'on':''}">${r.name}</button>`).join('')+`<button data-none="1" class="${!S.all&&!S.room?'on':''}">None</button><button data-all="1" class="${S.all?'on':''}">Fire drill: show all</button></div></section>`;
+  if(!S.all&&!S.room)h+='<section><h2>No room picked</h2><p>The map is clear. Pick a room to see its ways out, or press Fire drill: show all.</p></section>';
+  else if(!S.all)h+=`<section><h2>${rn}</h2><p><span class="tag t1">Way out 1</span></p><ol>${R.at.map(t=>`<li>${t}</li>`).join('')}</ol><p><span class="tag t2">Way out 2</span></p><ol>${R.bt.map(t=>`<li>${t}</li>`).join('')}</ol>${R.c?`<p><span class="tag t2">Way out 3</span></p><ol>${R.ct.map(t=>`<li>${t}</li>`).join('')}</ol>`:''}</section>`;
+  else h+='<section><h2>Fire drill</h2><p>Every room shows two ways out: one to the blue meet-up spot out front, one to the blue meet-up spot out back. Long dashes are way out 1, dots are way out 2. Red is where you start, green is the way out.</p></section>';
+  h+='<section><h2>Safety to-do</h2><ol><li>Add a smoke alarm inside each bedroom (white dashed boxes on the map).</li><li>Add a CO alarm near the door to the garage, since the garage is attached.</li><li>Keep the G-bag (go bag) on the back patio by the west fence, and grab it on the way out the back.</li><li>Blu\'s safety points are the two meet-up spots, out front by the street and out back past the gate.</li><li>All windows are treated as fixed, so every way out uses a door. Keep the hall, doors and back gate clear.</li><li>Show everyone the red release cord on the garage door.</li><li>Practice both ways out twice a year, once at night.</li></ol><p class="note">Suggestions for this plan. Local fire code has the final say. In a fire, get out first, then call 911.</p></section>';
+ }
+ h+='<section><div class="row"><button id="copy">Copy plan as JSON</button><span id="cmsg" class="copied" aria-live="polite"></span></div><p class="note">For Assistant One or n8n: rooms, lights, sensors, rules and routes.</p></section>';
+ el.innerHTML=h;
+ document.getElementById('mLight').className=S.mode==='light'?'on':'';
+ document.getElementById('mEscape').className=S.mode==='escape'?'on':'';
+}
+
+function render(){draw();side();window.claude?.hot?.snapshot?.(()=>S);}
+function toggle(id){S.on=S.on.includes(id)?S.on.filter(x=>x!==id):[...S.on,id];render();}
+
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-light],[data-scene],[data-pick],[data-all],[data-room],#mLight,#mEscape,#copy');if(!t)return;
+ if(t.id==='helpBtn'){return helpNow();}
+ if(t.id==='listenBtn'){return toggleListen(t);}
+ if(t.id==='mLight'){S.mode='light';return render();}
+ if(t.id==='mEscape'){S.mode='escape';return render();}
+ if(t.id==='copy'){const data={name:'Assistant One home escape plan',units:'feet',rooms,doors,windows,lights,sensors,scenes,rules:rules.map(r=>({when:r[0],then:r[1]})),routes};
+  navigator.clipboard.writeText(JSON.stringify(data,null,2)).then(()=>{document.getElementById('cmsg').textContent='Copied'},()=>{document.getElementById('cmsg').textContent='Copy blocked here'});return;}
+ if(t.dataset.light){chase(false);return toggle(t.dataset.light);}
+ if(t.dataset.scene){S.on=[...scenes[t.dataset.scene]];chase(t.dataset.scene==='Exit chase');return render();}
+ if(t.dataset.pick){S.room=t.dataset.pick;S.all=false;return render();}
+ if(t.dataset.all){S.all=true;return render();}
+ if(t.dataset.none){S.room=null;S.all=false;return render();}
+ if(t.dataset.room&&S.mode==='escape'&&routes[t.dataset.room]){S.room=t.dataset.room;S.all=false;return render();}
+});
+document.addEventListener('keydown',e=>{const t=e.target.closest?.('.lt');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();toggle(t.dataset.light);}});
+
+const start=d=>{if(d&&d.mode)S=Object.assign(S,d);else S.on=[...scenes['Night path']];render();};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+
+const HELP_MSG='Calmly follow the green. Go to the blue.';
+function sayHelp(){try{const u=new SpeechSynthesisUtterance(HELP_MSG);u.rate=.9;u.pitch=1;speechSynthesis.cancel();speechSynthesis.speak(u);const u2=new SpeechSynthesisUtterance(HELP_MSG);u2.rate=.9;speechSynthesis.speak(u2);}catch(e){}}
+function helpNow(){S.on=[...scenes['Exit chase']];chase(true);S.mode='escape';S.all=true;render();sayHelp();}
+let REC=null,listening=false;
+function toggleListen(b){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){b.textContent='Voice listening not supported in this browser';return;}
+ if(listening){listening=false;try{REC&&REC.stop();}catch(e){}b.classList.remove('on');b.textContent='Listen for help: off';return;}
+ REC=new SR();REC.continuous=true;REC.interimResults=true;REC.lang='en-US';
+ REC.onresult=ev=>{for(let i=ev.resultIndex;i<ev.results.length;i++){const w=ev.results[i][0].transcript.toLowerCase();if(/\b(help|ayuda|danger|fire|alarm|alarms|peligro|fuego|alarma)\b/.test(w)){helpNow();break;}}};
+ REC.onend=()=>{if(listening){try{REC.start();}catch(e){}}};
+ try{REC.start();listening=true;b.classList.add('on');b.textContent='Listen for help: on';}catch(e){}}
+</script>
+</body>
+</html>

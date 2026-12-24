@@ -4,7 +4,7 @@
 
 Assistant One is a hands-free helper you wear while you work. It is being built and field-tested by Oli Black, one real job at a time.
 
-Live demo: **[oliblack.xyz](https://oliblack.xyz)**
+Live demo: **[oliblack.xyz/assistant-one](https://oliblack.xyz/assistant-one/)**
 
 ---
 
