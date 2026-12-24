@@ -48,7 +48,7 @@ nav a:hover{text-decoration:underline;text-underline-offset:5px}
 .go{display:flex;flex-wrap:wrap;gap:10px}
 
 #assistant{background:var(--lime)}
-#assistant svg{width:100%;max-width:500px;margin:auto;display:block}
+#assistant .two>img{height:clamp(620px,64vw,900px);width:auto;margin:auto;filter:drop-shadow(0 18px 16px #3c5a0055)}
 
 #bludorant{--c:#f5187f;--on:#08080a;background:var(--c);color:var(--on);transition:background .25s}
 .disc{background:radial-gradient(closest-side,#fff 99%,#fff0);width:min(100%,660px);aspect-ratio:1;margin:auto;display:grid;place-items:center}
@@ -117,19 +117,10 @@ footer a{display:inline-block;padding:10px 0;margin-right:22px}
 <div class="txt">
 <h2>Assistant One</h2>
 <p>A wearable helper that keeps you safe. It can show you the way out of a house: walk away from red, toward green.</p>
+<p>The leather case holds your Bludorant. This is a concept design.</p>
 <a class="btn" href="assistant-one/">Try the escape plan</a>
 </div>
-<svg viewBox="0 0 500 540" role="img" aria-label="Drawing of Assistant One: a tablet with the Blu logo worn on a stand, with lime green cables and a power bank">
-<ellipse cx="250" cy="512" rx="190" ry="18" fill="#7fb20c"/>
-<g stroke="#08080a" stroke-width="14" stroke-linecap="round"><path d="M250 400V470M250 452L130 508M250 452L370 508"/></g>
-<path d="M214 34q36-16 72 0l-4 62q74 14 122 44 22 16 20 56l-38 96-20 126q-116 34-232 0l-20-126-38-96q-2-40 20-56 48-30 122-44z" fill="#fff" stroke="#08080a" stroke-width="7" stroke-linejoin="round"/>
-<path d="M282 96q74 14 122 44 22 16 20 56l-38 96-20 126q-34 10-70 14 40-170-14-336z" fill="#dfe4e6"/>
-<path d="M176 108L150 420M324 108L350 420" stroke="#08080a" stroke-width="16"/>
-<rect x="146" y="150" width="208" height="158" rx="16" fill="#08080a"/><rect x="158" y="162" width="184" height="134" rx="6" fill="#f4f6f7"/>
-<image href="img/logo-black.png" x="195" y="168" width="110" height="122"/>
-<rect x="190" y="334" width="120" height="58" rx="12" fill="#08080a"/><g fill="#a8e61d"><circle cx="212" cy="363" r="5"/><circle cx="230" cy="363" r="5"/><circle cx="248" cy="363" r="5"/></g>
-<path d="M310 362q74 4 74-64t-30-68" fill="none" stroke="#08080a" stroke-width="17" stroke-linecap="round"/><path d="M310 362q74 4 74-64t-30-68" fill="none" stroke="#a8e61d" stroke-width="9" stroke-linecap="round"/>
-</svg>
+<img src="img/assistant-one.webp" width="502" height="1343" alt="Assistant One: a white torso on a tripod with a tablet, a lime green cable, a power bank, and a black leather case holding three Bludorants">
 </div></section>
 <div class="chk"></div>
 
