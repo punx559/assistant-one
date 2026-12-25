@@ -48,7 +48,15 @@ nav a:hover{text-decoration:underline;text-underline-offset:5px}
 .go{display:flex;flex-wrap:wrap;gap:10px}
 
 #assistant{background:var(--lime)}
-#assistant .two>img{width:100%;max-width:620px;height:auto;margin:auto}
+#assistant .two>.tv{max-width:620px;margin:auto}
+.tv{position:relative;width:100%;aspect-ratio:5/6;overflow:hidden;background:#000;border-radius:5%/4.2%;isolation:isolate}
+.tv .ghost{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.45;margin:0;border-radius:0}
+.tv canvas{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:screen}
+.tv::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.30) 0 1px,transparent 1px 3px),radial-gradient(ellipse at 50% 48%,transparent 34%,rgba(0,0,0,.72) 74%,#000 100%)}
+.tv b{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap;color:#fff;font-weight:850;font-stretch:125%;font-size:clamp(28px,4.1vw,54px);line-height:1;text-shadow:0 0 18px rgba(255,255,255,.45)}
+#pool .tv .stamp,.tv .stamp{position:absolute;z-index:2;left:3%;bottom:2.4%;width:7%;height:auto;margin:0;border-radius:0}
+.ph{position:relative;padding:0;max-width:380px;margin:auto}.ph>img{position:relative;z-index:2;display:block;width:100%;height:auto}
+.tv.in-ph{position:absolute;z-index:1;left:3%;top:1.4%;width:94%;height:40.8%;aspect-ratio:auto;border-radius:0}.tv.in-ph b{font-size:clamp(20px,2.3vw,30px)}
 
 #bludorant{--c:#f5187f;--on:#08080a;background:var(--c);color:var(--on);transition:background .25s}
 .disc{background:radial-gradient(closest-side,#fff 99%,#fff0);width:min(100%,660px);aspect-ratio:1;margin:auto;display:grid;place-items:center}
@@ -133,15 +141,15 @@ footer a{display:inline-block;padding:10px 0;margin-right:22px}
 <p>The leather case holds your Bludorant. Kitty Detector, the carbon monoxide alarm, comes standard. This is a concept design.</p>
 <a class="btn" href="assistant-one/">Try the escape plan</a>
 </div>
-<img src="img/coming-soon-assistant.jpg" width="1300" height="1560" alt="Blacked out, blurry picture that says Coming soon">
+<div class="tv" role="img" aria-label="Coming soon. An old black and white TV screen fading in and out."><img class="ghost" src="img/tv-assistant.jpg" alt=""><canvas aria-hidden="true"></canvas><b aria-hidden="true">Coming soon</b><img class="stamp" src="img/logo-white.png" alt=""></div>
 </div></section>
 <div class="chk"></div>
 
 <section id="body"><div class="in">
 <h2>Something new is coming.</h2>
 <div class="two" style="margin-top:36px;gap:28px;align-items:start">
-<div class="txt"><img src="img/coming-soon-front.jpg" width="1300" height="1560" alt="Blacked out, blurry picture that says Coming soon"><h3>Front</h3></div>
-<div class="txt"><img src="img/coming-soon-back.jpg" width="1300" height="1560" alt="Blacked out, blurry picture that says Coming soon"><h3>Back</h3></div>
+<div class="txt"><div class="tv" role="img" aria-label="Coming soon. An old black and white TV screen fading in and out."><img class="ghost" src="img/tv-front.jpg" alt=""><canvas aria-hidden="true"></canvas><b aria-hidden="true">Coming soon</b><img class="stamp" src="img/logo-white.png" alt=""></div><h3>Front</h3></div>
+<div class="txt"><div class="tv" role="img" aria-label="Coming soon. An old black and white TV screen fading in and out."><img class="ghost" src="img/tv-back.jpg" alt=""><canvas aria-hidden="true"></canvas><b aria-hidden="true">Coming soon</b><img class="stamp" src="img/logo-white.png" alt=""></div><h3>Back</h3></div>
 </div>
 <p style="margin-top:32px">Concept design, drawn from my working mock-up.</p>
 </div></section>
@@ -149,7 +157,7 @@ footer a{display:inline-block;padding:10px 0;margin-right:22px}
 
 <section id="pool"><div class="in">
 <div class="two">
-<img src="img/coming-soon-pool.jpg" width="1300" height="1560" alt="Blacked out, blurry picture that says Coming soon">
+<div class="tv" role="img" aria-label="Coming soon. An old black and white TV screen fading in and out."><img class="ghost" src="img/tv-pool.jpg" alt=""><canvas aria-hidden="true"></canvas><b aria-hidden="true">Coming soon</b><img class="stamp" src="img/logo-white.png" alt=""></div>
 <div class="txt">
 <h2>Leave your cues. Keep an eye on them.</h2>
 <p>Assistant One for pool players. It holds the case you already own, streams your match and watches your things when you walk away.</p>
@@ -160,7 +168,7 @@ footer a{display:inline-block;padding:10px 0;margin-right:22px}
 <div class="txt">
 <h3>Check it from your phone</h3>
 <p>See your cues live. Know every piece is still there.</p>
-<img class="phone" src="img/phone-app-soon.webp" width="750" height="1613" alt="Phone screen with the video blacked out and marked Coming soon, the alarm on, and every item marked here">
+<div class="phone ph"><div class="tv in-ph" role="img" aria-label="Coming soon. An old black and white TV screen fading in and out."><img class="ghost" src="img/tv-phone.jpg" alt=""><canvas aria-hidden="true"></canvas><b aria-hidden="true">Coming soon</b></div><img src="img/phone-window.webp" width="750" height="1613" alt="Phone screen with the video marked Coming soon, the alarm on, and every item marked here"></div>
 </div>
 <div class="txt">
 <h3>The real one, in testing</h3>
@@ -240,5 +248,6 @@ btns.forEach(b=>b.addEventListener('click',()=>{
 }));
 }
 </script>
+<script src="tv.js"></script>
 </body>
 </html>
