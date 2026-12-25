@@ -63,6 +63,8 @@ The goal: one day, Assistant One fits on your wrist and shows you the way out of
 | File | What it does |
 |---|---|
 | `index.html` | The home escape plan web page |
+| `assistant-one/` | The Assistant One page |
+| `blu-dog-coin/` | The Blu Dog Coin page |
 | `CNAME` | Points the site to oliblack.xyz |
 | `README.md` | This page |
 

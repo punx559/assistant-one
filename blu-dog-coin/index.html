@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blu Dog Coin ($BLUDOG) | Barter Coin on Ethereum</title>
+<meta name="claude:search" content="Fan website for BLUDOG COIN ($BLUDOG), a fixed-supply barter token on Ethereum named after a husky called Blu. A live counter shows how long the coin has been on chain; visitors tap Blu to hear him bark, pet him once a day with their name, climb a petting-streak board, ring a bell for a howl and read the mission, in English or Spanish. Night-blue page with coins raining down, like a meme-coin or community token landing page.">
+<meta name="description" content="Blu Dog Coin ($BLUDOG) is a fun barter coin on Ethereum named after Blu, a real husky. Trade coins for skills, crafts and help. English y Español. ¡Vamos, familia!">
+<meta name="keywords" content="Blu Dog Coin, BLUDOG, $BLUDOG, bludogcoin, barter coin, community coin, dog coin, meme coin, husky coin, Ethereum token, ERC-20, Oli Black, Blu the husky, moneda de trueque, moneda de perro, comunidad, Vamos familia">
+<meta name="author" content="Oli Black">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0a1233">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Blu Dog Coin">
+<meta property="og:title" content="Blu Dog Coin ($BLUDOG): the barter coin with a real dog">
+<meta property="og:description" content="Trade coins for skills, crafts and help. Meet Blu, pet him daily, and join the familia. English y Español.">
+<meta property="og:url" content="https://bludogcoin.xyz/">
+<link rel="canonical" href="https://bludogcoin.xyz/">
+<meta property="og:image" content="https://bludogcoin.xyz/img/coin.png">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_MX">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Blu Dog Coin ($BLUDOG)">
+<meta name="twitter:description" content="The barter coin named after Blu, a real husky. Trade coins for skills, crafts and help. ¡Vamos, familia!">
+<link rel="icon" type="image/png" href="img/coin.png">
+<link rel="apple-touch-icon" href="img/coin.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Blu Dog Coin","alternateName":["BLUDOG COIN","$BLUDOG","bludogcoin"],"url":"https://bludogcoin.xyz/","inLanguage":["en","es"]},{"@type":"Organization","name":"Blu Dog Coin","founder":{"@type":"Person","name":"Oli Black"},"description":"A barter community coin on Ethereum named after Blu, a real husky.","contactPoint":{"@type":"ContactPoint","contactType":"customer support","email":"info@bludogcoin.xyz","availableLanguage":["English","Spanish"]}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@400;700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: warm and playful, a happy dog talking to friends and family; short lines, big numbers.
+IDEA: a stadium scoreboard at night, counting every second Blu's coin has lived on the blockchain, with coins falling like snow.
+PICTURE: Blu the cream-and-tan husky, big, sitting on a glowing blue ring, wagging when tapped.
+COLOUR and TYPE: deep night navy, electric blue lead, gold accent for bells and buttons; Fredoka titles, Nunito reading, mono for numbers.
+LAYOUT: sticky bar; counter hero; meet Blu; pet Blu; mission and bell; launch and milestones; honest part; footer.
+*/
+:root{color-scheme:dark;--bg:#0a1233;--bg2:#0f1a45;--card:#13225a;--line:#2a3f8f;--ink:#f3f6ff;--soft:#b9c4ee;--blu:#2f6bff;--blu2:#5aa2ff;--gold:#ffc83d;--gold2:#e8a200}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,4vw,42px);margin-bottom:14px}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+html[data-lang=en] [lang=es]:not(html),html[data-lang=es] [lang=en]:not(html){display:none!important}
+.wrap{max-width:1180px;margin:0 auto;position:relative;z-index:1}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px);position:relative}
+.card{background:color-mix(in srgb,var(--card) 92%,transparent);border:2px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,28px)}
+.btn{font:800 17px Nunito,sans-serif;min-height:48px;padding:0 22px;border-radius:999px;border:0;cursor:pointer;display:inline-flex;align-items:center;gap:8px;background:var(--blu);color:#fff}
+.btn.gold{background:var(--gold);color:#1b1500}
+.btn.ghost{background:transparent;border:2px solid var(--blu2);color:var(--ink)}
+.btn:disabled{opacity:.6;cursor:default}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.soft{color:var(--soft)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#rain{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<canvas id="rain" aria-hidden="true"></canvas>
+
+<style>
+.top{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px max(5vw,16px);background:rgba(10,18,51,.9);backdrop-filter:blur(8px);border-bottom:2px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font:700 20px Fredoka,sans-serif;color:var(--ink);text-decoration:none}
+.brand img{width:40px;height:40px}
+.tools{display:flex;gap:8px;align-items:center}
+.seg{display:flex;border:2px solid var(--blu2);border-radius:999px;overflow:hidden}
+.seg button{font:800 15px Nunito,sans-serif;min-height:44px;min-width:52px;padding:0 12px;border:0;background:transparent;color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--blu2);color:#06123a}
+.snd{min-width:44px;min-height:44px;border-radius:50%;border:2px solid var(--blu2);background:transparent;color:var(--ink);font-size:18px;cursor:pointer}
+@media(max-width:520px){.brand span{display:none}}
+</style>
+<style>
+.obx{background:#08080a;color:#fff;font:700 16px/1.2 Archivo,Verdana,sans-serif}
+.obx nav{max-width:1240px;margin:auto;padding:0 max(3vw,12px);display:flex;flex-wrap:wrap;align-items:center;gap:0 20px}
+.obx a{color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:8px;min-height:44px}
+.obx a:hover{text-decoration:underline;text-underline-offset:5px}
+.obx a[aria-current]{color:#a8e61d}
+.obx i{display:block;height:10px;background:repeating-conic-gradient(#08080a 0 25%,#fff 0 50%) 0 0/10px 10px}
+</style>
+<div class="obx"><nav aria-label="Oli Black"><a href="../">← Oli Black</a><a href="../assistant-one/">Assistant One</a><a href="../#bludorant">Bludorant</a><a href="../blu-dog-coin/" aria-current="page">Blu Dog Coin</a></nav><i></i></div>
+<header class="top">
+  <a class="brand" href="#top"><img src="img/coin.png" alt="Blu Dog Coin logo" width="40" height="40"><span>BLUDOG COIN</span></a>
+  <div class="tools">
+    <button class="snd" id="snd" type="button" aria-pressed="true" aria-label="Sound on">🔊</button>
+    <div class="seg" role="group" aria-label="Language / Idioma">
+      <button type="button" id="b-en" aria-pressed="true">EN</button>
+      <button type="button" id="b-es" aria-pressed="false">ES</button>
+    </div>
+  </div>
+</header>
+
+<style>
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.hero h1{font-size:clamp(46px,8vw,92px);letter-spacing:-.01em}
+.hero h1 b{display:block;color:transparent;-webkit-text-stroke:2px var(--ink)}
+.lead{font-size:clamp(18px,2vw,21px);max-width:34ch;margin:16px 0 22px}
+.lead strong{color:#fff}
+.clock{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cell{background:var(--card);border:2px solid var(--line);border-bottom:4px solid var(--gold);border-radius:18px;padding:14px 18px}
+.cell b{display:block;font:700 clamp(40px,6vw,64px)/1 "JetBrains Mono",monospace;font-variant-numeric:tabular-nums}
+.cell span{font-weight:900;font-size:13px;color:var(--soft)}
+.cell.days{grid-column:1/-1;background:var(--blu);border-color:var(--blu2)}
+.cell.days span{color:#dfe8ff}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.chips div{background:var(--bg2);border:2px solid var(--line);border-radius:12px;padding:6px 12px;font:500 14px "JetBrains Mono",monospace;white-space:nowrap}
+.chips em{font-style:normal;color:var(--blu2);font-weight:700}
+.rainbtns{display:flex;flex-wrap:wrap;gap:10px}
+.price{margin-top:18px}
+.price h3{font:700 22px "JetBrains Mono",monospace}
+.price p{margin:6px 0 10px}
+.soon{display:inline-block;background:var(--gold);color:#1b1500;font-weight:900;font-size:14px;border-radius:999px;padding:6px 14px}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1><span class="sr">Blu Dog Coin ($BLUDOG): barter coin on Ethereum. </span>BLUDOG<b>COIN</b></h1>
+      <p class="lead"><span lang="en">Every second on the blockchain, counted live. <strong>BLUDOG COIN</strong> went on Ethereum on <strong>December 6, 2026</strong>, and the clock hasn't stopped since.</span><span lang="es">Cada segundo en la blockchain, contado en vivo. <strong>BLUDOG COIN</strong> entró a Ethereum el <strong>6 de diciembre de 2026</strong>, y el reloj no ha parado.</span></p>
+      <div class="rainbtns">
+        <button class="btn" id="pauseRain" type="button"><span lang="en">Pause coin rain</span><span lang="es">Pausar lluvia</span></button>
+        <button class="btn ghost" id="moreRain" type="button"><span lang="en">Rain more coins</span><span lang="es">Más monedas</span></button>
+      </div>
+    </div>
+    <div>
+      <div class="clock" aria-live="off">
+        <div class="cell days"><b id="cD">0</b><span lang="en">DAYS ON CHAIN</span><span lang="es">DÍAS EN LA CADENA</span></div>
+        <div class="cell"><b id="cH">00</b><span lang="en">HOURS</span><span lang="es">HORAS</span></div>
+        <div class="cell"><b id="cM">00</b><span lang="en">MINUTES</span><span lang="es">MINUTOS</span></div>
+        <div class="cell"><b id="cS">00</b><span lang="en">SECONDS</span><span lang="es">SEGUNDOS</span></div>
+        <div class="cell"><b>560.5M</b><span lang="en">FIXED SUPPLY</span><span lang="es">SUMINISTRO FIJO</span></div>
+      </div>
+      <div class="chips">
+        <div><span lang="en">Total supply</span><span lang="es">Suministro</span>: <em>560,555,013</em> $BLUDOG</div>
+        <div><span lang="en">Total hours</span><span lang="es">Horas</span>: <em id="tH">0</em></div>
+        <div><span lang="en">Total minutes</span><span lang="es">Minutos</span>: <em id="tM">0</em></div>
+        <div><span lang="en">Total seconds</span><span lang="es">Segundos</span>: <em id="tS">0</em></div>
+      </div>
+      <div class="card price">
+        <h3>$BLUDOG / USD</h3>
+        <p class="soft"><span lang="en">No price feed yet. No made-up numbers here. The official contract address is posted below in the Launch section.</span><span lang="es">Aún no hay precio. Aquí no inventamos números. La dirección oficial del contrato está abajo, en Lanzamiento.</span></p>
+        <span class="soon"><span lang="en">Live price chart: coming soon</span><span lang="es">Gráfica en vivo: muy pronto</span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.meet{background:color-mix(in srgb,var(--bg2) 85%,transparent)}
+.meet .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,52px);align-items:center}
+.stage{position:relative;max-width:460px;margin:0 auto;width:100%}
+.stage button{all:unset;cursor:pointer;display:block;width:100%;border-radius:24px}
+.stage button:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+#blu{width:100%;height:auto;display:block}
+#blu .tail{transform-origin:292px 330px;transition:transform .2s}
+#blu.wag .tail{animation:wag .22s ease-in-out 6 alternate}
+#blu.wag .head{animation:tilt .5s ease-in-out}
+@keyframes wag{from{transform:rotate(-14deg)}to{transform:rotate(16deg)}}
+@keyframes tilt{50%{transform:rotate(-4deg) translateY(-4px)}}
+#blu .head{transform-origin:200px 200px}
+#collarCoin{cursor:pointer;transform-box:fill-box;transform-origin:center}
+#collarCoin.spin{animation:cspin .5s steps(6)}
+@keyframes cspin{50%{transform:scale(1.5) rotateY(180deg)}}
+.bubble{position:absolute;top:2%;right:0;background:#fff;color:#0a1233;font:700 clamp(17px,2.4vw,22px) Fredoka,sans-serif;padding:10px 18px;border-radius:20px;box-shadow:0 6px 0 rgba(0,0,0,.25);opacity:0;transform:scale(.6);transition:opacity .2s,transform .2s;pointer-events:none;max-width:80%}
+.bubble::after{content:"";position:absolute;left:24px;bottom:-12px;border:12px solid transparent;border-top-color:#fff;border-bottom:0}
+.bubble.on{opacity:1;transform:scale(1)}
+.hint{position:absolute;top:2%;left:0;background:var(--bg);border:2px solid var(--line);border-radius:999px;font-size:14px;font-weight:800;padding:4px 12px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.stats div{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 14px}
+.stats b{display:block;font:700 26px "JetBrains Mono",monospace}
+.stats span{font-size:13px;font-weight:900;color:var(--soft)}
+@media(max-width:820px){.meet .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band meet" id="blu-sec">
+  <div class="wrap">
+    <div class="stage">
+      <button type="button" id="bluBtn" aria-label="Tap Blu to hear him bark">
+      <svg id="blu" viewBox="0 0 400 430" aria-hidden="true">
+        <defs>
+          <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#2f6bff" stop-opacity=".55"/><stop offset="1" stop-color="#2f6bff" stop-opacity="0"/></radialGradient>
+          <linearGradient id="fur" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9b77f"/><stop offset="1" stop-color="#c98c52"/></linearGradient>
+        </defs>
+        <circle cx="200" cy="230" r="190" fill="url(#glow)"/>
+        <ellipse cx="200" cy="398" rx="150" ry="22" fill="none" stroke="#5aa2ff" stroke-width="5" opacity=".8"/>
+        <ellipse cx="200" cy="398" rx="120" ry="14" fill="#06102e" opacity=".7"/>
+        <path class="tail" d="M292 330 C350 320 372 262 340 214 C334 252 318 286 284 300 Z" fill="url(#fur)" stroke="#a8703d" stroke-width="2"/>
+        <path class="tail" d="M336 226 C352 252 344 290 316 306 C334 282 340 256 336 226Z" fill="#fff6e8"/>
+        <path d="M118 395 C104 330 120 262 160 236 L240 236 C280 262 296 330 282 395 Z" fill="url(#fur)" stroke="#a8703d" stroke-width="2"/>
+        <path d="M160 248 C150 300 162 360 200 392 C238 360 250 300 240 248 Z" fill="#fff6e8"/>
+        <ellipse cx="156" cy="392" rx="30" ry="15" fill="#fff6e8" stroke="#d8c3a6" stroke-width="2"/>
+        <ellipse cx="244" cy="392" rx="30" ry="15" fill="#fff6e8" stroke="#d8c3a6" stroke-width="2"/>
+        <path d="M150 238 Q200 262 250 238 L246 254 Q200 278 154 254Z" fill="#2f6bff" stroke="#1d47b8" stroke-width="2"/>
+        <circle cx="200" cy="276" r="24" fill="#fff" stroke="#5aa2ff" stroke-width="3"/>
+        <image id="collarCoin" href="img/coin.png" x="178" y="254" width="44" height="44"/>
+        <g class="head">
+          <path d="M108 120 L96 26 L176 86 Z" fill="url(#fur)" stroke="#a8703d" stroke-width="2"/>
+          <path d="M292 120 L304 26 L224 86 Z" fill="url(#fur)" stroke="#a8703d" stroke-width="2"/>
+          <path d="M118 108 L110 48 L160 88Z" fill="#f4a6b6"/><path d="M282 108 L290 48 L240 88Z" fill="#f4a6b6"/>
+          <ellipse cx="200" cy="160" rx="112" ry="96" fill="url(#fur)" stroke="#a8703d" stroke-width="2"/>
+          <path d="M200 84 C186 100 186 120 200 132 C214 120 214 100 200 84Z" fill="#fff6e8"/>
+          <path d="M96 170 C110 120 160 116 200 132 C240 116 290 120 304 170 C300 226 252 252 200 252 C148 252 100 226 96 170Z" fill="#fff6e8"/>
+          <ellipse cx="156" cy="160" rx="22" ry="24" fill="#fff"/><ellipse cx="244" cy="160" rx="22" ry="24" fill="#fff"/>
+          <circle cx="158" cy="162" r="17" fill="#3d8bff"/><circle cx="242" cy="162" r="17" fill="#3d8bff"/>
+          <circle cx="158" cy="162" r="9" fill="#0a1233"/><circle cx="242" cy="162" r="9" fill="#0a1233"/>
+          <circle cx="164" cy="155" r="5" fill="#fff"/><circle cx="248" cy="155" r="5" fill="#fff"/>
+          <ellipse cx="128" cy="200" rx="16" ry="9" fill="#ff9fb4" opacity=".7"/><ellipse cx="272" cy="200" rx="16" ry="9" fill="#ff9fb4" opacity=".7"/>
+          <path d="M184 196 Q200 186 216 196 Q214 212 200 214 Q186 212 184 196Z" fill="#5a3320"/>
+          <path d="M200 214 L200 224 M200 224 Q186 236 174 226 M200 224 Q214 236 226 226" stroke="#5a3320" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+          <path d="M190 230 Q200 252 210 230Z" fill="#ff6f8f"/>
+        </g>
+      </svg>
+      </button>
+      <span class="hint"><span lang="en">Tap Blu</span><span lang="es">Toca a Blu</span></span>
+      <div class="bubble" id="bubble" aria-live="polite">WOOF! WOOF!</div>
+    </div>
+    <div>
+      <h2><span lang="en">Blu: happy, wagging, barking daily</span><span lang="es">Blu: feliz, moviendo la cola, ladrando a diario</span></h2>
+      <p><span lang="en">Tail wagging and barking, every single day. Blu is a cream and light-tan husky with two blue eyes, and BLUDOG COIN is named for him. The coins falling around him are his own, with a few Ethereum coins dropping in between.</span><span lang="es">Moviendo la cola y ladrando, todos los días. Blu es un husky crema y canela claro con dos ojos azules, y BLUDOG COIN lleva su nombre. Las monedas que caen a su alrededor son suyas, con algunas de Ethereum entre ellas.</span></p>
+      <div class="stats">
+        <div><b id="barkN">0</b><span lang="en">your barks today</span><span lang="es">ladridos hoy</span></div>
+        <div><b id="dayN">1</b><span lang="en">day on chain</span><span lang="es">día en la cadena</span></div>
+        <div><b class="foreverN">…</b><span lang="en">taps for Blu, all time</span><span lang="es">toques para Blu, desde siempre</span></div>
+      </div>
+      <button class="btn" id="hearBark" type="button"><span lang="en">Hear Blu bark</span><span lang="es">Oír a Blu ladrar</span></button>
+      <p class="soft" style="font-size:15px"><span lang="en">Tap Blu himself, right on his picture, or tap the button. His tail wags and you'll hear him bark.</span><span lang="es">Toca a Blu en su foto o el botón. Mueve la cola y lo oirás ladrar.</span></p>
+    </div>
+  </div>
+</section>
+
+<style>
+.pet .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:start}
+.petbox h2{color:var(--gold)}
+.namerow{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.namerow input{flex:1 1 180px;font:700 17px Nunito,sans-serif;min-height:48px;border-radius:14px;border:2px solid var(--blu2);background:var(--bg);color:var(--ink);padding:0 14px}
+#petBtn{font-size:22px;min-height:64px;padding:0 30px;width:100%;justify-content:center;margin-top:6px}
+#petMsg{min-height:1.6em;font-weight:800;margin:12px 0 0}
+.total{font:700 18px "JetBrains Mono",monospace;margin:14px 0 0}
+.feed,.board{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
+.feed li,.board li{display:flex;justify-content:space-between;gap:10px;background:var(--bg2);border:2px solid var(--line);border-radius:12px;padding:8px 14px}
+.feed li span:last-child,.board li span:last-child{color:var(--soft);white-space:nowrap;font-size:15px}
+.board li:first-child{border-color:var(--gold)}
+.empty{color:var(--soft);font-style:italic}
+.paws{position:fixed;pointer-events:none;z-index:20;font-size:28px;animation:float 1.4s ease-out forwards}
+@keyframes float{to{transform:translateY(-160px) rotate(25deg);opacity:0}}
+@media(max-width:820px){.pet .wrap{grid-template-columns:minmax(0,1fr)}}
+.infobtn{margin-top:10px;width:100%;justify-content:center}
+.forever{margin:16px 0 0;background:var(--bg);border:2px solid var(--gold);border-radius:16px;padding:12px 16px;text-align:center}
+.forever b{display:block;font:700 clamp(36px,6vw,54px)/1.1 "JetBrains Mono",monospace;color:var(--gold);font-variant-numeric:tabular-nums}
+.forever span{font-weight:800;color:var(--soft);font-size:15px}
+.petform{display:none;margin-top:14px;background:var(--bg2);border:2px solid var(--blu2);border-radius:16px;padding:18px}
+.petform.show{display:block}
+.petform label{display:block;font-weight:800;font-size:16px;margin:0 0 6px}
+.petform input[type=email],.petform input[type=tel]{width:100%;font:700 17px Nunito,sans-serif;min-height:48px;border-radius:12px;border:2px solid var(--blu2);background:var(--bg);color:var(--ink);padding:0 14px;margin-bottom:14px}
+.petform .ok{display:flex;gap:10px;align-items:flex-start;font-weight:600;font-size:15px;margin:0 0 14px}
+.petform .ok input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--gold)}
+.petform .msg{font-weight:800;color:var(--gold);margin:10px 0 0;min-height:1.4em}
+.infopack{margin-top:14px;background:var(--bg2);border:2px solid var(--gold);border-radius:16px;padding:18px}
+.infopack ul{margin:8px 0 0;padding-left:20px;display:grid;gap:8px}
+</style>
+<section class="band pet" id="pet">
+  <div class="wrap">
+    <div class="card petbox">
+      <h2><span lang="en">Pet Blu, once a day</span><span lang="es">Acaricia a Blu, una vez al día</span></h2>
+      <p class="soft"><span lang="en">Type your first name, pet Blu, and he'll bark and howl to say he loves you. Come back every day to grow your streak.</span><span lang="es">Escribe tu nombre, acaricia a Blu y él te ladrará y aullará para decirte que te quiere. Vuelve cada día para hacer crecer tu racha.</span></p>
+      <div class="namerow">
+        <label for="petName" class="soft" style="flex-basis:100%;font-weight:800;font-size:15px"><span lang="en">Your first name (everyone visiting will see it)</span><span lang="es">Tu nombre (todos los visitantes lo verán)</span></label>
+        <input id="petName" maxlength="20" autocomplete="given-name" placeholder="Sally">
+      </div>
+      <button class="btn gold" id="petBtn" type="button">🐾 <span lang="en">Pet Blu</span><span lang="es">Acariciar a Blu</span></button>
+      <p id="petMsg" aria-live="polite"></p>
+      <div class="forever" aria-live="polite"><b class="foreverN">…</b><span lang="en">taps and pets for Blu, all time, from everyone</span><span lang="es">toques y caricias para Blu, de todos, desde siempre</span></div>
+      <p class="soft" id="petNote" style="font-size:14px"></p>
+      <button class="btn ghost infobtn" id="infoBtn" type="button" aria-expanded="false" aria-controls="petform">📦 <span lang="en">Get the Blu Dog Coin info pack</span><span lang="es">Recibe el paquete de información</span></button>
+      <form class="petform" id="petform" novalidate>
+        <label for="pf-email"><span lang="en">Your email</span><span lang="es">Tu correo</span></label>
+        <input type="email" id="pf-email" name="email" autocomplete="email" required>
+        <label for="pf-phone"><span lang="en">Phone for texts (optional)</span><span lang="es">Teléfono para mensajes (opcional)</span></label>
+        <input type="tel" id="pf-phone" name="phone" autocomplete="tel">
+        <label class="ok"><input type="checkbox" id="pf-ok" name="ok"><span><span lang="en">Yes, send me the Blu Dog Coin info pack.</span><span lang="es">Sí, mándame el paquete de información de Blu Dog Coin.</span></span></label>
+        <button class="btn gold" type="submit" style="width:100%;justify-content:center"><span lang="en">Send me the info</span><span lang="es">Mándame la información</span></button>
+        <p class="msg" id="pf-msg" aria-live="polite"></p>
+        <p class="soft" style="font-size:14px;margin:8px 0 0"><span lang="en">We only use this to send Blu Dog Coin news. No spam. You can stop anytime.</span><span lang="es">Solo lo usamos para mandarte noticias de Blu Dog Coin. Nada de spam. Puedes darte de baja cuando quieras.</span></p>
+      </form>
+      <div class="infopack" id="infopack" hidden tabindex="-1">
+        <h3 style="font-size:22px"><span lang="en">Your info pack</span><span lang="es">Tu paquete de información</span></h3>
+        <ul>
+          <li><span lang="en"><b>What it is:</b> BLUDOG COIN ($BLUDOG) is a barter coin on Ethereum. I give you a coin, you give a service.</span><span lang="es"><b>Qué es:</b> BLUDOG COIN ($BLUDOG) es una moneda de trueque en Ethereum. Yo te doy una moneda, tú das un servicio.</span></li>
+          <li><span lang="en"><b>How many:</b> 560,555,013 coins, fixed. 13 are gift coins, and 560,555,000 are held for Blu.</span><span lang="es"><b>Cuántas:</b> 560,555,013 monedas, cantidad fija. 13 son de regalo y 560,555,000 se guardan para Blu.</span></li>
+          <li><span lang="en"><b>No value:</b> It's made for fun and thank-yous, not for money. Never buy it expecting a profit.</span><span lang="es"><b>Sin valor:</b> Es por gusto y para dar las gracias, no por dinero. Nunca la compres esperando ganar.</span></li>
+          <li><span lang="en"><b>Stay safe:</b> Never share your wallet's secret recovery words with anyone, ever.</span><span lang="es"><b>Cuídate:</b> Nunca compartas las palabras secretas de tu billetera con nadie.</span></li>
+          <li><span lang="en"><b>Say hi:</b> Find Oli Black on his live stream, or write to info@bludogcoin.xyz.</span><span lang="es"><b>Saluda:</b> Busca a Oli Black en su transmisión en vivo, o escribe a info@bludogcoin.xyz.</span></li>
+        </ul>
+      </div>
+    </div>
+    <div>
+      <div class="card">
+        <h3 style="font-size:24px"><span lang="en">Recent pets</span><span lang="es">Caricias recientes</span></h3>
+        <ul class="feed" id="feed"></ul>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <h3 style="font-size:24px"><span lang="en">Top petters</span><span lang="es">Mejores rachas</span></h3>
+        <ol class="board" id="board"></ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.mission{background:color-mix(in srgb,var(--bg2) 85%,transparent)}
+.mission .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:start;max-width:860px}
+.mission .card p{margin:0 0 12px;max-width:62ch}
+.mission .big{font:700 22px Fredoka,sans-serif;color:#fff}
+.bell h3{font-size:26px;margin-bottom:8px}
+.bellicon{width:64px;height:64px;border-radius:50%;background:var(--gold);display:grid;place-items:center;font-size:30px;margin-bottom:12px}
+.bellicon.ring{animation:ring .18s 8 alternate}
+@keyframes ring{from{transform:rotate(-18deg)}to{transform:rotate(18deg)}}
+#bellStatus{font:500 14px/1.6 "JetBrains Mono",monospace;color:var(--soft);margin:10px 0 14px}
+.bellbtns{display:flex;flex-wrap:wrap;gap:10px}
+#howlBtn{width:100%;justify-content:center;min-height:60px;font-size:19px;margin-top:8px}
+.toast{position:fixed;right:16px;bottom:16px;z-index:30;background:rgba(10,18,51,.92);color:var(--ink);font:700 14px Nunito,sans-serif;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:12px;padding:8px 14px;box-shadow:0 4px 14px rgba(0,0,0,.35);max-width:min(320px,calc(100vw - 32px));transform:translateY(160%);visibility:hidden;transition:transform .3s,visibility .3s}
+.toast.on{transform:none;visibility:visible}
+@media(max-width:820px){.mission .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band mission" id="mission">
+  <div class="wrap">
+    <div class="card">
+      <h2><span lang="en">Mission statement</span><span lang="es">Nuestra misión</span></h2>
+      <div lang="en">
+        <p class="big">Woof! I'm Blu, a real dog with two blue eyes and a big heart.</p>
+        <p>Blu Dog Coin isn't about getting rich. It's a barter coin.</p>
+        <p>Long ago, miners and loggers swapped work and tools, and the Aztecs traded with cacao beans and cloth. We do the same thing: you trade a coin for a skill, a craft, a meal or a helping hand. A fixed table, a fixed bike, a lesson shared, it all counts.</p>
+        <p>Every coin is a thank-you between friends who become family. We learn from each other in English and Spanish, kids and grown-ups together, with open minds like a dog's.</p>
+        <p>Like Robin Hood, but only giving.</p>
+        <p class="big">¡Vamos, familia!</p>
+      </div>
+      <div lang="es">
+        <p class="big">¡Guau! Soy Blu, un perro de verdad con dos ojos azules y un gran corazón.</p>
+        <p>Blu Dog Coin no es para hacerse rico. Es una moneda de trueque.</p>
+        <p>Hace mucho, los mineros y leñadores cambiaban trabajo y herramientas, y los aztecas comerciaban con cacao y tela. Nosotros hacemos lo mismo: cambias una moneda por un oficio, una artesanía, una comida o una mano amiga. Una mesa arreglada, una bici arreglada, una lección compartida: todo cuenta.</p>
+        <p>Cada moneda es un gracias entre amigos que se vuelven familia. Aprendemos unos de otros en inglés y español, niños y grandes juntos, con la mente abierta como la de un perro.</p>
+        <p>Como Robin Hood, pero solo dando.</p>
+        <p class="big">¡Vamos, familia!</p>
+      </div>
+      <button class="btn gold" id="howlBtn" type="button">🔔 <span lang="en">Ring the bell, hear Blu howl</span><span lang="es">Toca la campana, oye a Blu aullar</span></button>
+    </div>
+  </div>
+</section>
+<div class="wrap" style="max-width:860px;padding:0 max(5vw,16px) 24px"><div class="card" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px"><h3 style="font-size:22px">🐶 <span lang="en">Blu's sounds</span><span lang="es">Sonidos de Blu</span></h3><button class="btn ghost" id="muteBlu" type="button" aria-pressed="true"></button></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<style>
+.barter .wrap{max-width:860px}
+.barter .tv{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;background:var(--bg2);border:2px solid var(--gold);border-radius:16px;padding:14px 18px;margin:16px 0}
+.barter .tv b{font:700 clamp(36px,6vw,52px)/1 "JetBrains Mono",monospace;color:var(--gold)}
+.barter .tv span{font-weight:800}
+.barter ol{margin:8px 0 14px;padding-left:22px;display:grid;gap:8px}
+.barter .ex{background:var(--bg2);border-left:4px solid var(--blu2);border-radius:10px;padding:10px 14px;margin:0 0 12px}
+</style>
+<section class="band barter" id="barter">
+  <div class="wrap">
+    <div class="card">
+      <h2><span lang="en">How a barter coin works</span><span lang="es">Cómo funciona una moneda de trueque</span></h2>
+      <div lang="en">
+        <p>Blu Dog Coin isn't sold for cash. People trade it with each other for things they make and do: a meal, a fixed bike, a haircut, a lesson, a helping hand.</p>
+        <ol>
+          <li>You offer a skill, a craft or some help.</li>
+          <li>You and the other person agree how many coins it's worth.</li>
+          <li>They send you the coins to your wallet. Later you can trade them with someone else for something you need.</li>
+        </ol>
+        <p class="ex"><b>Example:</b> you fix a neighbor's bike, and the two of you agree it's worth a couple of coins.</p>
+        <p class="soft" style="font-size:15px">There's no set price for a coin. It's a barter coin between friends, nobody promises you can cash a coin out, and it's not an investment.</p>
+      </div>
+      <div lang="es">
+        <p>Blu Dog Coin no se vende por dinero. La gente la intercambia entre sí por cosas que hace: una comida, una bici arreglada, un corte de pelo, una clase, una mano amiga.</p>
+        <ol>
+          <li>Ofreces un oficio, una artesanía o una ayuda.</li>
+          <li>Tú y la otra persona acuerdan cuántas monedas vale.</li>
+          <li>Te envían las monedas a tu cartera. Después puedes cambiarlas con alguien más por algo que necesites.</li>
+        </ol>
+        <p class="ex"><b>Ejemplo:</b> arreglas la bici de un vecino, y entre los dos acuerdan que vale un par de monedas.</p>
+        <p class="soft" style="font-size:15px">Una moneda no tiene precio fijo. Es una moneda de trueque entre amigos, nadie promete que puedas cambiarla por efectivo, y no es una inversión.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.launch .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+.facts{width:100%;border-collapse:collapse;margin-top:6px}
+.facts td{padding:10px 0;border-bottom:1px solid var(--line)}
+.facts td:last-child{text-align:right;font:700 15px "JetBrains Mono",monospace;white-space:nowrap}
+.miles{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:10px}
+.miles li{display:flex;gap:14px;align-items:center;background:var(--bg2);border:2px solid var(--line);border-radius:14px;padding:12px 14px}
+.miles li.done{border-color:var(--blu2);background:color-mix(in srgb,var(--blu) 30%,var(--bg2))}
+.miles i{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid var(--blu2);display:grid;place-items:center;font-style:normal;font-weight:900}
+.miles li.done i{background:var(--blu2);color:#06123a}
+.miles b{display:block}
+.miles small{color:var(--soft);font-size:14px}
+#nextMile{font-weight:800;margin:0}
+.ca{margin-top:18px;background:var(--bg2);border:2px solid var(--gold);border-radius:16px;padding:14px 16px}
+.ca h3{font-size:20px;margin-bottom:8px;color:var(--gold)}
+.ca code{display:block;font:700 15px/1.5 "JetBrains Mono",monospace;word-break:break-all;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:12px;user-select:all}
+.ca .row{display:flex;flex-wrap:wrap;gap:10px}
+.ca .row .btn{flex:1 1 180px;justify-content:center;text-decoration:none}
+.ca small{display:block;color:var(--soft);font-size:14px;margin-top:10px}
+@media(max-width:820px){.launch .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band launch" id="launch">
+  <div class="wrap">
+    <div class="card">
+      <h2><span lang="en">Launch</span><span lang="es">Lanzamiento</span></h2>
+      <p class="soft"><span lang="en">Named for Blu. The counter starts from the moment BLUDOG COIN went on the Ethereum blockchain.</span><span lang="es">Nombrada por Blu. El contador empieza en el momento en que BLUDOG COIN entró a la blockchain de Ethereum.</span></p>
+      <table class="facts">
+        <tr><td><span lang="en">Token</span><span lang="es">Token</span></td><td>BLUDOG COIN ($BLUDOG)</td></tr>
+        <tr><td><span lang="en">Total supply</span><span lang="es">Suministro total</span></td><td>560,555,013</td></tr>
+        <tr><td><span lang="en">Gift coins</span><span lang="es">Monedas de regalo</span></td><td>13</td></tr>
+        <tr><td><span lang="en">Held for Blu</span><span lang="es">Guardadas para Blu</span></td><td>560,555,000</td></tr>
+        <tr><td><span lang="en">Blockchain</span><span lang="es">Blockchain</span></td><td>Ethereum</td></tr>
+        <tr><td><span lang="en">Launch date</span><span lang="es">Fecha</span></td><td><span lang="en">Dec 6, 2026</span><span lang="es">6 dic 2026</span></td></tr>
+        <tr><td><span lang="en">Launch time</span><span lang="es">Hora</span></td><td>11:15 AM PST</td></tr>
+        <tr><td><span lang="en">Standard</span><span lang="es">Estándar</span></td><td>ERC-20</td></tr>
+      </table>
+      <div class="ca" id="contract">
+        <h3><span lang="en">Official contract address</span><span lang="es">Dirección oficial del contrato</span></h3>
+        <code id="caText">0x7efad1301d4eafa2b8570f82485f059e024341c1</code>
+        <div class="row">
+          <button class="btn gold" id="caCopy" type="button">📋 <span lang="en">Copy address</span><span lang="es">Copiar dirección</span></button>
+          <a class="btn ghost" href="https://etherscan.io/token/0x7efad1301d4eafa2b8570f82485f059e024341c1" target="_blank" rel="noopener">🔎 <span lang="en">Check on Etherscan</span><span lang="es">Ver en Etherscan</span></a>
+        </div>
+        <small><span lang="en">To see $BLUDOG in MetaMask: Import tokens, paste this address. Only trust this exact address: copycat coins can use the same name.</span><span lang="es">Para ver $BLUDOG en MetaMask: Importar tokens y pega esta dirección. Confía solo en esta dirección exacta: las copias pueden usar el mismo nombre.</span></small>
+      </div>
+    </div>
+    <div class="card">
+      <h2><span lang="en">Milestones</span><span lang="es">Metas</span></h2>
+      <p id="nextMile"></p>
+      <ul class="miles" id="miles"></ul>
+    </div>
+  </div>
+</section>
+
+<style>
+.honest{background:#f3f6ff;color:#0f1636}
+.honest h2{color:#1d47b8}
+.honest ul{margin:0;padding:0;list-style:none;display:grid;gap:12px;max-width:820px}
+.honest li{display:flex;gap:12px;align-items:flex-start;font-size:18px}
+.honest li::before{content:"";flex:none;width:14px;height:14px;margin-top:7px;border-radius:4px;background:var(--blu)}
+</style>
+<section class="band honest" id="honest">
+  <div class="wrap">
+    <h2><span lang="en">The honest part</span><span lang="es">Lo honesto</span></h2>
+    <ul>
+      <li><span lang="en"><b>BLUDOG COIN has no cash value.</b> It's a barter fan coin, made for fun and for family, for swapping skills and help.</span><span lang="es"><b>BLUDOG COIN no tiene valor en efectivo.</b> Es una moneda de trueque de fans, hecha por gusto y para la familia, para intercambiar oficios y ayuda.</span></li>
+      <li><span lang="en"><b>It is not an investment.</b> We never promise a price or a profit, and there is no buy link on this page.</span><span lang="es"><b>No es una inversión.</b> Nunca prometemos precio ni ganancia, y no hay enlace de compra en esta página.</span></li>
+      <li><span lang="en"><b>Never share your recovery phrase.</b> Not with us, not with "helpers". We will never ask for it.</span><span lang="es"><b>Nunca compartas tu frase de recuperación.</b> Ni con nosotros, ni con "ayudantes". Nunca la vamos a pedir.</span></li>
+      <li><span lang="en"><b>Watch for fakes.</b> Anyone can make a copycat coin. Only trust the official address, 0x7efa…41c1, posted here and on Oli Black's stream.</span><span lang="es"><b>Cuidado con las copias.</b> Cualquiera puede hacer una moneda falsa. Confía solo en la dirección oficial, 0x7efa…41c1, publicada aquí y en la transmisión de Oli Black.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="help" style="background:color-mix(in srgb,var(--bg2) 85%,transparent)">
+  <div class="wrap" style="max-width:860px">
+    <div class="card" style="text-align:center">
+      <h2>✉️ <span lang="en">Questions? Ask Blu</span><span lang="es">¿Preguntas? Pregúntale a Blu</span></h2>
+      <p class="soft"><span lang="en">Help desk and inquiries about BLUDOG COIN, in English or Spanish. We'll never ask for your recovery phrase.</span><span lang="es">Ayuda y preguntas sobre BLUDOG COIN, en inglés o español. Nunca te vamos a pedir tu frase de recuperación.</span></p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center">
+        <a class="btn gold" href="mailto:info@bludogcoin.xyz?subject=BLUDOG%20COIN" target="_blank" rel="noopener" style="text-decoration:none">✉️ info@bludogcoin.xyz</a>
+      </div>
+      <div class="mails">
+        <div><b><span lang="en">Information</span><span lang="es">Información</span></b><span class="mono">info@bludogcoin.xyz</span></div>
+        <div><b><span lang="en">Help</span><span lang="es">Ayuda</span></b><span class="mono">help@bludogcoin.xyz</span></div>
+      </div>
+      <p class="soft" style="font-size:14px;margin:10px 0 0"><span class="soon"><span lang="en">bludogcoin.xyz email starts soon</span><span lang="es">El correo de bludogcoin.xyz empieza pronto</span></span></p>
+      <div class="fdn">
+        <h3>🐾 Oli Black Foundation</h3>
+        <p class="soft"><span lang="en">Oli Black's pet-gear recycling project: good beds, leashes and bowls go to pets who need them.</span><span lang="es">El proyecto de Oli Black para reciclar cosas de mascotas: camas, correas y platos buenos para mascotas que los necesitan.</span></p>
+        <span class="soon"><span lang="en">Website coming soon</span><span lang="es">Sitio web muy pronto</span></span><!-- FOUNDATION_LINK: replace with <a href="..."> when the address is known -->
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+footer{position:relative;z-index:1;padding:28px max(5vw,16px) 40px;background:#060b22;color:var(--soft);font-size:15px;text-align:center}
+footer p{margin:4px auto;max-width:70ch}
+footer b{color:var(--ink)}
+.mails{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0 0;text-align:left}
+.mails div{background:var(--bg2);border:2px solid var(--line);border-radius:14px;padding:10px 14px}
+.mails b{display:block;font-size:14px;color:var(--soft)}
+.mails .mono{font-size:14px;overflow-wrap:anywhere}
+.fdn{margin-top:20px;border-top:2px solid var(--line);padding-top:18px}
+.fdn h3{font-size:24px;margin-bottom:6px}
+.soon{display:inline-block;background:var(--gold);color:#1b1500;font-weight:900;font-size:14px;border-radius:999px;padding:6px 14px}
+@media(max-width:640px){.mails{grid-template-columns:minmax(0,1fr)}}
+</style>
+<footer>
+  <p><b>BLUDOG COIN</b> · $BLUDOG <span lang="en">on Ethereum since December 6, 2026.</span><span lang="es">en Ethereum desde el 6 de diciembre de 2026.</span></p>
+  <p><span lang="en">Open this page any time: it recalculates live from launch, so the count is always current. Nothing here is financial advice or an offer to sell.</span><span lang="es">Abre esta página cuando quieras: recalcula en vivo desde el lanzamiento. Nada aquí es consejo financiero ni oferta de venta.</span></p>
+  <p><span lang="en">Email</span><span lang="es">Correo</span>: info@bludogcoin.xyz · help@bludogcoin.xyz <span lang="en">(starting soon)</span><span lang="es">(muy pronto)</span></p>
+  <p><span lang="en">Proud friend of the</span><span lang="es">Orgullosos amigos de la</span> <b>Oli Black Foundation</b> <span lang="en">(website coming soon)</span><span lang="es">(sitio web muy pronto)</span></p>
+  <p><span lang="en">Made with love by Oli Black and Blu.</span><span lang="es">Hecha con amor por Oli Black y Blu.</span> <a href="https://oliblack.xyz/" style="color:inherit">oliblack.xyz</a></p>
+</footer>
+<style>
+.mini{position:relative;z-index:1;background:#060b22;text-align:center;padding:0 16px 32px}
+.mini button{all:unset;cursor:pointer;display:inline-block;border-radius:16px}
+.mini button:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.mini svg{width:170px;height:auto;display:block}
+#miniBlu .pup{animation:shifty 3.2s ease-in-out infinite}
+@keyframes shifty{0%,20%{transform:translateX(-2.5px)}45%,70%{transform:translateX(2.5px)}100%{transform:translateX(-2.5px)}}
+.mini .stage2{position:relative;display:inline-block;padding-top:44px}
+#miniSay{position:absolute;left:50%;top:0;transform:translateX(-50%) scale(.6);white-space:nowrap;font:700 22px Fredoka,sans-serif;color:#5aa2ff;text-shadow:0 2px 0 #06123a;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none}
+#miniSay.on{opacity:1;transform:translateX(-50%) scale(1)}
+#miniBlu.hop{animation:mhop .5s ease}
+@keyframes mhop{40%{transform:translateY(-14px)}}
+.mini p{margin:4px 0 0;color:var(--soft);font-size:14px;font-weight:800}
+</style>
+<div class="mini">
+  <div class="stage2">
+  <div id="miniSay" aria-live="polite"></div>
+  <button type="button" id="miniBtn" aria-label="Tap mini Blu">
+  <svg id="miniBlu" viewBox="0 0 240 140" aria-hidden="true">
+    <defs><linearGradient id="mfur" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9b77f"/><stop offset="1" stop-color="#c98c52"/></linearGradient></defs>
+    <ellipse cx="125" cy="129" rx="100" ry="8" fill="#2f6bff" opacity=".35"/>
+    <g class="mtail">
+      <path d="M190 91 L233 86 Q238 90 233 95 L190 103Z" fill="url(#mfur)" stroke="#a8703d" stroke-width="1.5"/>
+      <path d="M224 87 L233 86 Q238 90 233 95 L224 96Z" fill="#fff6e8"/>
+    </g>
+    <ellipse cx="140" cy="100" rx="62" ry="28" fill="url(#mfur)" stroke="#a8703d" stroke-width="1.5"/>
+    <ellipse cx="135" cy="114" rx="46" ry="11" fill="#fff6e8"/>
+    <ellipse cx="186" cy="120" rx="20" ry="8" fill="#fff6e8" stroke="#d8c3a6" stroke-width="1.5"/>
+    <ellipse cx="52" cy="122" rx="17" ry="7" fill="#fff6e8" stroke="#d8c3a6" stroke-width="1.5"/>
+    <ellipse cx="86" cy="124" rx="17" ry="7" fill="#fff6e8" stroke="#d8c3a6" stroke-width="1.5"/>
+    <path d="M96 86 Q104 100 100 116 L110 116 Q114 98 106 84Z" fill="#2f6bff" stroke="#1d47b8" stroke-width="1.5"/>
+    <path d="M42 62 L34 20 L68 46Z" fill="url(#mfur)" stroke="#a8703d" stroke-width="1.5"/>
+    <path d="M98 62 L106 20 L72 46Z" fill="url(#mfur)" stroke="#a8703d" stroke-width="1.5"/>
+    <path d="M45 56 L40 30 L62 47Z" fill="#f4a6b6"/><path d="M95 56 L100 30 L78 47Z" fill="#f4a6b6"/>
+    <ellipse cx="70" cy="76" rx="38" ry="32" fill="url(#mfur)" stroke="#a8703d" stroke-width="1.5"/>
+    <path d="M70 46 C64 54 64 62 70 68 C76 62 76 54 70 46Z" fill="#fff6e8"/>
+    <path d="M34 82 C40 64 58 62 70 68 C82 62 100 64 106 82 C104 102 88 110 70 110 C52 110 36 102 34 82Z" fill="#fff6e8"/>
+    <circle cx="56" cy="80" r="8" fill="#fff"/><circle cx="84" cy="80" r="8" fill="#fff"/>
+    <g class="pup">
+      <circle cx="57" cy="78" r="5" fill="#3d8bff"/><circle cx="83" cy="78" r="5" fill="#3d8bff"/>
+      <circle cx="57" cy="78" r="2.5" fill="#0a1233"/><circle cx="83" cy="78" r="2.5" fill="#0a1233"/>
+    </g>
+    <path d="M48 78 A8 8 0 0 1 64 76 Z" fill="#fff6e8"/><path d="M76 76 A8 8 0 0 1 92 78 Z" fill="#fff6e8"/>
+    <path d="M47 78.5 L64.5 75.5" stroke="#5a3320" stroke-width="2" stroke-linecap="round"/><path d="M75.5 75.5 L93 78.5" stroke="#5a3320" stroke-width="2" stroke-linecap="round"/>
+    <ellipse cx="46" cy="94" rx="6" ry="3.5" fill="#ff9fb4" opacity=".7"/><ellipse cx="94" cy="94" rx="6" ry="3.5" fill="#ff9fb4" opacity=".7"/>
+    <ellipse cx="70" cy="95" rx="6" ry="4" fill="#5a3320"/>
+    <path d="M70 99 L70 102 M62 104 Q71 106 80 100" stroke="#5a3320" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+    <image href="img/coin.png" x="98" y="108" width="14" height="14"/>
+  </svg>
+  </button>
+  </div>
+  <p><span lang="en">🐾 Mini Blu is hiding a secret… Tap him.</span><span lang="es">🐾 Mini Blu esconde un secreto… Tócalo.</span></p>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const root=document.documentElement;
+const L=()=>root.dataset.lang;
+const T=(en,es)=>L()==='es'?es:en;
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const pad=n=>String(n).padStart(2,'0');
+const fmt=n=>n.toLocaleString('en-US');
+const dayKey=(d=new Date())=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const yKey=()=>{const d=new Date();d.setDate(d.getDate()-1);return dayKey(d)};
+
+/* language */
+const setLang=l=>{root.dataset.lang=l;root.lang=l;$('b-en').setAttribute('aria-pressed',l==='en');$('b-es').setAttribute('aria-pressed',l==='es');store.set('bd-lang',l);renderAll()};
+$('b-en').onclick=()=>setLang('en');$('b-es').onclick=()=>setLang('es');
+
+/* sound */
+let ac=null,soundOn=store.get('bd-sound',true);
+const ctx=()=>{if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(ac&&ac.state==='suspended')ac.resume().catch(()=>{});return ac};
+const canPlay=()=>soundOn&&ac&&ac.state==='running';
+let barkBuf=null,barkRaw=null;fetch('audio/blu-bark.wav').then(r=>r.ok?r.arrayBuffer():null).then(b=>{barkRaw=b;if(ac)decodeBark()}).catch(()=>{});
+function decodeBark(){if(!barkRaw||barkBuf||!ac)return;const raw=barkRaw;barkRaw=null;ac.decodeAudioData(raw,b=>{barkBuf=b},()=>{})}
+let howlBuf=null,howlRaw=null;fetch('audio/blu-howl.mp3').then(r=>r.ok?r.arrayBuffer():null).then(b=>{howlRaw=b;if(ac)decodeHowl()}).catch(()=>{});
+function decodeHowl(){if(!howlRaw||howlBuf||!ac)return;const raw=howlRaw;howlRaw=null;ac.decodeAudioData(raw,b=>{howlBuf=b},()=>{})}
+function bark(times=2){const a=ctx();if(!soundOn||!a)return;decodeBark();if(barkBuf){const s=a.createBufferSource();s.buffer=barkBuf;s.connect(a.destination);s.start(a.currentTime,0,times===1?.45:barkBuf.duration);return}for(let i=0;i<times;i++){const t=a.currentTime+i*.22,o=a.createOscillator(),f=a.createBiquadFilter(),g=a.createGain();o.type='sawtooth';o.frequency.setValueAtTime(560,t);o.frequency.exponentialRampToValueAtTime(230,t+.13);f.type='lowpass';f.frequency.value=1400;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.35,t+.015);g.gain.exponentialRampToValueAtTime(.001,t+.16);o.connect(f).connect(g).connect(a.destination);o.start(t);o.stop(t+.18)}}
+function howl(){const a=ctx();if(!soundOn||!a)return;decodeHowl();if(howlBuf){const s=a.createBufferSource();s.buffer=howlBuf;s.connect(a.destination);s.start(a.currentTime+.3);return}decodeBark();if(barkBuf){const s=a.createBufferSource();s.buffer=barkBuf;s.connect(a.destination);s.start(a.currentTime+.5);return}const t=a.currentTime+.3,o=a.createOscillator(),v=a.createOscillator(),vg=a.createGain(),g=a.createGain();o.type='triangle';o.frequency.setValueAtTime(380,t);o.frequency.linearRampToValueAtTime(720,t+.7);o.frequency.linearRampToValueAtTime(640,t+1.8);o.frequency.linearRampToValueAtTime(420,t+2.4);v.frequency.value=6;vg.gain.value=12;v.connect(vg).connect(o.frequency);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.22,t+.3);g.gain.setValueAtTime(.22,t+1.9);g.gain.exponentialRampToValueAtTime(.001,t+2.5);o.connect(g).connect(a.destination);o.start(t);v.start(t);o.stop(t+2.6);v.stop(t+2.6)}
+function bell(){const a=ctx();if(!soundOn||!a)return;const t=a.currentTime;[[880,.15],[1760,.07],[2640,.04],[1320,.05]].forEach(([fr,vol])=>{const o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.value=fr;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+2.4);o.connect(g).connect(a.destination);o.start(t);o.stop(t+2.5)})}
+const showSnd=()=>{$('snd').textContent=soundOn?'🔊':'🔇';$('snd').setAttribute('aria-pressed',soundOn);$('snd').setAttribute('aria-label',soundOn?'Sound on':'Sound off');$('muteBlu').textContent=soundOn?T('🔊 On: tap to mute Blu','🔊 Encendido: toca para silenciar a Blu'):T('🔇 Muted: tap to turn Blu back on','🔇 Silenciado: toca para encender a Blu');$('muteBlu').setAttribute('aria-pressed',soundOn)};
+const toggleSnd=()=>{soundOn=!soundOn;store.set('bd-sound',soundOn);if(soundOn)ctx();showSnd()};
+$('snd').onclick=toggleSnd;$('muteBlu').onclick=()=>{toggleSnd();try{if(!soundOn&&window.speechSynthesis)speechSynthesis.cancel()}catch(e){}};
+document.addEventListener('pointerdown',()=>{if(soundOn){ctx();decodeBark();decodeHowl()}},{once:true});
+
+/* live counter */
+const LAUNCH=Date.UTC(2026,11,6,19,15,0);
+function tick(){const s=Math.max(0,Math.floor((Date.now()-LAUNCH)/1000));const d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),sec=s%60;$('cD').textContent=d;$('cH').textContent=pad(h);$('cM').textContent=pad(m);$('cS').textContent=pad(sec);$('tH').textContent=fmt(Math.floor(s/3600));$('tM').textContent=fmt(Math.floor(s/60));$('tS').textContent=fmt(s);$('dayN').textContent=d+1;}
+tick();setInterval(tick,1000);
+
+/* milestones */
+const MILES=[{d:Date.UTC(2026,11,6,19,15),en:['Launch: Dec 6, 2026','BLUDOG COIN goes on Ethereum.'],es:['Lanzamiento: 6 dic 2026','BLUDOG COIN entra a Ethereum.']},{d:Date.UTC(2026,11,7,8),en:['Day 1: Dec 7, 2026','First full day on Ethereum.'],es:['Día 1: 7 dic 2026','Primer día completo en Ethereum.']},{d:Date.UTC(2026,11,13,19,15),en:['1 week: Dec 13, 2026','One week on chain.'],es:['1 semana: 13 dic 2026','Una semana en la cadena.']},{d:Date.UTC(2027,0,5,19,15),en:['30 days: Jan 5, 2027','First month on chain.'],es:['30 días: 5 ene 2027','Primer mes en la cadena.']},{d:Date.UTC(2027,2,16,18,15),en:['100 days: Mar 16, 2027','100 days of BLUDOG COIN.'],es:['100 días: 16 mar 2027','100 días de BLUDOG COIN.']},{d:Date.UTC(2027,11,6,19,15),en:['1 year: Dec 6, 2027','One full year on Ethereum.'],es:['1 año: 6 dic 2027','Un año completo en Ethereum.']}];
+function renderMiles(){const now=Date.now();const ul=$('miles');ul.innerHTML='';MILES.forEach(m=>{const li=document.createElement('li');const done=now>=m.d;li.className=done?'done':'';const i=document.createElement('i');i.textContent=done?'✓':'';const dv=document.createElement('div');const b=document.createElement('b');const sm=document.createElement('small');const t=L()==='es'?m.es:m.en;b.textContent=t[0];sm.textContent=t[1];dv.append(b,sm);li.append(i,dv);ul.append(li)});const nx=MILES.find(m=>m.d>now);if(nx){const s=Math.floor((nx.d-now)/1000),d=Math.floor(s/86400),h=Math.floor(s%86400/3600);$('nextMile').textContent=T('Next: ','Siguiente: ')+(L()==='es'?nx.es:nx.en)[0]+' · '+d+T('d ','d ')+h+T('h to go','h para llegar')}else $('nextMile').textContent=T('Every milestone reached!','¡Todas las metas cumplidas!')}
+setInterval(renderMiles,60000);
+
+/* coin rain */
+const cv=$('rain'),cx=cv.getContext('2d'),img=new Image();img.src='img/coin.png';
+let coins=[],raining=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fit=()=>{const r=devicePixelRatio||1;cv.width=innerWidth*r;cv.height=innerHeight*r;cx.setTransform(r,0,0,r,0,0)};fit();addEventListener('resize',fit);
+const mk=top=>({x:Math.random()*innerWidth,y:top?-60-Math.random()*innerHeight:Math.random()*innerHeight,s:18+Math.random()*26,v:.4+Math.random()*1.1,r:Math.random()*6,vr:(Math.random()-.5)*.03,eth:Math.random()<.12});
+for(let i=0;i<(innerWidth<600?12:22);i++)coins.push(mk(false));
+function eth(x,y,s){cx.fillStyle='rgba(200,208,235,.75)';cx.beginPath();cx.moveTo(x,y-s/2);cx.lineTo(x+s/3,y);cx.lineTo(x,y+s/2);cx.lineTo(x-s/3,y);cx.closePath();cx.fill()}
+function frame(){cx.clearRect(0,0,innerWidth,innerHeight);coins.forEach(c=>{if(raining){c.y+=c.v;c.r+=c.vr}cx.save();cx.globalAlpha=.55;cx.translate(c.x,c.y);cx.rotate(c.r);cx.scale(Math.abs(Math.cos(c.r*2))*.6+.4,1);if(c.eth)eth(0,0,c.s);else if(img.complete)cx.drawImage(img,-c.s/2,-c.s/2,c.s,c.s);cx.restore()});coins=coins.filter(c=>c.y<innerHeight+60||coins.length<=22);coins.forEach((c,i)=>{if(c.y>innerHeight+60)coins[i]=mk(true)});if(raining)requestAnimationFrame(frame)}
+const setRain=on=>{raining=on;$('pauseRain').innerHTML=on?'<span lang="en">Pause coin rain</span><span lang="es">Pausar lluvia</span>':'<span lang="en">Start coin rain</span><span lang="es">Iniciar lluvia</span>';if(on)requestAnimationFrame(frame);else frame()};
+$('pauseRain').onclick=()=>setRain(!raining);
+$('moreRain').onclick=()=>{for(let i=0;i<20;i++)coins.push(mk(true));if(coins.length>80)coins.splice(0,coins.length-80);if(!raining)setRain(true)};
+img.onload=()=>{if(!raining)frame()};setRain(raining);
+
+/* Blu: tap to bark */
+const svg=$('blu'),bub=$('bubble');let bubT;
+function say(text,ms=1800){bub.textContent=text;bub.classList.add('on');clearTimeout(bubT);bubT=setTimeout(()=>bub.classList.remove('on'),ms)}
+function wag(){svg.classList.remove('wag');void svg.getBoundingClientRect();svg.classList.add('wag')}
+let barks=store.get('bd-barks',{day:'',n:0});
+const showBarks=()=>{if(barks.day!==dayKey())barks={day:dayKey(),n:0};$('barkN').textContent=barks.n};
+function doBark(){wag();bark(2);say('WOOF! WOOF!');barks.n++;store.set('bd-barks',barks);showBarks();hitForever()}
+$('bluBtn').onclick=doBark;$('hearBark').onclick=doBark;
+/* collar coin: 16-bit woof */
+function chipWoof(){const a=ctx();if(!soundOn||!a)return;[0,.2].forEach((d,i)=>{const t=a.currentTime+d,o=a.createOscillator(),g=a.createGain();o.type='square';const hi=i?520:660;o.frequency.setValueAtTime(hi,t);o.frequency.setValueAtTime(hi*.75,t+.04);o.frequency.setValueAtTime(hi*.5,t+.08);g.gain.setValueAtTime(.12,t);g.gain.setValueAtTime(0,t+.13);o.connect(g).connect(a.destination);o.start(t);o.stop(t+.14)});const t=a.currentTime+.42;[988,1319].forEach((f,i)=>{const o=a.createOscillator(),g=a.createGain();o.type='square';o.frequency.value=f;g.gain.setValueAtTime(.08,t+i*.08);g.gain.setValueAtTime(0,t+i*.08+(i?.25:.08));o.connect(g).connect(a.destination);o.start(t+i*.08);o.stop(t+i*.08+.3)})}
+$('collarCoin').addEventListener('click',e=>{e.stopPropagation();e.preventDefault();const c=$('collarCoin');c.classList.remove('spin');void c.getBoundingClientRect();c.classList.add('spin');wag();chipWoof();hitForever();coinTaps++;if(coinTaps>5){coinTaps=0;setTimeout(babyYay,850);say('★ WOOF! WOOF! ★ YAY! ★',2600);coinBurst();setTimeout(coinBurst,400)}else{say('★ WOOF! WOOF! ★');coinBurst()}});
+let coinTaps=0;
+function babyYay(){if(!soundOn)return;let spoke=false;try{const ss=window.speechSynthesis;if(ss&&window.SpeechSynthesisUtterance){ss.cancel();const u=new SpeechSynthesisUtterance(L()==='es'?'¡Yeiii!':'Yaaay!');u.lang=L()==='es'?'es-MX':'en-US';u.pitch=2;u.rate=1.05;u.volume=1;ss.speak(u);spoke=true}}catch(e){}if(spoke)return;const a=ctx();if(!a)return;const t=a.currentTime,o=a.createOscillator(),f1=a.createBiquadFilter(),g=a.createGain();o.type='sawtooth';o.frequency.setValueAtTime(420,t);o.frequency.linearRampToValueAtTime(620,t+.18);o.frequency.linearRampToValueAtTime(560,t+.5);f1.type='bandpass';f1.Q.value=4;f1.frequency.setValueAtTime(900,t);f1.frequency.linearRampToValueAtTime(2600,t+.35);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.42,t+.05);g.gain.setValueAtTime(.42,t+.4);g.gain.exponentialRampToValueAtTime(.001,t+.6);o.connect(f1).connect(g).connect(a.destination);o.start(t);o.stop(t+.65)}
+function coinBurst(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const r=$('collarCoin').getBoundingClientRect(),x0=r.left+r.width/2,y0=r.top+r.height/2,W=innerWidth,H=innerHeight;const n=W<600?24:40;for(let i=0;i<n;i++){const c=document.createElement('img');c.src='img/coin.png';c.alt='';const s=22+Math.random()*30;c.style.cssText='position:fixed;left:0;top:0;width:'+s+'px;height:'+s+'px;pointer-events:none;z-index:40;image-rendering:pixelated';document.body.append(c);const tx=Math.random()*W,ty=Math.random()*H,mx=x0+(tx-x0)*.5+(Math.random()-.5)*W*.4,my=Math.min(y0,ty)-80-Math.random()*H*.3,rot=(Math.random()-.5)*1080,dur=1400+Math.random()*1200;const a=c.animate([{transform:`translate(${x0-s/2}px,${y0-s/2}px) scale(.3) rotate(0deg)`,opacity:1},{transform:`translate(${mx-s/2}px,${my-s/2}px) scale(1) rotate(${rot/2}deg)`,opacity:1,offset:.45},{transform:`translate(${tx-s/2}px,${ty-s/2}px) scale(.9) rotate(${rot}deg)`,opacity:0}],{duration:dur,delay:i*25,easing:'cubic-bezier(.2,.7,.4,1)',fill:'both'});a.onfinish=()=>c.remove();setTimeout(()=>c.remove(),dur+i*25+500)}}
+
+/* forever pet counter, shared by every visitor */
+const CNT='https://abacus.jasoncameron.dev',CK='bludogcoin.xyz/blu-pets';let forever=null,pending=0,sending=false;
+function showForever(){const v=forever==null?null:forever+pending;document.querySelectorAll('.foreverN').forEach(el=>el.textContent=v==null?'…':fmt(v))}
+async function loadForever(){if(sending||pending)return;try{const r=await fetch(CNT+'/get/'+CK,{cache:'no-store'});if(r.status===404)forever=Math.max(forever||0,0);else if(r.ok){const j=await r.json();if(typeof j.value==='number')forever=j.value}}catch(e){}showForever()}
+/* every tap counts; hits are sent one at a time, about 2 a second, so fast tapping never hits the service's limit */
+async function sendHits(){if(sending)return;sending=true;while(pending>0){try{const r=await fetch(CNT+'/hit/'+CK,{cache:'no-store'});if(r.ok){const j=await r.json();pending--;if(typeof j.value==='number')forever=j.value;else if(forever!=null)forever++}else if(r.status===429){await new Promise(f=>setTimeout(f,3000))}else{pending--}}catch(e){await new Promise(f=>setTimeout(f,5000))}showForever();await new Promise(f=>setTimeout(f,450))}sending=false}
+function hitForever(){pending++;showForever();sendHits()}
+loadForever();setInterval(loadForever,60000);
+
+/* Pet Blu (shared when signed in) */
+const BAD=['fuck','shit','bitch','puta','pendej','chinga','verga','cabron','cabrón','nigg','fag','cunt','dick','pinche','mierda','culero'];
+const clean=s=>(s||'').replace(/[<>{}\[\]\\\/"`]/g,'').replace(/\s+/g,' ').trim().slice(0,20);
+const rude=s=>BAD.some(w=>s.toLowerCase().includes(w));
+let db=null,me=null,rows=[],shared=false;
+let mine=store.get('bd-pet',null);
+$('petName').value=store.get('bd-name','');
+const effStreak=r=>(r.last===dayKey()||r.last===yKey())?(r.streak||0):0;
+function rel(r){if(r.last===dayKey())return T('today','hoy');if(r.last===yKey())return T('yesterday','ayer');return r.last||''}
+function renderPets(){
+  const list=shared?rows:(mine?[{...mine,id:'me'}]:[]);
+  const meRow=shared&&me?rows.find(r=>r.id===me):null;
+  const cur=meRow||mine;
+  const pettedToday=cur&&cur.last===dayKey();
+  $('petBtn').disabled=!!pettedToday;
+  $('petBtn').innerHTML=pettedToday?'✓ <span lang="en">You petted Blu today! Come back tomorrow 🐾</span><span lang="es">¡Ya acariciaste a Blu hoy! Vuelve mañana 🐾</span>':'🐾 <span lang="en">Pet Blu</span><span lang="es">Acariciar a Blu</span>';
+  if(cur&&cur.streak&&!$('petMsg').dataset.live)$('petMsg').textContent=T('Your streak: ','Tu racha: ')+effStreak(cur)+T(' day(s) in a row 🔥',' día(s) seguidos 🔥');
+  showForever();
+  $('petNote').textContent=shared?T('Names show to everyone who visits. Please be kind.','Los nombres se muestran a todos. Por favor sé amable.'):T('Showing your pets on this device. The shared list for all visitors turns on when you open the page signed in to Claude.','Mostrando tus caricias en este dispositivo. La lista compartida se activa al abrir la página con sesión en Claude.');
+  const feed=$('feed');feed.innerHTML='';
+  const recent=[...list].filter(r=>r.lastAt).sort((a,b)=>b.lastAt-a.lastAt).slice(0,10);
+  if(!recent.length){const li=document.createElement('li');li.className='empty';li.textContent=T('No pets yet. Be the first!','Aún no hay caricias. ¡Sé el primero!');feed.append(li)}
+  recent.forEach(r=>{const li=document.createElement('li');const a=document.createElement('span');a.textContent='🐾 '+T('A pet from ','Una caricia de ')+r.name;const b=document.createElement('span');b.textContent=rel(r);li.append(a,b);feed.append(li)});
+  const board=$('board');board.innerHTML='';
+  const top=[...list].map(r=>({n:r.name,s:effStreak(r)})).filter(r=>r.s>0).sort((a,b)=>b.s-a.s).slice(0,5);
+  if(!top.length){const li=document.createElement('li');li.className='empty';li.textContent=T('Streaks start with your first pet.','Las rachas empiezan con tu primera caricia.');board.append(li)}
+  top.forEach((r,i)=>{const li=document.createElement('li');const a=document.createElement('span');a.textContent=(i+1)+'. '+r.n;const b=document.createElement('span');b.textContent=r.s+T(' day'+(r.s>1?'s':'')+' in a row 🔥',' día'+(r.s>1?'s':'')+' seguidos 🔥');li.append(a,b);board.append(li)});
+}
+function paws(){const r=$('bluBtn').getBoundingClientRect(),p=$('petBtn').getBoundingClientRect();for(let i=0;i<10;i++){const s=document.createElement('span');s.className='paws';s.textContent='🐾';const x=(i%2?p.left+Math.random()*p.width:r.left+Math.random()*r.width);s.style.left=x+'px';s.style.top=((i%2?p.top:r.top+r.height*.5)+Math.random()*30)+'px';s.style.animationDelay=(i*60)+'ms';document.body.append(s);setTimeout(()=>s.remove(),1700)}}
+$('petBtn').onclick=async()=>{
+  const name=clean($('petName').value);
+  if(!name){$('petMsg').textContent=T('Type your first name first.','Escribe tu nombre primero.');$('petName').focus();return}
+  if(rude(name)){$('petMsg').textContent=T('Please pick a kind name.','Por favor elige un nombre amable.');return}
+  store.set('bd-name',name);
+  const base=(shared&&me&&rows.find(r=>r.id===me))||mine||{};
+  if(base.last===dayKey())return;
+  const rec={name,streak:base.last===yKey()?(base.streak||0)+1:1,last:dayKey(),lastAt:Date.now(),total:(base.total||0)+1};
+  rec.best=Math.max(base.best||0,rec.streak);
+  mine=rec;store.set('bd-pet',rec);
+  wag();bark(1);howl();say(T('Woof! AWOOOO! Love you, ','¡Guau! ¡AUUUU! Te quiero, ')+name+'!',3200);paws();
+  $('petMsg').dataset.live='1';$('petMsg').textContent=T('Blu loves you, ','Blu te quiere, ')+name+T('! Streak: ','! Racha: ')+rec.streak+' 🔥';
+  setTimeout(()=>delete $('petMsg').dataset.live,6000);
+  renderPets();hitForever();
+  if(shared&&db&&me){try{await db.doc('petters/'+me).set(rec)}catch(e){$('petNote').textContent=T('Saved on this device. The shared list could not be updated right now.','Guardado en este dispositivo. No se pudo actualizar la lista compartida.')}}
+};
+(async()=>{try{if(!window.claude||!claude.use)return;const d=await claude.use('db');const u=await claude.use('user');if(!d||!u)return;db=d;me=await u.id();if(!me)return;
+  const to=setTimeout(()=>{if(!shared)renderPets()},10000);
+  db.collection('petters').limit(300).onSnapshot(snap=>{clearTimeout(to);rows=snap.docs.map(s=>({id:s.id,...s.data()})).map(r=>({...r,name:clean(r.name)})).filter(r=>r.name&&!rude(r.name));shared=true;
+    const m=rows.find(r=>r.id===me);if(!m&&mine&&mine.last===dayKey()&&!snap.metadata?.fromCache){db.doc('petters/'+me).set(mine).catch(()=>{})}renderPets()},()=>{clearTimeout(to)});
+}catch(e){}})();
+
+/* Blu's Bell: random, max 4 per hour */
+let rings=store.get('bd-rings',[]).filter(t=>Date.now()-t<3600000),nextAt=0,toastT;
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),3500)}
+function ringBell(auto){rings=rings.filter(t=>Date.now()-t<3600000);if(auto&&rings.length>=4){schedule();return}
+  rings.push(Date.now());store.set('bd-rings',rings);
+  howl();wag();say('AWOOOO!',2600);
+  toast(T('🔔 Blu\'s Bell for BLUDOG COIN! AWOOOO!','🔔 ¡Campana de Blu para BLUDOG COIN! ¡AUUUU!')+(auto&&!canPlay()?T(' (tap anywhere to turn on sound)',' (toca la página para activar el sonido)'):''));
+  if(auto)schedule();renderBell()}
+function schedule(){rings=rings.filter(t=>Date.now()-t<3600000);let wait=(8+Math.random()*17)*60000;if(rings.length>=4)wait=Math.max(wait,rings[0]+3600000-Date.now()+30000);nextAt=Date.now()+wait;renderBell()}
+function renderBell(){if(!$('bellStatus'))return;rings=rings.filter(t=>Date.now()-t<3600000);const mins=Math.max(1,Math.round((nextAt-Date.now())/60000));$('bellStatus').textContent=T('Rings in the last hour: '+rings.length+' of max 4. Next random ring in about '+mins+' min.','Toques en la última hora: '+rings.length+' de máx 4. Próximo toque en unos '+mins+' min.')}
+$('howlBtn').onclick=()=>ringBell(false);
+
+/* mini Blu at the bottom */
+function fart(){const a=ctx();if(!soundOn||!a)return;const t=a.currentTime,d=.75,o=a.createOscillator(),lfo=a.createOscillator(),lg=a.createGain(),f=a.createBiquadFilter(),g=a.createGain(),am=a.createGain();o.type='sawtooth';o.frequency.setValueAtTime(110,t);o.frequency.linearRampToValueAtTime(70,t+d);lfo.type='square';lfo.frequency.setValueAtTime(22,t);lfo.frequency.linearRampToValueAtTime(12,t+d);lg.gain.value=.5;am.gain.value=.5;lfo.connect(lg).connect(am.gain);f.type='lowpass';f.frequency.setValueAtTime(700,t);f.frequency.linearRampToValueAtTime(300,t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(1,t+.04);g.gain.setValueAtTime(1,t+d-.2);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(f).connect(am).connect(g).connect(a.destination);o.start(t);lfo.start(t);o.stop(t+d+.05);lfo.stop(t+d+.05)}
+let miniT;$('miniBtn').onclick=()=>{const s=$('miniBlu');s.classList.remove('hop');void s.getBoundingClientRect();s.classList.add('hop');fart();const m=$('miniSay');m.textContent=T('Farts are always funny! 💨','¡Los pedos siempre son chistosos! 💨');m.classList.add('on');clearTimeout(miniT);miniT=setTimeout(()=>m.classList.remove('on'),2600)};
+
+/* contract address copy */
+$('caCopy').onclick=async()=>{const a=$('caText').textContent.trim();let ok=false;try{await navigator.clipboard.writeText(a);ok=true}catch(e){try{const r=document.createRange();r.selectNodeContents($('caText'));const s=getSelection();s.removeAllRanges();s.addRange(r);ok=document.execCommand('copy')}catch(e2){}}toast(ok?T('✓ Contract address copied!','✓ ¡Dirección copiada!'):T('Press and hold the address to copy it.','Mantén presionada la dirección para copiarla.'))};
+
+/* finish reading the mission: bell + Blu's real howl, once per visit */
+try{let done=false;const io=new IntersectionObserver(es=>{if(done)return;if(es.some(e=>e.isIntersecting)){done=true;io.disconnect();setTimeout(()=>ringBell(false),600)}},{threshold:1});io.observe($('howlBtn'))}catch(e){}
+
+const pform=$('petform');
+function showForm(){pform.classList.add('show');$('infoBtn').setAttribute('aria-expanded','true')}
+$('infoBtn').onclick=()=>{showForm();$('pf-email').focus()};
+$('petBtn').addEventListener('click',()=>{if(clean($('petName').value)&&!rude(clean($('petName').value)))showForm()});
+pform.addEventListener('submit',e=>{e.preventDefault();const m=$('pf-msg'),em=$('pf-email').value.trim();
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){m.textContent=T('Please type a real email.','Escribe un correo válido.');return}
+  if(!$('pf-ok').checked){m.textContent=T('Tick the box to get the info pack.','Marca la casilla para recibir la información.');return}
+  m.textContent=T('Thanks! (Preview: nothing is sent yet.) Here is your info pack:','¡Gracias! (Vista previa: aún no se envía nada.) Aquí está tu paquete:');
+  pform.reset();const pk=$('infopack');pk.hidden=false;pk.focus()});
+
+function renderAll(){showSnd();showBarks();renderMiles();renderPets();renderBell();setRain(raining)}
+let start='en';try{start=localStorage.getItem('bd-lang');start=start?JSON.parse(start):((navigator.language||'').startsWith('es')?'es':'en')}catch(e){}
+setLang(start==='es'?'es':'en');
+}
+</script>
+</body>
+</html>
