@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://oliblack.xyz/img/tag.jpg">
 <link rel="icon" type="image/png" href="img/logo-black.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=Bagel+Fat+One&display=swap">
 <style>
 :root,:root[data-theme]{color-scheme:light;--ink:#08080a;--screen:#dce0e2;--lime:#a8e61d;--blue:#bfe3f5}
 *{box-sizing:border-box;min-width:0}
@@ -37,8 +37,11 @@ header{position:sticky;top:0;z-index:9;background:var(--ink);color:#fff}
 header div{max-width:1400px;margin:auto;padding:8px max(3vw,14px);display:flex;align-items:center;justify-content:space-between;gap:12px}
 header a{text-decoration:none;font-weight:700}
 .mark{display:flex;align-items:center;gap:12px;font-size:20px;font-weight:850;font-stretch:125%;white-space:nowrap}
+.mark small{font-size:15px;font-weight:600;font-stretch:100%}
+.bd{font-family:"Bagel Fat One",Archivo,sans-serif;font-weight:400;font-stretch:100%;letter-spacing:.02em}
+h2.bd{font-size:clamp(44px,5.4vw,76px)}nav .bd{font-size:17px}.btn.bd{font-size:21px}
 .mark img{width:42px;height:47px}
-nav{display:flex;gap:4px}
+nav{display:flex;gap:4px;align-items:baseline}
 nav a{padding:12px;font-size:16px;white-space:nowrap}
 nav a:hover{text-decoration:underline;text-underline-offset:5px}
 
@@ -65,7 +68,7 @@ nav a:hover{text-decoration:underline;text-underline-offset:5px}
 .neck,.base{height:22px;background:#fff;border:5px solid #08080a}
 .neck{border-radius:14px 14px 0 0;border-bottom:0}.base{width:94%;margin:auto;height:30px;border-top:0;border-radius:0 0 18px 18px}
 .body{border:5px solid #08080a;background:#fff;text-align:center;overflow:hidden}
-.body b{display:block;font-size:clamp(19px,2.15vw,31px);line-height:1;font-weight:850;margin:12px 0 2px}
+.body b{display:block;font-size:clamp(19px,2.15vw,31px);line-height:1;font-weight:400;margin:12px 0 2px}
 .body span{font-size:17px;font-weight:650}
 .body .chk{height:14px;background-size:14px 14px}
 .body img{width:100%;margin-top:10px;border-block:5px solid #08080a}
@@ -124,8 +127,8 @@ footer a{display:inline-block;padding:10px 0;margin-right:22px}
 </head>
 <body>
 <header><div>
-<a class="mark" href="#top"><img src="img/logo-white.png" alt="">Oli Black</a>
-<nav aria-label="Projects"><a href="#assistant">Assistant One</a><a href="#bludorant">BLUDORANT</a><a href="#coin">Blu Dog Coin</a></nav>
+<a class="mark" href="#top"><img src="img/logo-white.png" alt=""><span>Blu Dog <small>by Oli Black</small></span></a>
+<nav aria-label="Projects"><a href="#assistant">Assistant One</a><a class="bd" href="#bludorant">BLUDORANT</a><a href="#coin">Blu Dog Coin</a></nav>
 </div></header>
 
 <main id="top">
@@ -134,7 +137,7 @@ footer a{display:inline-block;padding:10px 0;margin-right:22px}
 <div class="txt">
 <h1>Oli Black</h1>
 <p>Welcome to my drawing board. Three projects, one dog. His name is Blu.</p>
-<div class="go"><a class="btn" href="#assistant">Assistant One</a><a class="btn" href="#bludorant">BLUDORANT</a><a class="btn" href="#coin">Blu Dog Coin</a></div>
+<div class="go"><a class="btn" href="#assistant">Assistant One</a><a class="btn bd" href="#bludorant">BLUDORANT</a><a class="btn" href="#coin">Blu Dog Coin</a></div>
 </div>
 </section>
 <div class="chk"></div>
@@ -196,9 +199,9 @@ footer a{display:inline-block;padding:10px 0;margin-right:22px}
 <div class="chk"></div>
 
 <section id="bludorant"><div class="in two">
-<div class="disc"><div class="stick" aria-hidden="true"><div class="cap"></div><div class="neck"></div><div class="body"><div class="chk"></div><b>BLUDORANT</b><span id="shade">Hot pink</span><img src="img/tag.jpg" alt=""><div class="chk"></div></div><div class="base"></div></div></div>
+<div class="disc"><div class="stick" aria-hidden="true"><div class="cap"></div><div class="neck"></div><div class="body"><div class="chk"></div><b class="bd">BLUDORANT</b><span id="shade">Hot pink</span><img src="img/tag.jpg" alt=""><div class="chk"></div></div><div class="base"></div></div></div>
 <div class="txt">
-<h2>BLUDORANT</h2>
+<h2 class="bd">BLUDORANT</h2>
 <p>Color deodorant you wear like makeup. Pick a color.</p>
 <div class="sw" role="group" aria-label="Color">
 <button data-c="#f5187f" aria-pressed="true" style="--s:#f5187f"><i></i>Hot pink</button>
@@ -240,7 +243,7 @@ footer a{display:inline-block;padding:10px 0;margin-right:22px}
 <footer><div class="chk"></div><div class="in">
 <img src="img/logo-white.png" alt="Blu logo">
 <p>Oli Black XYZ<small>© 2026 Oli Black. All rights reserved.</small></p>
-<nav aria-label="Footer"><a href="#assistant">Assistant One</a><a href="#bludorant">BLUDORANT</a><a href="#coin">Blu Dog Coin</a></nav>
+<nav aria-label="Footer"><a href="#assistant">Assistant One</a><a class="bd" href="#bludorant">BLUDORANT</a><a href="#coin">Blu Dog Coin</a></nav>
 <div class="reach"><b>Contact</b><a href="mailto:info@bludogcoin.xyz?subject=Oli%20Black%20XYZ">info@bludogcoin.xyz</a><button type="button" id="share">Share this site</button><span id="shared" role="status"></span></div>
 </div></footer>
 <script>
