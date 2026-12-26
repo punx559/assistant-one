@@ -34,7 +34,7 @@ a{color:inherit}
 .chk{height:28px;background:repeating-conic-gradient(#08080a 0 25%,#fff 0 50%) 0 0/28px 28px}
 
 header{position:sticky;top:0;z-index:9;background:var(--ink);color:#fff}
-header div{max-width:1400px;margin:auto;padding:8px max(3vw,14px);display:flex;align-items:center;justify-content:space-between;gap:12px}
+header>div{max-width:1400px;margin:auto;padding:8px max(3vw,14px);display:flex;align-items:center;justify-content:space-between;gap:12px}
 header a{text-decoration:none;font-weight:700}
 .mark{display:flex;align-items:center;gap:12px;font-size:20px;font-weight:850;font-stretch:125%;white-space:nowrap}
 .mark small{font-size:15px;font-weight:600;font-stretch:100%}
@@ -43,6 +43,14 @@ h2.bd{font-size:clamp(44px,5.4vw,76px)}nav .bd{font-size:17px}.btn.bd{font-size:
 .mark img{width:42px;height:47px}
 nav{display:flex;gap:4px;align-items:baseline}
 nav a{padding:12px;font-size:16px;white-space:nowrap}
+.top{display:flex;align-items:center;gap:14px;white-space:nowrap}
+.top a{display:inline-flex;align-items:center;min-height:44px;font-size:16px}
+.top i{font-style:normal}.top .em{text-decoration:underline;text-underline-offset:5px}.top .n{display:none}
+.top .wa{padding:0 18px;border-radius:4px;background:var(--lime);color:var(--ink);font-weight:750}
+.top .wa:hover{background:#c2f24e}
+header nav{margin-left:auto}
+@media(max-width:1120px){.top .w{display:none}.top .n{display:inline}}
+@media(max-width:820px){.mark small{display:block;line-height:1.1}.mark span{line-height:1.05}.top{gap:12px;margin-left:auto}.top a{font-size:15px}.top .wa{padding:0 11px}.top i{display:none}header nav{margin:0}}
 nav a:hover{text-decoration:underline;text-underline-offset:5px}
 
 .hero{background:#f3f4f5 url(img/hero.svg) 100% 50%/cover no-repeat;min-height:min(58vw,900px);display:flex;align-items:end}
@@ -117,7 +125,7 @@ footer small{display:block;margin-top:6px;font-size:16px;font-weight:500}
 footer a{display:inline-block;padding:10px 0;margin-right:22px}
 
 @media(max-width:820px){
- header div{flex-wrap:wrap;gap:0}header nav{width:100%;justify-content:space-between}nav a{padding:11px 0;font-size:15px}
+ header>div{flex-wrap:wrap;gap:0}header nav{order:3;width:100%;justify-content:space-between}nav a{padding:11px 0;font-size:15px}
  .two{grid-template-columns:minmax(0,1fr)}.mods{grid-template-columns:minmax(0,1fr);gap:44px}
  .hero{display:block;background-image:none;min-height:0}.hero>img{display:block;width:100%;padding:20px 12px 0}.hero>.txt{width:100%;padding:26px 18px 40px}
  #tag{display:block;background-size:132% auto;background-position:100% 0;padding-top:112vw}
@@ -131,6 +139,7 @@ footer a{display:inline-block;padding:10px 0;margin-right:22px}
 <header><div>
 <a class="mark" href="#top"><img src="img/logo-white.png" alt=""><span>Blu Dog <small>by Oli Black</small></span></a>
 <nav aria-label="Projects"><a href="#assistant">Assistant One</a><a class="bd" href="#bludorant">BLUDORANT</a><a href="#coin">Blu Dog Coin</a></nav>
+<div class="top"><a class="em" href="mailto:info@bludogcoin.xyz?subject=Oli%20Black%20XYZ" aria-label="Email info@bludogcoin.xyz"><span class="w">info@bludogcoin.xyz</span><span class="n">Email<i> me</i></span></a><a class="wa" href="https://wa.me/15595710760?text=Hi%20Oli%20Black%2C%20I%20found%20you%20at%20oliblack.xyz.%20" target="_blank" rel="noopener" aria-label="Message me on WhatsApp">Message me</a></div>
 </div></header>
 
 <main id="top">
@@ -246,7 +255,7 @@ footer a{display:inline-block;padding:10px 0;margin-right:22px}
 <img src="img/logo-white.png" alt="Blu logo">
 <p>Oli Black XYZ<small>© 2026 Oli Black. All rights reserved.</small></p>
 <nav aria-label="Footer"><a href="#assistant">Assistant One</a><a class="bd" href="#bludorant">BLUDORANT</a><a href="#coin">Blu Dog Coin</a></nav>
-<div class="reach"><b>Contact</b><a href="mailto:info@bludogcoin.xyz?subject=Oli%20Black%20XYZ">info@bludogcoin.xyz</a><a class="msg" href="mailto:info@bludogcoin.xyz?subject=Message%20from%20oliblack.xyz&amp;body=Hi%20Oli%20Black%2C%0A%0A">Send a message</a><button type="button" id="share">Share this site</button><span id="shared" role="status"></span></div>
+<div class="reach"><b>Contact</b><a href="mailto:info@bludogcoin.xyz?subject=Oli%20Black%20XYZ">info@bludogcoin.xyz</a><a class="msg" href="https://wa.me/15595710760?text=Hi%20Oli%20Black%2C%20I%20found%20you%20at%20oliblack.xyz.%20" target="_blank" rel="noopener">Message me on WhatsApp</a><button type="button" id="share">Share this site</button><span id="shared" role="status"></span></div>
 </div></footer>
 <script>
 {
