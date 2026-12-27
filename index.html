@@ -107,6 +107,9 @@ nav a:hover{text-decoration:underline;text-underline-offset:5px}
 h3{font-weight:850;font-stretch:118%;font-size:clamp(27px,2.7vw,38px);line-height:1.1;margin:0}
 #pool .two+.two{align-items:start}
 #pool img.phone{max-width:380px;margin:auto}
+.kitrow{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.kitrow img{border-radius:6px}
+@media(max-width:820px){.kitrow{grid-template-columns:minmax(0,1fr)}}
 .mods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:36px}
 .mods div{display:grid;gap:12px;align-content:start}
 .mods img{width:100%;aspect-ratio:1;object-fit:cover}
@@ -181,7 +184,7 @@ footer a{display:inline-block;padding:10px 0;margin-right:22px}
 <h2>Leave your cues. Keep an eye on them.</h2>
 <p>Assistant One for pool players. It holds the case you already own, streams your match and watches your things when you walk away.</p>
 <ul class="gear"><li>Holds your own case, locked</li><li>Siren and keypad</li><li>Live camera</li><li>Scoreboard</li><li>Hot and cold cups</li><li>Video saved locally</li></ul>
-<p>This is a concept design. Next step: building the alarm.</p>
+<p>This is a concept design. The alarm kit is next.</p>
 </div></div>
 <div class="two">
 <div class="txt">
@@ -193,6 +196,13 @@ footer a{display:inline-block;padding:10px 0;margin-right:22px}
 <h3>The real one, in testing</h3>
 <p>My working rig, with the alarm, the camera and the things players really leave by the table.</p>
 <img src="img/real-rig.jpg" width="1200" height="1600" alt="The real Assistant One rig with a cue, alarm keypad, camera, phone, wallet and keys, in front of a Go USA sign">
+</div></div>
+<div class="kitrow">
+<img src="img/alarm-kit.jpg" width="1600" height="1000" alt="The Assistant One alarm kit in black and lime green: sling bag, open and close sensors, Kitty Detector, touchscreen keypad and pan-tilt camera">
+<div class="txt">
+<h3>The alarm kit</h3>
+<p>One sling bag, five pieces: keypad, pan-tilt camera, door sensors, Kitty Detector and the bag itself. Your data stays local.</p>
+<a class="btn" href="assistant-one/#alarm">See the alarm kit</a>
 </div></div>
 </div></section>
 <div class="chk"></div>
