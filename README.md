@@ -4,7 +4,7 @@
 
 Assistant One is a hands-free helper you wear while you work. It is being built and field-tested by Oli Black, one real job at a time.
 
-Live demo: **[oliblack.xyz/assistant-one](https://oliblack.xyz/assistant-one/)**
+Live demo: **[oliblack.xyz](https://oliblack.xyz/)**
 
 ---
 
@@ -62,8 +62,9 @@ The goal: one day, Assistant One fits on your wrist and shows you the way out of
 
 | File | What it does |
 |---|---|
-| `index.html` | The home escape plan web page |
-| `assistant-one/` | The Assistant One page |
+| `index.html` | The front page: Assistant One, the alarm kit and the escape plan |
+| `home/` | All projects page |
+| `assistant-one/` | Sends old links to the front page |
 | `blu-dog-coin/` | The Blu Dog Coin page |
 | `CNAME` | Points the site to oliblack.xyz |
 | `README.md` | This page |
