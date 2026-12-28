@@ -136,6 +136,33 @@ footer a{display:inline-block;padding:10px 0;margin-right:22px}
  .pics img{flex:none;width:100%}.pics .tall{width:calc(50% - 7px)}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#bludorant{transition:none}}
+
+/* Purple star look (Dec 28, 2026): purple sky with little green stars, tilted black squares with a lime edge.
+   Header, checker strips and footer stay as they were. Old look: git tag before-purple-star-2026-12-28 */
+:root,:root[data-theme]{--sky1:#843ee8;--sky2:#5434ee}
+body{background:url(img/stars.svg) 0 0/640px 640px,linear-gradient(165deg,var(--sky1),var(--sky2));color:#fff}
+.hero,#assistant,#body,#pool,#modules,#coin,#tag,main>section:last-child{background:none;color:#fff}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center;min-height:0;padding:clamp(40px,6vw,90px) max(4vw,18px)}
+.hero>.txt{width:auto;padding:0}
+.hero>img{display:block}
+.tilt,.hero>img,#assistant .tv,#body .tv,#pool .two>.tv,#pool img[src*="real-rig"],.kitrow>img,.mods img,#coin img,.pics img{background:#000;border:6px solid var(--lime);border-radius:0;box-shadow:0 0 28px rgba(168,230,29,.35),10px 16px 30px rgba(20,6,60,.55);transform:rotate(-2deg)}
+.hero>img{padding:20px;transform:rotate(2deg)}
+#body .txt:nth-child(2) .tv,.mods div:nth-child(2) img,.pics img:nth-child(even),#pool img[src*="real-rig"]{transform:rotate(2deg)}
+#coin img{padding:28px}
+.tv .stamp{display:none}
+.btn{background:#000;color:var(--lime);border:3px solid var(--lime)}
+.btn:hover{background:var(--lime);color:#000}
+.hero .btn:first-child,#assistant .btn,#coin .btn,#pool .btn{background:var(--lime);color:#000}
+.hero .btn:first-child:hover,#assistant .btn:hover,#coin .btn:hover,#pool .btn:hover{background:#c2f24e}
+.gear li{background:#000}
+#tag{min-height:0}
+#tag .txt{width:min(100%,520px)}
+.hang{background:#000;border:6px solid var(--lime)}
+.hang::before{background:var(--lime)}
+@media(max-width:820px){
+ .hero{display:block;padding:20px 18px 40px}.hero>img{width:calc(100% - 24px);margin:12px auto 30px}
+ #tag{padding-top:0}#tag .in{background:none}
+}
 </style>
 </head>
 <body>
