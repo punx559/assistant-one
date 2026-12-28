@@ -9,49 +9,96 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=Bagel+Fat+One&display=swap">
 <link rel="icon" type="image/png" href="../img/logo-black.png">
 <style>
-:root{color-scheme:dark;--bg:#000;--panel:#0c0c0e;--line:#2a2a30;--ink:#fff;--mute:#b4b8b0;--lime:#a8e61d;--fire:#ff5a36;--alt:#ffd34d;--glass:#4fd0e8;--warm:#ffcf6b}
+:root{color-scheme:dark;--bg:#000;--panel:#151515;--line:#2c2c2c;--ink:#f2f2ee;--mute:#a9a9a2;--lime:#a8e61d;--red:#ff3b30;--org:#ff9a1f;--grn:#7dff3a}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:500 18px/1.5 Archivo,Verdana,sans-serif;overflow-x:clip}
-header:not(.sh){padding:20px 20px 8px;max-width:1300px;margin:auto}
-h1,h2.big{font-weight:850;font-stretch:125%;letter-spacing:-.02em;line-height:1.02;margin:0 0 8px}h1{font-size:clamp(34px,5vw,60px)}
-header p{margin:0;color:var(--mute)}
-.modes{display:flex;gap:8px;flex-wrap:wrap;padding:12px 20px;max-width:1300px;margin:auto}
-button{font:inherit;color:var(--ink);background:var(--panel);border:2px solid var(--line);border-radius:12px;min-height:44px;padding:8px 16px;cursor:pointer}
-button:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+html{scroll-padding-top:72px}
+a{color:var(--lime)}
+.band{padding:clamp(24px,4vw,56px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:auto}
+h2{font-size:clamp(24px,3.4vw,34px);line-height:1.1;margin:0 0 8px}
+h3{font-size:19px;margin:14px 0 6px}
+.lead{font-size:clamp(18px,2.2vw,22px);color:var(--mute);margin:0 0 18px;max-width:40em}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:10px 20px;border-radius:14px;font-weight:700;text-decoration:none;border:2px solid var(--lime);color:var(--lime)}
+.btn.solid{background:var(--lime);color:#111}
+button{font:inherit;color:var(--ink);background:var(--panel);border:2px solid var(--line);border-radius:12px;min-height:44px;padding:8px 14px;cursor:pointer}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
 button.on{background:var(--lime);color:#111;border-color:var(--lime);font-weight:700}
-main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;padding:0 20px 28px;max-width:1300px;margin:auto}
-@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
-.map{align-self:start;position:sticky;top:8px;background:#050506;border:2px solid var(--line);border-radius:16px;padding:8px}
+button#music.on{background:#4f9dff;border-color:#4f9dff;color:#fff}
+button.sir.on{background:#ff3b30;border-color:#ff3b30;color:#fff}
+button.blk{border-style:dashed;color:var(--mute)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 12px}
+.bar .sp{flex:1}
+.chip{min-height:40px;padding:6px 12px;font-size:15px}
+.chip.calm{background:#4f9dff;color:#fff;border-color:#4f9dff}
+.chip.on{background:#222;color:var(--lime);border-color:var(--lime)}
+.demo{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px}
+@media(max-width:900px){.demo{grid-template-columns:minmax(0,1fr)}}
+.map.three{perspective:1400px;overflow:hidden}
+.map.three svg{transform:rotateX(55deg) rotateZ(var(--rz,-20deg)) scale(.9);transform-origin:50% 55%}
+svg{transition:transform .5s}
+.map{align-self:start;position:sticky;top:70px;background:#050505;border:2px solid var(--line);border-radius:16px;padding:8px}
+@media(max-width:900px){.map{position:static}}
 svg{display:block;width:100%;height:auto;touch-action:manipulation}
+#info{border-top:1px solid var(--line);margin-top:6px;padding:10px 6px 4px;min-height:64px}
+#info b{color:var(--lime)}
+#info p{margin:2px 0 8px}
 .side{display:flex;flex-direction:column;gap:14px}
-section{background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:16px}
-h2{font-size:22px;margin:0 0 10px}
-h3{font-size:18px;margin:14px 0 6px}
+section.c{background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:16px}
+section.c h2{font-size:22px}
 .row{display:flex;flex-wrap:wrap;gap:8px}
+ol{margin:4px 0 0;padding-left:24px}
+li{margin:5px 0;padding:2px 6px;border-radius:8px}
+li.now{background:#24301a;color:#fff;outline:2px solid var(--lime)}
+.tag{display:inline-block;font-size:14px;padding:2px 10px;border-radius:20px;font-weight:700}
+.note{color:var(--mute);font-size:15px}
+.warn{background:#3a1410;border:2px solid var(--red);border-radius:12px;padding:8px 12px;margin:0 0 10px}
+.doors{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}
+.doors span{display:inline-flex;align-items:center;gap:6px;background:#1d1d1d;border-radius:20px;padding:3px 10px 3px 4px;font-size:15px}
+.doors b{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--lime);color:#111;font-size:13px}
+.legend{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:8px 14px;margin:0;padding:0;list-style:none}
+.legend li{display:flex;align-items:center;gap:10px;margin:0;padding:2px 0;font-size:17px}
+.legend b{flex:none;display:inline-block;width:30px;height:12px;border-radius:6px}
+.key{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--mute);padding:6px 6px 0}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.key i{display:inline-block;width:18px;height:5px;border-radius:3px}
 .light{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}
 .light:last-child{border:0}
 .sw{width:64px;min-width:64px;padding:0;border-radius:22px;position:relative}
 .sw::after{content:"";position:absolute;top:7px;left:8px;width:26px;height:26px;border-radius:50%;background:var(--mute);transition:left .15s}
 .sw.on::after{left:28px;background:#111}
-ol{margin:4px 0 0;padding-left:22px}
-li{margin:4px 0}
-.tag{display:inline-block;font-size:14px;padding:2px 10px;border-radius:20px;font-weight:700;color:#111}
-.t1{background:linear-gradient(90deg,#ff3b30,#ff9a1f,#7dff3a)}.t2{background:none;color:var(--ink);border:2px dotted #ff9a1f}
-.note{color:var(--mute);font-size:15px}
 .rule{padding:8px 0;border-bottom:1px solid var(--line)}.rule:last-child{border:0}
 .rule b{color:var(--lime)}
 .copied{color:var(--lime);margin-left:8px}
-.room{cursor:pointer}
-.room:hover rect{stroke:var(--lime)}
-.lt{cursor:pointer}
+.room{cursor:pointer}.room:hover rect{stroke:var(--lime)}
+.hit{cursor:pointer}
+.furn{cursor:grab;touch-action:none}.furn:not(.locked):hover rect,.furn:focus rect{stroke:var(--lime)}.furn.locked{cursor:default;touch-action:auto}
 @keyframes march{to{stroke-dashoffset:-4}}
 .route{animation:march 1s linear infinite}
-@media(prefers-reduced-motion:reduce){.route{animation:none}.sw::after{transition:none}}
-.help{background:#c0392b!important;color:#fff!important;font-weight:800;letter-spacing:.08em}
-.listen.on{background:#3da5ff!important;color:#06121c!important}
-.helpnote{max-width:1300px;margin:0 auto;padding:0 20px 8px;font-size:.85em;opacity:.8}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin-top:18px}
+.card{background:var(--panel);border-radius:16px;padding:18px;border:2px solid var(--line)}
+.card h3{margin:8px 0 6px;font-size:21px}
+.card p{margin:0;color:var(--mute)}
+.ico{width:52px;height:52px}
+.pack{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px 32px;align-items:center}
+@media(max-width:640px){.pack{grid-template-columns:minmax(0,1fr)}}
+.pack img{width:min(220px,50vw);height:auto;filter:drop-shadow(0 10px 28px #a8e61d55)}
+.lime{background:var(--lime);color:#111}
+.lime .btn{border-color:#111;color:#111}.lime .btn.solid{background:#111;color:var(--lime)}
+.lime p{color:#1d2a05}
+.tilt{opacity:0;transform:perspective(900px) rotateX(16deg) translateY(32px) scale(.97);transform-origin:50% 100%;transition:opacity .7s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.tilt.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.tilt{opacity:1;transform:none;transition:none}svg{transition:none}.route{animation:none}.sw::after{transition:none}}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 18px/1.5 Archivo,Verdana,sans-serif;overflow-x:clip}
+h1,h2.big{font-weight:850;font-stretch:125%;letter-spacing:-.02em;line-height:1.02;margin:0 0 8px}h1{font-size:clamp(34px,5vw,60px)}
+.help{background:#c0392b!important;color:#fff!important;font-weight:800;letter-spacing:.08em;border-color:#c0392b!important}
+.listen.on{background:#3da5ff!important;color:#06121c!important;border-color:#3da5ff!important}
+.helpnote{font-size:.85em;opacity:.8;margin:0 0 12px}
+.safe{color:var(--mute);font-size:15px;margin:14px 0 0}
 </style>
 </head>
+<body>
 <body>
 <style>
 .sh{position:sticky;top:0;z-index:9;background:#08080a;color:#fff}
@@ -124,28 +171,57 @@ li{margin:4px 0}
 </section>
 <div class="chk" style="margin-top:28px"></div>
 
-<header>
+<main class="band" id="demo" style="padding-top:28px"><div class="wrap">
 <h2 class="big" style="font-size:clamp(30px,4.2vw,52px)">Home escape plan</h2>
-<p>Assistant One home plan. North is the back of the house (greenbelt). South is the street. Kitchen, dining, hall and living room are open, with no walls between them.</p>
-</header>
-<div class="modes" role="tablist">
-<button id="mLight" role="tab">Lighting plan</button>
-<button id="mEscape" role="tab">Escape routes</button>
+<p class="lead">Pick a room. Red means danger. Walk toward green. Blue means safety.</p>
+<div class="bar" role="tablist">
 <button id="helpBtn" class="help">HELP</button>
-<button id="listenBtn" class="listen">Listen for help: off</button>
+<button id="listenBtn" class="listen" aria-pressed="false">Listen for help: off</button>
+<button id="mEscape" role="tab">Escape routes</button>
+<button id="mLight" role="tab">Lighting plan</button>
+<button id="m3d" aria-pressed="false">3D view</button>
+<button id="zoom" aria-pressed="false">Zoom in on living room</button>
+<span id="turn3d" class="row" hidden><button data-turn="-30">Turn left</button><button data-turn="30">Turn right</button></span>
+<button id="music" aria-pressed="false">Zoe's calm music</button>
+<button class="sir" data-sir="wail" aria-pressed="false">Siren</button>
+<button class="sir" data-sir="alarm" aria-pressed="false">Alarm: break-in</button>
+<button class="sir" data-sir="help" aria-pressed="false">Help: in danger</button>
+<button class="sir" data-sir="fire" aria-pressed="false">Fire</button>
+<span id="helpbox" class="row" hidden><button data-help="1">Lights on</button><button data-help="0">Lights off</button></span>
+<span class="sp"></span>
+<button class="chip" data-lay="doors">Doors</button>
+<button class="chip" data-lay="windows">Windows</button>
+<button class="chip" data-lay="sensors">Sensors</button>
+<button class="chip" data-lay="yard">Yard lights</button>
+<button class="chip" data-lay="names">Names</button>
+<button class="chip" id="calmBtn" aria-pressed="false">Add calm spot</button>
 </div>
 <p class="helpnote">Press HELP, or turn on listening and say "help", "danger", "fire" or "alarm" (or "ayuda", "peligro", "fuego"). Assistant One answers: "Calmly follow the green. Go to the blue."</p>
-<main>
-<div class="map"><svg id="plan" viewBox="-1 -3 42 60" aria-label="Floor plan"></svg></div>
+<div class="demo">
+<div class="map">
+<svg id="plan" viewBox="-1 -3 42 60" aria-label="Floor plan of the house"></svg>
+
+<div id="info" aria-live="polite"></div>
+</div>
 <div class="side" id="side"></div>
-</main>
+</div>
+<p class="safe">Suggestions only. Local fire code has the final say. In a fire, get out first, then call 911.</p>
+</div></main>
+<div class="chk"></div>
+<section class="band lime" id="pack"><div class="wrap pack">
+<img src="../blu-dog-coin/img/coin.png" alt="Blu Dog Coin">
+<div>
+<h2>Thank you, Pack</h2>
+<p class="lead" style="color:#1d2a05">Blu is the pup behind Blu Dog Coin. Meet the supporters who cheer Assistant One on.</p>
+<div class="cta"><a class="btn solid" href="https://bludogcoin.xyz">Supporters: Blu Dog Coin</a></div>
+</div>
+</div></section>
 <footer class="sf"><div class="chk"></div><div class="in">
 <img src="../img/logo-white.png" alt="Blu logo">
 <p>Oli Black XYZ<br><small style="font-weight:500;font-size:15px">© 2026 Oli Black. All rights reserved.</small></p>
 <a href="mailto:info@bludogcoin.xyz?subject=Oli%20Black%20XYZ">info@bludogcoin.xyz</a>
 <a class="msg" href="https://wa.me/15595710760?text=Hi%20Oli%20Black%2C%20I%20found%20you%20at%20oliblack.xyz.%20" target="_blank" rel="noopener">Message me on WhatsApp</a>
 </div></footer>
-
 <script>
 {
 const Y=y=>50-y;
@@ -164,7 +240,6 @@ const rooms=[
  {id:'pbath',name:'Primary bath',x:25.5,y:29,w:10.5,h:5,fill:'#233538'},
  {id:'gbath',name:'Guest bath',x:25.5,y:24,w:10.5,h:5,fill:'#233538'}
 ];
-// doors: x,y = centre, v = on a vertical wall, w = width, ext = goes outside
 const doors=[
  {n:'Front door',x:24,y:10,w:3,ext:1},
  {n:'Patio slider',x:10,y:27,w:5,v:1,ext:1},
@@ -177,6 +252,7 @@ const doors=[
  {n:'Primary bath door',x:25.5,y:31.5,w:2.4,v:1},
  {n:'Guest bath door',x:25.5,y:26.5,w:2.4,v:1}
 ];
+const GATE={n:'Back gate',x:1.6,y:49.4,ext:1,gate:1};
 const windows=[
  {n:'Bed 2 window',x:17,y:47,w:4},
  {n:'Primary window',x:31,y:47,w:5},
@@ -209,16 +285,16 @@ const lights=[
  {id:'L16',n:'Primary bath vanity',r:'pbath',x:30.75,y:31.5,k:'ceiling'},
  {id:'L17',n:'Guest bath vanity',r:'gbath',x:30.75,y:26.5,k:'ceiling'},
  {id:'L19',n:'Garage patio door light',r:'outside',x:7.4,y:25.6,k:'flood'},
- {id:'P1',n:'Yard path light 1',r:'yard',x:5,y:31,k:'path'},
- {id:'P2',n:'Yard path light 2',r:'yard',x:5,y:37.5,k:'path'},
- {id:'P3',n:'Yard path light 3',r:'yard',x:5,y:44,k:'path'},
- {id:'P4',n:'Yard path light 4',r:'yard',x:11,y:48.6,k:'path'},
- {id:'P5',n:'Yard path light 5',r:'yard',x:20,y:48.6,k:'path'},
- {id:'P6',n:'Yard path light 6',r:'yard',x:29,y:48.6,k:'path'},
- {id:'P7',n:'Yard path light 7',r:'yard',x:37.6,y:44,k:'path'},
- {id:'P8',n:'Yard path light 8',r:'yard',x:37.6,y:35,k:'path'},
- {id:'P9',n:'Yard path light 9',r:'yard',x:37.6,y:26,k:'path'},
- {id:'P10',n:'Yard path light 10',r:'yard',x:37.6,y:17,k:'path'},
+ {id:'P1',n:'Back patio light 1',r:'bpatio',bp:1,yd:1,x:5,y:31,k:'path'},
+ {id:'P2',n:'Back patio light 2',r:'bpatio',bp:2,yd:1,x:5,y:37.5,k:'path'},
+ {id:'P3',n:'Back patio light 3',r:'bpatio',bp:3,yd:1,x:5,y:44,k:'path'},
+ {id:'P4',n:'Yard path light 4',r:'yard',yd:4,x:11,y:48.6,k:'path'},
+ {id:'P5',n:'Yard path light 5',r:'yard',yd:5,x:20,y:48.6,k:'path'},
+ {id:'P6',n:'Yard path light 6',r:'yard',yd:6,x:29,y:48.6,k:'path'},
+ {id:'P7',n:'Flood 1',r:'flood',fl:1,yd:1,x:37.6,y:44,k:'flood'},
+ {id:'P8',n:'Flood 2',r:'flood',fl:2,yd:1,x:37.6,y:35,k:'flood'},
+ {id:'P9',n:'Flood 3',r:'flood',fl:3,yd:1,x:37.6,y:26,k:'flood'},
+ {id:'P10',n:'Flood 4',r:'flood',fl:4,yd:1,x:37.6,y:17,k:'flood'},
  {id:'G1',n:'Back gate light',r:'yard',x:3.6,y:47.6,k:'flood'},
  {id:'L18',n:'Rear greenbelt flood',r:'outside',x:7,y:45.5,k:'flood'}
 ];
@@ -237,6 +313,7 @@ const sensors=[
  {n:'Suggested: smoke alarm in primary bedroom',x:34.5,y:42.5,k:'sug'},
  {n:'Suggested: CO alarm by garage door',x:19,y:26,k:'sug'}
 ];
+const sensorWhat={pir:'Motion sensor. At night it turns on the hall night lights for 2 minutes.',co:'Kitty, the smoke and carbon monoxide alarm. When it goes off, every light turns on so every way out is lit.',hub:'The alarm keypad and hub.',oc:'Open-close sensor. It tells the alarm when this opens.',sug:'Suggested spot. Not put in yet.'};
 const scenes={
  'All off':[],
  'Evening':['L4','L5','L7','L8','L10'],
@@ -245,19 +322,24 @@ const scenes={
  'Exit chase':['L5','L6','L10'],
  'Emergency':lights.map(l=>l.id)
 };
+const FURN=[{k:'couch',lock:1,n:'Couch',x:31,y:19,w:7,h:3},{k:'love',lock:1,n:'Love seat',x:34.3,y:14.5,w:3,h:5},{k:'table',lock:1,n:'Table',x:30.5,y:15,w:3.5,h:2},{k:'chair',lock:1,n:'Lounge chair',s:'Chair',x:27,y:14.5,w:3,h:3},{k:'bed',n:'Full size bed',s:'Full bed',x:30.75,y:44.7,w:6.25,h:4.5},{k:'twin',n:'Twin size bed',s:'Twin bed',x:22,y:43.8,w:3.25,h:6.25},{k:'gvan',lock:1,n:'Guest bath vanity',s:'Vanity',x:34.4,y:28.1,w:3.2,h:1.8},{k:'gtoi',n:'Guest bath toilet',s:'Toilet',x:34.85,y:25.2,w:1.6,h:2.2},{k:'pvan',lock:1,n:'Primary bath vanity',s:'Vanity',x:34.4,y:29.9,w:3.2,h:1.8},{k:'ptoi',n:'Primary bath toilet',s:'Toilet',x:34.85,y:32.8,w:1.6,h:2.2},{k:'rect48',lock:1,n:'4 by 8 pool table',s:'4 x 8',sub:'Pool table',x:6,y:19,w:4,h:8}];
+const furnPos=f=>(S.furn&&S.furn[f.k])||[f.x,f.y];
 const FRONT=[29,-4.6],REAR=[1.6,51.4];
+const MEETS=[{k:'m3',n:'Meeting spot 3: tree at the triangle',s:'Tree at the triangle'},{k:'m4',n:'Meeting spot 4',s:'Meeting spot 4'}];
 const FW=[[23.75,5],[29,-4.6]];
 const viaSlider=[[10,27],[5,27],[5,48.2],[1.6,48.2],[1.6,51.4]];
 const routes={
- bed2:{a:[[17.75,42],[12,40],[10,40],[6,40],[5,48.2],[1.6,48.2],[1.6,51.4]],at:['Go out the Bed 2 patio door (west wall).','Cross the yard to the back gate (north-west corner).','Meet at the rear meet-up spot.'],
-       b:[[17.75,42],[22,40],[23.75,37],[23.75,10],...FW],bt:['If the patio door is blocked, go out the bedroom door into the hall.','Down the hall and through the living room.','Out the front door to the street meet-up spot.']},
+ bed2:{a:[[17.75,42],[22,40],[23.75,37],[23.75,10],...FW],at:['Out the bedroom door into the hall.','Down the hall and through the living room.','Out the front door to the street meet-up spot.'],
+       b:[[17.75,42],[12,40],[10,40],[6,40],[5,48.2],[1.6,48.2],[1.6,51.4]],bt:['If the hall is blocked, go out the Bed 2 patio door (west wall).','Cross the yard to the back gate (north-west corner).','Meet at the rear meet-up spot.']},
  primary:{a:[[30.75,40.5],[27,35.6],[23.75,35.6],[23.75,10],...FW],at:['Out the bedroom door into the hall.','Straight down the hall and through the living room.','Out the front door to the street meet-up spot.'],
           b:[[30.75,40.5],[27,35.6],[23.75,35.6],[23.75,31],[21,29],[11,27],...viaSlider],bt:['Out the bedroom door into the hall.','Turn into the dining area and out the patio slider.','Out the back gate to the rear meet-up spot.'],
           c:[[30.75,40.5],[27,35.6],[23.75,35.6],[23.75,37.6],[21,40],[12,40],[10,40],[6,40],[5,48.2],[1.6,48.2],[1.6,51.4]],ct:['Out the bedroom door into the hall.','Through the Bedroom 2 door and out its patio door.','Out the back gate to the rear meet-up spot.']},
- kitchen:{a:[[16,34.25],[15,29],[11,27],...viaSlider],at:['Step into the dining area.','Out the patio slider.','Walk to the back gate and out to the rear meet-up spot.'],
-          b:[[16,34.25],[16.5,29],[16.5,24],[13,12],[11,0],[11,-3],[29,-4.6]],bt:['Step into the dining area, then through the door into the garage.','Open the big garage door. Pull the red release cord if the power is out.','Walk to the street meet-up spot.']},
- dining:{a:[[16,27.75],...viaSlider],at:['Out the patio slider.','Walk to the back gate and out to the rear meet-up spot.'],
-         b:[[16,27.75],[16.5,24],[13,12],[11,0],[11,-3],[29,-4.6]],bt:['Through the door into the garage.','Open the big garage door. Pull the red release cord if the power is out.','Walk to the street meet-up spot.']},
+ kitchen:{a:[[16,34.25],[21,31],[23.75,29],[23.75,10],...FW],at:['Step into the hall.','Down the hall and through the living room.','Out the front door to the street meet-up spot.'],
+          b:[[16,34.25],[15,29],[11,27],...viaSlider],bt:['Step into the dining area.','Out the patio slider.','Walk to the back gate and out to the rear meet-up spot.'],
+          c:[[16,34.25],[16.5,29],[16.5,24],[13,12],[11,0],[11,-3],[29,-4.6]],ct:['Step into the dining area, then through the door into the garage.','Open the big garage door. Pull the red release cord if the power is out.','Walk to the street meet-up spot.']},
+ dining:{a:[[16,27.75],[21,26],[23.75,25],[23.75,10],...FW],at:['Step into the hall.','Down the hall and through the living room.','Out the front door to the street meet-up spot.'],
+         b:[[16,27.75],...viaSlider],bt:['Out the patio slider.','Walk to the back gate and out to the rear meet-up spot.'],
+         c:[[16,27.75],[16.5,24],[13,12],[11,0],[11,-3],[29,-4.6]],ct:['Through the door into the garage.','Open the big garage door. Pull the red release cord if the power is out.','Walk to the street meet-up spot.']},
  hall:{a:[[23.75,31],[23.75,10],...FW],at:['Down the hall, through the living room.','Out the front door.'],
        b:[[23.75,31],[21,29],[11,27],...viaSlider],bt:['Through the dining area.','Out the patio slider, then out the back gate to the rear meet-up spot.']},
  pbath:{a:[[30.75,31.5],[25.5,31.5],[23.75,31.5],[23.75,10],...FW],at:['Into the hall.','Down the hall, through the living room.','Out the front door.'],
@@ -270,133 +352,282 @@ const routes={
          b:[[11,12],[5,22],[5,24],[5,48.2],[1.6,48.2],[1.6,51.4]],bt:['Never go back into the house.','Out the back door of the garage onto the patio.','Walk to the back gate and out to the rear meet-up spot.']}
 };
 const rules=[
- ['Kitty (smoke / CO) goes off','Emergency scene: every light on, so every way out is lit. Hall lights chase toward the front door Bedroom 2 lights chase west to its patio door, and primary bedroom lights chase to its door, with a beep at the start of each loop.'],
+ ['Kitty (smoke / CO) goes off','Emergency scene: every light on, so every way out is lit. Hall lights chase toward the front door, Bedroom 2 lights chase west to its patio door, and primary bedroom lights chase to its door, with a beep at the start of each loop.'],
  ['PIR hallway sees motion at night','Hall night lights A and B on for 2 minutes.'],
  ['Front door OC opens after dark','Front porch light on for 5 minutes.'],
  ['Patio slider, Bed 2 door or garage back door opens after dark','Patio slider flood, Bed 2 door light and garage patio door light on.'],
  ['Alarm armed to Away','Away scene.'],
  ['Alarm disarmed after dark','Evening scene.'],
- ['Back gate opens after dark','Back gate light and yard path lights on for 10 minutes.'],
- ['Any back door opens after dark, or sunset','Yard path lights along the fence on until midnight.']
+ ['Back gate opens after dark','Back gate light, back patio lights, yard path lights and floods on for 10 minutes.'],
+ ['Any back door opens after dark, or sunset','Back patio lights, yard path lights and floods along the fence on until midnight.']
 ];
 
-let S={mode:'light',on:[],room:'bed2',all:false};
+// --- route helpers ---
+const KEYS=['a','b','c'];
+const ways=id=>routes[id]?KEYS.filter(k=>routes[id][k]).map(k=>({k,pts:routes[id][k],txt:routes[id][k+'t']})):[];
+const segD=(p,a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],L=dx*dx+dy*dy;let t=L?((p[0]-a[0])*dx+(p[1]-a[1])*dy)/L:0;t=Math.max(0,Math.min(1,t));return Math.hypot(p[0]-a[0]-t*dx,p[1]-a[1]-t*dy);};
+const DG=[...doors,GATE];
+const doorsOn=pts=>{const out=[];for(let i=1;i<pts.length;i++)for(const d of DG)if(!out.includes(d)&&segD([d.x,d.y],pts[i-1],pts[i])<1)out.push(d);return out;};
+const isBlocked=w=>!!S.blocked&&doorsOn(w.pts).some(d=>d.n===S.blocked);
+const endName=pts=>{const z=pts[pts.length-1];return z[1]<0?'Street meet-up (out front)':'Rear meet-up (out back, past the gate)';};
+function curWay(){const W=ways(S.room);if(!W.length)return null;if(!W[S.way]||(isBlocked(W[S.way])&&W.some(w=>!isBlocked(w)))){const i=W.findIndex(w=>!isBlocked(w));S.way=i<0?0:i;}return W[S.way];}
+
+let S={furn:{},three:false,rz:-20,calm:[],calmMode:false,place:null,meets:{},mode:'escape',on:[],room:'primary',all:false,way:0,blocked:null,pick:null,lay:{doors:1,windows:1,sensors:1,yard:1,names:0}};
+const LC={P1:'G',P2:'G',P3:'G',P4:'O',P5:'O',P6:'B'},HEX={R:'#ff3b30',O:'#ff9a1f',G:'#7dff3a',B:'#4f9dff',W:'#ffffff'},FMODE=['P4','P5','P6','P7','P8','P9','P10','G1'],lc=id=>S.fm&&FMODE.includes(id)?'W':id==='G1'?(S.fm?'W':S.em==='fire'?'G':S.em?'B':S.gc||'W'):LC[id]||cc(id);
 const FL=['L13','L14','L5','L6','L10'];
 const CHS=[['L11','L10','L9'],['B1','B2','B3'],['M1','M2','M3']],CH=CHS.flat(),CC={L11:'G',L10:'O',L9:'G',B1:'O',B2:'G',B3:'G',M1:'R',M2:'O',M3:'G',L13:'G',L14:'G',L5:'G',L6:'G'};
 const cc=id=>chT&&CC[id]?CC[id]:'';
-let AC=null;
-function beep(){try{if(!AC)return;const o=AC.createOscillator(),g=AC.createGain();o.type='square';o.frequency.value=1000;g.gain.setValueAtTime(.0001,AC.currentTime);g.gain.exponentialRampToValueAtTime(.25,AC.currentTime+.02);g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+.25);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+.3);}catch(e){}}let chT=null,chI=0;
-function chase(go){clearInterval(chT);chT=null;if(!go)return;chI=0;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume();}catch(e){}const step=()=>{const i=chI++%3;S.on=S.on.filter(x=>!CH.includes(x)&&!FL.includes(x));S.on.push(...FL);for(const c of CHS)S.on.push(c[i]);if(i===0)beep();render();};chT=setInterval(step,500);}
+let AC=null,chT=null,chI=0,walkT=0;
+function beep(){try{if(!AC)return;const o=AC.createOscillator(),g=AC.createGain();o.type='square';o.frequency.value=1000;g.gain.setValueAtTime(.0001,AC.currentTime);g.gain.exponentialRampToValueAtTime(.25,AC.currentTime+.02);g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+.25);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+.3);}catch(e){}}
+function chime(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume();const t0=AC.currentTime;
+ [523.25,659.25,783.99,1046.5].forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain(),t=t0+i*.28;o.type='sine';o.frequency.value=f;
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.14,t+.04);g.gain.exponentialRampToValueAtTime(.0001,t+1.6);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+1.7);});}catch(e){}}
+let MUS=null;
+// Zoe's calm music: opening of Erik Satie, Gymnopedie No. 1 (1888, public domain), played by the page itself.
+const NF={G2:98,D2:73.42,A3:220,B3:246.94,'C#4':277.18,D4:293.66,'F#4':369.99,A4:440,B4:493.88,'C#5':554.37,D5:587.33,'F#5':739.99,G5:783.99,A5:880};
+const BEAT=.8,LH=[['G2',['B3','D4','F#4']],['D2',['A3','C#4','F#4']]];
+const PHR=[[null,'F#5','A5'],['G5','F#5','C#5'],['B4','C#5','D5'],[['A4',3]],[['F#4',6]],[],[],[]];
+function note(g,f,t,len,vol){['triangle','sine'].forEach((ty,k)=>{const o=AC.createOscillator(),e=AC.createGain();o.type=ty;o.frequency.value=f*(k?2:1);const v=k?vol*.25:vol;e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(v,t+.02);e.gain.exponentialRampToValueAtTime(.0001,t+Math.max(1.2,len*BEAT*1.3));o.connect(e).connect(g);o.start(t);o.stop(t+len*BEAT*1.3+.1);});}
+function satie(g,t0){const bars=[...Array(4).fill([]),...PHR,...PHR];bars.forEach((mel,bi)=>{const t=t0+bi*3*BEAT,[bass,ch]=LH[bi%2];note(g,NF[bass],t,3,.09);ch.forEach(n=>note(g,NF[n],t+BEAT,2,.035));
+  mel.forEach((m,k)=>{if(!m)return;const [n,len]=Array.isArray(m)?m:[m,1];note(g,NF[n],t+k*BEAT,len,.07);});});return bars.length*3*BEAT;}
+function meow(g,t){const o=AC.createOscillator(),bp=AC.createBiquadFilter(),e=AC.createGain();o.type='sawtooth';bp.type='bandpass';bp.Q.value=4;
+ o.frequency.setValueAtTime(480,t);o.frequency.linearRampToValueAtTime(820,t+.25);o.frequency.linearRampToValueAtTime(560,t+.7);
+ bp.frequency.setValueAtTime(900,t);bp.frequency.linearRampToValueAtTime(1600,t+.3);bp.frequency.linearRampToValueAtTime(1000,t+.7);
+ e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(.09,t+.08);e.gain.linearRampToValueAtTime(.06,t+.5);e.gain.linearRampToValueAtTime(0,t+.75);
+ o.connect(bp).connect(e).connect(g);o.start(t);o.stop(t+.8);}
+function bark(g,t){[0,.32].forEach(d=>{const o=AC.createOscillator(),bp=AC.createBiquadFilter(),e=AC.createGain(),tt=t+d;o.type='square';bp.type='bandpass';bp.frequency.value=700;bp.Q.value=1.5;
+ o.frequency.setValueAtTime(320,tt);o.frequency.exponentialRampToValueAtTime(160,tt+.16);e.gain.setValueAtTime(0,tt);e.gain.linearRampToValueAtTime(.08,tt+.015);e.gain.exponentialRampToValueAtTime(.0001,tt+.2);
+ o.connect(bp).connect(e).connect(g);o.start(tt);o.stop(tt+.22);});}
+function music(on){
+ if(MUS){const m=MUS;MUS=null;clearInterval(m.t);clearTimeout(m.p);try{m.g.gain.setTargetAtTime(0,AC.currentTime,.4);setTimeout(()=>{try{m.g.disconnect();}catch(e){}},2500);}catch(e){}}
+ if(on){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume();
+  const g=AC.createGain(),f=AC.createBiquadFilter();f.type='lowpass';f.frequency.value=2600;g.gain.setValueAtTime(0,AC.currentTime);g.gain.linearRampToValueAtTime(.8,AC.currentTime+1.5);g.connect(f).connect(AC.destination);
+  let next=AC.currentTime+.2,pet=0;const loop=()=>{next+=satie(g,next);};loop();MUS={g,t:setInterval(()=>{if(next-AC.currentTime<6)loop();},2000)};
+  const pets=()=>{if(!MUS||MUS.g!==g)return;(pet++%2?bark:meow)(g,AC.currentTime+.05);MUS.p=setTimeout(pets,45000+Math.random()*30000);};MUS.p=setTimeout(pets,20000+Math.random()*15000);}catch(e){}}
+ const b=document.getElementById('music');b.classList.toggle('on',!!MUS);b.textContent=MUS?"Stop Zoe's calm music":"Zoe's calm music";b.setAttribute('aria-pressed',!!MUS);
+}
+let SIR=null;
+const SIRN={wail:'Siren',alarm:'Alarm: break-in',help:'Help: in danger',fire:'Fire'};let SAY=0;
+function say(){try{const u=new SpeechSynthesisUtterance('Danger, fire! Danger, fire!');u.rate=1;u.volume=1;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
+function siren(mode){
+ if(SIR){try{SIR.n.forEach(x=>x.stop());}catch(e){}SIR=null;}
+ clearInterval(SAY);try{speechSynthesis.cancel();}catch(e){}
+ if(mode){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume();
+  const o=AC.createOscillator(),l=AC.createOscillator(),lg=AC.createGain(),g=AC.createGain();
+  if(mode==='wail'||mode==='fire'){o.type='sawtooth';o.frequency.value=900;l.type='sine';l.frequency.value=.45;lg.gain.value=350;g.gain.value=.12;l.connect(lg).connect(o.frequency);}
+  else if(mode==='alarm'){o.type='square';o.frequency.value=850;l.type='square';l.frequency.value=1.5;lg.gain.value=150;g.gain.value=.09;l.connect(lg).connect(o.frequency);}
+  else{o.type='square';o.frequency.value=1400;l.type='square';l.frequency.value=4;lg.gain.value=.06;g.gain.value=.06;l.connect(lg).connect(g.gain);}
+  o.connect(g).connect(AC.destination);o.start();l.start();SIR={n:[o,l],mode};if(mode==='fire'){g.gain.value=.07;say();SAY=setInterval(say,3500);}}catch(e){}}
+ document.getElementById('helpbox').hidden=!(SIR&&SIR.mode==='help');
+ document.querySelectorAll('.sir').forEach(b=>{const on=!!SIR&&SIR.mode===b.dataset.sir;b.classList.toggle('on',on);b.textContent=on?'Stop '+SIRN[b.dataset.sir].toLowerCase():SIRN[b.dataset.sir];b.setAttribute('aria-pressed',on);});
+}
+function chase(go){clearInterval(chT);chT=null;if(!go)return;chI=0;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume();}catch(e){}const step=()=>{const i=chI++%3;S.on=S.on.filter(x=>!CH.includes(x)&&!FL.includes(x));S.on.push(...FL);for(const c of CHS)S.on.push(c[i]);if(i===0)beep();render();};chT=setInterval(step,600);}
+
+const seg=(o)=>o.v?[o.x,o.y-o.w/2,o.x,o.y+o.w/2]:[o.x-o.w/2,o.y,o.x+o.w/2,o.y];
+const lbl=(x,y,t,c,a)=>`<text x="${x}" y="${Y(y)}" font-size=".75" font-weight="700" fill="${c}" text-anchor="${a||'start'}" stroke="#050505" stroke-width=".28" paint-order="stroke" pointer-events="none">${esc(t)}</text>`;
+const isPick=(t,i)=>S.pick&&S.pick.t===t&&S.pick.i===i;
 
 function draw(){
  const svg=document.getElementById('plan');
+ svg.setAttribute('viewBox',S.zoom?'20.5 25 17 17':'-1 -3 42 60');
  let h='<defs><radialGradient id="glow"><stop offset="0" stop-color="#ffd98a" stop-opacity=".75"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient>'+
- '<radialGradient id="glowR"><stop offset="0" stop-color="#ff3b30" stop-opacity=".85"/><stop offset="1" stop-color="#ff3b30" stop-opacity="0"/></radialGradient><radialGradient id="glowO"><stop offset="0" stop-color="#ff9a1f" stop-opacity=".85"/><stop offset="1" stop-color="#ff9a1f" stop-opacity="0"/></radialGradient><radialGradient id="glowG"><stop offset="0" stop-color="#7dff3a" stop-opacity=".85"/><stop offset="1" stop-color="#7dff3a" stop-opacity="0"/></radialGradient><radialGradient id="glowB"><stop offset="0" stop-color="#3da5ff" stop-opacity=".9"/><stop offset="1" stop-color="#3da5ff" stop-opacity="0"/></radialGradient><pattern id="hatch" width="1.2" height="1.2" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="1.2" stroke="#1f2a2d" stroke-width=".5"/></pattern>'+
- '<marker id="arF" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ff5a36"/></marker>'+
+ '<radialGradient id="glowR"><stop offset="0" stop-color="#ff3b30" stop-opacity=".85"/><stop offset="1" stop-color="#ff3b30" stop-opacity="0"/></radialGradient><radialGradient id="glowO"><stop offset="0" stop-color="#ff9a1f" stop-opacity=".85"/><stop offset="1" stop-color="#ff9a1f" stop-opacity="0"/></radialGradient><radialGradient id="glowW"><stop offset="0" stop-color="#ffffff" stop-opacity=".95"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient><radialGradient id="glowB"><stop offset="0" stop-color="#4f9dff" stop-opacity=".85"/><stop offset="1" stop-color="#4f9dff" stop-opacity="0"/></radialGradient><radialGradient id="glowG"><stop offset="0" stop-color="#7dff3a" stop-opacity=".85"/><stop offset="1" stop-color="#7dff3a" stop-opacity="0"/></radialGradient><pattern id="hatch" width="1.2" height="1.2" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="1.2" stroke="#1f2a2d" stroke-width=".5"/></pattern>'+
  '<marker id="arA" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7dff3a"/></marker></defs>';
- // outside labels
- h+=`<text x="30" y="${Y(51.6)}" font-size="1.1" fill="#6f8a7c" text-anchor="middle">North: back greenbelt</text>`;
- h+=`<text x="12" y="${Y(-5.6)}" font-size="1.1" fill="#6f8a7c" text-anchor="middle">South: street</text>`;
- h+=`<polyline points="${[[0,24],[-0.6,24],[-0.6,49.4],[0.4,49.4]].map(p=>p[0]+','+Y(p[1])).join(' ')}" fill="none" stroke="#b48a5a" stroke-width=".3" stroke-dasharray="1 .35"><title>Fence</title></polyline>`;
- h+=`<polyline points="${[[2.8,49.4],[38.6,49.4],[38.6,13],[36,13]].map(p=>p[0]+','+Y(p[1])).join(' ')}" fill="none" stroke="#b48a5a" stroke-width=".3" stroke-dasharray="1 .35"/><line x1="0.4" y1="${Y(49.4)}" x2="2.8" y2="${Y(49.4)}" stroke="#a8e61d" stroke-width=".6"><title>Back gate</title></line><text x="3.4" y="${Y(49.9)}" font-size=".85" font-weight="700" fill="#a8e61d" text-anchor="start">Back gate</text>`;
+ h+=`<text x="30" y="${Y(51.6)}" font-size="1.1" fill="#7d8a84" text-anchor="middle">North: back greenbelt</text>`;
+ h+=`<text x="12" y="${Y(-5.6)}" font-size="1.1" fill="#7d8a84" text-anchor="middle">South: street</text>`;
+ h+=`<polyline points="${[[0,24],[-0.6,24],[-0.6,49.4],[0.4,49.4]].map(p=>p[0]+','+Y(p[1])).join(' ')}" fill="none" stroke="#b48a5a" stroke-width=".3" stroke-dasharray="1 .35"/>`;
+ h+=`<polyline points="${[[2.8,49.4],[38.6,49.4],[38.6,13],[36,13]].map(p=>p[0]+','+Y(p[1])).join(' ')}" fill="none" stroke="#b48a5a" stroke-width=".3" stroke-dasharray="1 .35"/>`;
+ h+=`<g class="hit" data-thing="gate" tabindex="0" role="button" aria-label="Back gate"><line x1="0.4" y1="${Y(49.4)}" x2="2.8" y2="${Y(49.4)}" stroke="transparent" stroke-width="1.6"/><line x1="0.4" y1="${Y(49.4)}" x2="2.8" y2="${Y(49.4)}" stroke="${S.blocked==='Back gate'?'#ff3b30':'#a8e61d'}" stroke-width="${isPick('gate',0)?1:.6}"/></g><text x="3.4" y="${Y(49.9)}" font-size=".85" font-weight="700" fill="#a8e61d">Back gate</text>`;
  h+=`<text x="38.1" y="${Y(30)}" font-size=".8" fill="#b48a5a" transform="rotate(-90 38.1 ${Y(30)})" text-anchor="middle">Fence</text>`;
+ if(S.three)for(let k=6;k>=1;k--)for(const r of rooms)if(!r.out)h+=`<rect x="${r.x}" y="${Y(r.y+r.h)-k*.28}" width="${r.w}" height="${r.h}" fill="none" stroke="#ffffff" stroke-opacity="${.08+.06*(6-k)}" stroke-width=".35" pointer-events="none"/>`;
  for(const r of rooms){
   const sel=S.mode==='escape'&&!r.out&&(S.room===r.id||S.all);
-  h+=`<g class="${r.out?'':'room'}" data-room="${r.id}"><rect x="${r.x}" y="${Y(r.y+r.h)}" width="${r.w}" height="${r.h}" fill="${r.out?'url(#hatch)':r.fill}" stroke="${sel?'#a8e61d':r.out?'#3e5a52':'#dfe8e2'}" stroke-width="${sel?.35:r.out?.18:.25}" ${r.out?'stroke-dasharray=".8 .6"':''}/>`;
+  h+=`<g class="${r.out?'':'room'}" data-room="${r.id}" ${r.out?'':`tabindex="0" role="button" aria-label="${r.name}"`}><rect x="${r.x}" y="${Y(r.y+r.h)}" width="${r.w}" height="${r.h}" fill="${r.out?'url(#hatch)':r.fill}" fill-opacity="${sel&&!S.all?1:.85}" stroke="${sel?'#a8e61d':r.out?'#3e5a52':'#ffffff'}" stroke-width="${sel?.6:r.out?.18:.4}" ${r.out?'stroke-dasharray=".8 .6"':''}/>`;
   const cx=r.x+r.w/2,cy=r.vert||r.out?Y(r.y+r.h/2):Y(r.y+r.h)+(r.h<6?1.5:1.8);
-  h+=r.vert?(S.mode==='light'?'':`<text transform="translate(${cx+.4} ${cy}) rotate(-90)" font-size=".95" fill="#dfe8e2" text-anchor="middle">${r.name}</text>`)
+  h+=r.vert?`<text transform="translate(${cx+.4} ${cy}) rotate(-90)" font-size=".95" fill="#dfe8e2" text-anchor="middle">${r.name}</text>`
           :`<text x="${cx}" y="${cy}" font-size="${r.w<11?1:1.15}" font-weight="700" fill="${r.out?'#7e978c':'#eef3ea'}" text-anchor="middle">${r.name}</text>`;
   h+='</g>';
  }
  for(const [x1,y1,x2,y2] of [[10.15,31.5,21.85,31.5],[22,24.15,22,36.85],[22.15,24,25.35,24]])
-  h+=`<line x1="${x1}" y1="${Y(y1)}" x2="${x2}" y2="${Y(y2)}" stroke="#36322a" stroke-width=".32"/><line x1="${x1}" y1="${Y(y1)}" x2="${x2}" y2="${Y(y2)}" stroke="#8a948e" stroke-width=".08" stroke-dasharray=".4 .4"><title>Open, no wall</title></line>`;
- for(const w of windows){const [x1,y1,x2,y2]=w.v?[w.x,w.y-w.w/2,w.x,w.y+w.w/2]:[w.x-w.w/2,w.y,w.x+w.w/2,w.y];
-  h+=`<line x1="${x1}" y1="${Y(y1)}" x2="${x2}" y2="${Y(y2)}" stroke="#4fd0e8" stroke-width=".55"><title>${w.n}</title></line>`;}
- for(const d of doors){const [x1,y1,x2,y2]=d.v?[d.x,d.y-d.w/2,d.x,d.y+d.w/2]:[d.x-d.w/2,d.y,d.x+d.w/2,d.y];
-  h+=`<line x1="${x1}" y1="${Y(y1)}" x2="${x2}" y2="${Y(y2)}" stroke="${d.ext?'#a8e61d':'#9aa7ff'}" stroke-width="${d.ext?.7:.5}"><title>${d.n}</title></line>`;}
+  h+=`<line x1="${x1}" y1="${Y(y1)}" x2="${x2}" y2="${Y(y2)}" stroke="#36322a" stroke-width=".32"/><line x1="${x1}" y1="${Y(y1)}" x2="${x2}" y2="${Y(y2)}" stroke="#8a948e" stroke-width=".08" stroke-dasharray=".4 .4"/>`;
+ if(S.lay.windows)windows.forEach((w,i)=>{const [x1,y1,x2,y2]=seg(w);
+  h+=`<g class="hit" data-thing="w:${i}" tabindex="0" role="button" aria-label="${esc(w.n)}"><line x1="${x1}" y1="${Y(y1)}" x2="${x2}" y2="${Y(y2)}" stroke="transparent" stroke-width="1.6"/><line x1="${x1}" y1="${Y(y1)}" x2="${x2}" y2="${Y(y2)}" stroke="#b36bff" stroke-width="${isPick('w',i)?1:.55}"/></g>`;
+  if(S.lay.names)h+=lbl(w.x+(w.v?.6:0),w.y+(w.v?0:(w.y>40?.7:-1.3)),w.n.replace(/ \(.*\)/,''),'#b36bff');});
+ if(S.lay.doors)doors.forEach((d,i)=>{const [x1,y1,x2,y2]=seg(d),bl=S.blocked===d.n;
+  h+=`<g class="hit" data-thing="d:${i}" tabindex="0" role="button" aria-label="${esc(d.n)}"><line x1="${x1}" y1="${Y(y1)}" x2="${x2}" y2="${Y(y2)}" stroke="transparent" stroke-width="1.6"/><line x1="${x1}" y1="${Y(y1)}" x2="${x2}" y2="${Y(y2)}" stroke="#ff3b30" stroke-width="${isPick('d',i)?1.1:bl?.9:d.ext?.7:.5}"/></g>`;});
+ if(S.blocked){const d=DG.find(x=>x.n===S.blocked);if(d)h+=`<g stroke="#ffffff" stroke-width=".45" stroke-linecap="round" pointer-events="none"><line x1="${d.x-1}" y1="${Y(d.y)-1}" x2="${d.x+1}" y2="${Y(d.y)+1}"/><line x1="${d.x-1}" y1="${Y(d.y)+1}" x2="${d.x+1}" y2="${Y(d.y)-1}"/></g>`;}
  h+=`<g><rect x="0.8" y="${Y(44.5)}" width="2.2" height="5" rx=".6" fill="#2f8cff"/><text transform="translate(2.25 ${Y(42)}) rotate(90)" font-size=".95" font-weight="700" fill="#fff" text-anchor="middle">G-BAG</text><title>G-bag (go bag)</title></g>`;
- // fireplace
  h+=`<rect x="29.45" y="${Y(11.3)}" width="2.6" height="1.3" fill="#c98a3c"><title>Fireplace</title></rect>`;
+ FURN.forEach(f=>{const [px,py]=furnPos(f);h+=`<g class="furn${f.lock?' locked':''}" data-furn="${f.k}" ${f.lock?`aria-label="${f.n}"`:`tabindex="0" role="button" aria-label="${f.n}, drag or use arrow keys to move"`} transform="translate(${px} ${Y(py)})"><rect x="${-f.w/2}" y="${-f.h/2}" width="${f.w}" height="${f.h}" rx="${f.k==='table'?.2:.5}" fill="#ffffff" fill-opacity=".04" stroke="#dfe8e2" stroke-width=".14" stroke-dasharray=".35 .25"/><text y=".2" font-size=".55" fill="#dfe8e2" text-anchor="middle" pointer-events="none">${f.s||f.n}</text>${f.sub?`<text y=".95" font-size=".55" fill="#dfe8e2" text-anchor="middle" pointer-events="none">${f.sub}</text>`:''}</g>`;});
  if(S.mode==='light'){
-  for(const l of lights){const on=S.on.includes(l.id),rr=l.k==='flood'?4.2:l.k==='path'?2.4:3.6;
-   if(on)h+=`<circle cx="${l.x}" cy="${Y(l.y)}" r="${rr+(cc(l.id)?.6:0)}" fill="url(#glow${cc(l.id)})" pointer-events="none"/>`;}
-  for(const l of lights){const on=S.on.includes(l.id);
-   h+=`<g class="lt" data-light="${l.id}" tabindex="0" role="button" aria-label="${l.n}"><circle cx="${l.x}" cy="${Y(l.y)}" r="1.1" fill="transparent"/><circle cx="${l.x}" cy="${Y(l.y)}" r="${l.k==='path'?.45:.6}" fill="${on?({R:'#ff3b30',O:'#ff9a1f',G:'#7dff3a',B:'#3da5ff'}[cc(l.id)]||'#ffcf6b'):'#0b0f11'}" stroke="${({R:'#ff3b30',O:'#ff9a1f',G:'#7dff3a',B:'#3da5ff'}[cc(l.id)])||'#ffcf6b'}" stroke-width=".22"/><title>${l.n}</title></g>`;}
+  const vis=lights.filter(l=>!l.yd||S.lay.yard);
+  for(const l of vis){const on=S.on.includes(l.id),rr=l.k==='flood'?4.2:l.k==='path'?2.4:3.6,gc=lc(l.id);
+   if(on)h+=`<circle cx="${l.x}" cy="${Y(l.y)}" r="${rr+(gc?.6:0)}" fill="url(#glow${gc})" pointer-events="none"/>`;}
+  for(const l of vis){const on=S.on.includes(l.id),col=HEX[lc(l.id)];
+   h+=`<g class="hit" data-light="${l.id}" tabindex="0" role="button" aria-label="${l.n}"><circle cx="${l.x}" cy="${Y(l.y)}" r="1.1" fill="transparent"/><circle cx="${l.x}" cy="${Y(l.y)}" r="${l.k==='path'?.45:.6}" fill="${on?(col||'#ffcf6b'):'#0b0f11'}" stroke="${col||'#ffcf6b'}" stroke-width=".22"/></g>`;}
  }
- for(const s of sensors){const c=s.k==='co'?'#ff8f6b':s.k==='sug'?'#ffffff':'#a8e61d';
-  if(S.mode==='escape'&&s.k==='oc')continue;
-  h+=s.k==='sug'?`<rect x="${s.x-.5}" y="${Y(s.y)-.5}" width="1" height="1" fill="none" stroke="${c}" stroke-width=".18" stroke-dasharray=".3 .2"><title>${s.n}</title></rect>`
-   :`<rect x="${s.x-.45}" y="${Y(s.y)-.45}" width=".9" height=".9" rx=".2" fill="${c}"><title>${s.n}</title></rect>`;}
+ if(S.lay.yard)for(const l of lights.filter(x=>x.yd)){
+  if(S.mode==='escape')h+=`<circle cx="${l.x}" cy="${Y(l.y)}" r=".4" fill="${HEX[lc(l.id)]||'#ffcf6b'}" pointer-events="none"/>`;
+  const L=l.x>30,T=l.y>48,c=HEX[lc(l.id)]||'#ffcf6b',t=l.bp?'Back patio '+l.bp:l.fl?'Flood '+l.fl:'Yard path '+l.yd;
+  h+=lbl(L?l.x-.9:T?l.x:l.x+.9,T?l.y+1.1:l.y-.3,t,c,L?'end':T?'middle':'start');}
+ if(S.lay.sensors)sensors.forEach((s,i)=>{const c=s.k==='co'?'#ff8f6b':s.k==='sug'?'#ffffff':'#a8e61d',pk=isPick('s',i);
+  if(S.mode==='escape'&&s.k==='oc'&&!pk)return;
+  h+=`<g class="hit" data-thing="s:${i}" tabindex="0" role="button" aria-label="${esc(s.n)}"><rect x="${s.x-.9}" y="${Y(s.y)-.9}" width="1.8" height="1.8" fill="transparent"/>`+(s.k==='sug'?`<rect x="${s.x-.5}" y="${Y(s.y)-.5}" width="1" height="1" fill="none" stroke="${c}" stroke-width="${pk?.3:.18}" stroke-dasharray=".3 .2"/>`
+   :`<rect x="${s.x-.45}" y="${Y(s.y)-.45}" width=".9" height=".9" rx=".2" fill="${c}" stroke="${pk?'#fff':'none'}" stroke-width=".2"/>`)+'</g>';
+  if(S.lay.names&&s.k!=='oc')h+=lbl(s.x+.8,s.y-.3,s.k==='co'?'Kitty':s.k==='pir'?'Motion':s.k==='hub'?'Alarm hub':'Add alarm','#cfe9b0');});
  if(S.mode==='escape'){
-  const ids=S.all?Object.keys(routes):(S.room?[S.room]:[]);
   let gi=0;
-  const line=(pts,dash,w)=>{const g='rg'+(gi++),a=pts[0],z=pts[pts.length-1];
-   return `<linearGradient id="${g}" gradientUnits="userSpaceOnUse" x1="${a[0]}" y1="${Y(a[1])}" x2="${z[0]}" y2="${Y(z[1])}"><stop offset="0" stop-color="#ff3b30"/><stop offset=".5" stop-color="#ff9a1f"/><stop offset="1" stop-color="#7dff3a"/></linearGradient><polyline class="route" points="${pts.map(p=>p[0]+','+Y(p[1])).join(' ')}" fill="none" stroke="url(#${g})" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="${dash}" marker-end="url(#arA)"/><circle cx="${a[0]}" cy="${Y(a[1])}" r=".55" fill="#ff3b30"/>`;};
-  for(const id of ids){const R=routes[id];if(!S.all&&R.c)h+=line(R.c,'1 .5 .2 .5',.4);h+=line(R.b,'.2 .8',S.all?.32:.45);h+=line(R.a,'2 1.2',S.all?.4:.6);}
-  const paw=(x,y)=>`<g fill="#a8e61d"><ellipse cx="${x}" cy="${y+.35}" rx=".55" ry=".45"/><circle cx="${x-.55}" cy="${y-.3}" r=".2"/><circle cx="${x-.2}" cy="${y-.55}" r=".2"/><circle cx="${x+.2}" cy="${y-.55}" r=".2"/><circle cx="${x+.55}" cy="${y-.3}" r=".2"/></g>`;
-  h+=paw(FRONT[0]+2.2,Y(FRONT[1])+1.45)+`<text x="${FRONT[0]+3.2}" y="${Y(FRONT[1])+1.8}" font-size=".9" fill="#a8e61d">Blu safety point</text>`;
-  h+=paw(REAR[0]+12.2,Y(REAR[1])+.2)+`<text x="${REAR[0]+13.2}" y="${Y(REAR[1])+.6}" font-size=".9" fill="#a8e61d">Blu safety point</text>`;
+  const line=(pts,dash,w,op,grey,one)=>{const g='rg'+(gi++),a=pts[0],z=pts[pts.length-1],P=pts.map(p=>p[0]+','+Y(p[1])).join(' ');
+   return `<linearGradient id="${g}" gradientUnits="userSpaceOnUse" x1="${a[0]}" y1="${Y(a[1])}" x2="${z[0]}" y2="${Y(z[1])}"><stop offset="0" stop-color="#ff3b30"/><stop offset=".07" stop-color="#ff9a1f"/><stop offset=".35" stop-color="#ff9a1f"/><stop offset=".5" stop-color="#7dff3a"/><stop offset="1" stop-color="#7dff3a"/></linearGradient><g opacity="${op}" pointer-events="none">${one&&!grey?`<polyline points="${P}" fill="none" stroke="#ffffff" stroke-width="${w+.55}" stroke-linejoin="round" stroke-linecap="round"/><polyline points="${P}" fill="none" stroke="#050505" stroke-width="${w+.25}" stroke-linejoin="round" stroke-linecap="round"/>`:''}<polyline class="${grey?'':'route'}" points="${pts.map(p=>p[0]+','+Y(p[1])).join(' ')}" fill="none" stroke="${grey?'#777':`url(#${g})`}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="${dash}" ${grey?'':'marker-end="url(#arA)"'}/><circle cx="${a[0]}" cy="${Y(a[1])}" r=".55" fill="${grey?'#777':'#ff3b30'}"/></g>`;};
+  if(S.all){for(const id of Object.keys(routes)){const w=ways(id).find(x=>!isBlocked(x));if(w)h+=line(w.pts,'2 1.2',.4,1,false,w.k==='a');}}
+  else{const W=ways(S.room),cur=curWay();
+   W.forEach(w=>{if(w!==cur)h+=line(w.pts,'1.2 .6',.42,.85,isBlocked(w),w.k==='a');});
+   if(cur){h+=line(cur.pts,'2 1.2',.7,1,isBlocked(cur),cur.k==='a');
+    doorsOn(cur.pts).forEach((d,i)=>{h+=`<g pointer-events="none"><circle cx="${d.x}" cy="${Y(d.y)}" r=".85" fill="#a8e61d" stroke="#050505" stroke-width=".18"/><text x="${d.x}" y="${Y(d.y)+.32}" font-size=".9" font-weight="700" fill="#111" text-anchor="middle">${i+1}</text></g>`;
+     if(!S.lay.names)h+=lbl(d.x+1.1,d.y-.25,d.n,'#a8e61d');});}}
+  const paw=(x,y)=>`<g fill="#4f9dff"><ellipse cx="${x}" cy="${y+.35}" rx=".55" ry=".45"/><circle cx="${x-.55}" cy="${y-.3}" r=".2"/><circle cx="${x-.2}" cy="${y-.55}" r=".2"/><circle cx="${x+.2}" cy="${y-.55}" r=".2"/><circle cx="${x+.55}" cy="${y-.3}" r=".2"/></g>`;
+  h+=paw(FRONT[0]+2.2,Y(FRONT[1])+1.45)+`<text x="${FRONT[0]+3.2}" y="${Y(FRONT[1])+1.8}" font-size=".9" fill="#4f9dff">Blu safety point</text>`;
+  h+=paw(REAR[0]+12.2,Y(REAR[1])+.2)+`<text x="${REAR[0]+13.2}" y="${Y(REAR[1])+.6}" font-size=".9" fill="#4f9dff">Blu safety point</text>`;
   for(const [p,t] of [[FRONT,'Street meet-up'],[REAR,'Rear meet-up']])
-   {const L=false;h+=`<circle cx="${p[0]}" cy="${Y(p[1])}" r="1.1" fill="#3da5ff" stroke="#bfe3ff" stroke-width=".2"/><text x="${p[0]+(L?-1.6:1.6)}" y="${Y(p[1])+.4}" font-size="1.05" font-weight="700" fill="#3da5ff" text-anchor="${L?'end':'start'}">${t}</text>`;}
+   h+=`<circle class="hit" data-meet="1" cx="${p[0]}" cy="${Y(p[1])}" r="1" fill="#4f9dff"/><text x="${p[0]+1.6}" y="${Y(p[1])+.4}" font-size="1.05" font-weight="700" fill="#4f9dff">${t}</text>`;
+  h+=`<circle cx="3.6" cy="${Y(47.6)}" r="2.2" fill="url(#glow${S.all?'G':'B'})" pointer-events="none"/><circle cx="3.6" cy="${Y(47.6)}" r=".55" fill="${S.all?'#7dff3a':'#4f9dff'}" pointer-events="none"/>`;
+  h+=`<circle id="walker" r=".95" fill="#fff" stroke="#a8e61d" stroke-width=".35" style="display:none" pointer-events="none"/>`;
  }
+ if(S.lay.names)doors.forEach(d=>{if(S.lay.doors)h+=lbl(d.x+(d.v?.7:-d.w/2),d.y+(d.v?-.2:.6),d.n,'#ff8a80');});
+ MEETS.forEach(m=>{const p=S.meets&&S.meets[m.k];if(!p)return;h+=`<g class="hit" data-meet="1" tabindex="0" role="button" aria-label="${m.n}"><circle cx="${p[0]}" cy="${Y(p[1])}" r="2.4" fill="url(#glowB)"/><circle cx="${p[0]}" cy="${Y(p[1])}" r="1" fill="#4f9dff"/></g>`+lbl(p[0],p[1]-1.9,m.s,'#8fc0ff','middle');});
+ (S.calm||[]).forEach((c,i)=>{h+=`<g class="hit" data-calm="${i}" tabindex="0" role="button" aria-label="Calm spot ${i+1}, tap to remove"><circle cx="${c[0]}" cy="${Y(c[1])}" r="2.6" fill="url(#glowB)"/><circle cx="${c[0]}" cy="${Y(c[1])}" r=".7" fill="#4f9dff" stroke="#fff" stroke-width=".15"/></g>`+lbl(c[0],c[1]+1.2,'Calm','#8fc0ff','middle');});
  svg.innerHTML=h;
+}
+
+function info(){
+ const el=document.getElementById('info'),p=S.pick;let h='';
+ const blockBtn=n=>S.mode!=='escape'?'':S.blocked===n?`<button data-unblock="1">Clear blocked door</button>`:`<button data-block="${esc(n)}">Pretend it's blocked</button>`;
+ if(!p)h='<p class="note">Tap a door, window or sensor on the map to learn about it.</p>';
+ else if(p.t==='d'){const d=doors[p.i];h=`<p><b>${esc(d.n)}</b>. ${d.ext?'This door goes outside.':'A door inside the house.'}</p>${blockBtn(d.n)}`;}
+ else if(p.t==='gate')h=`<p><b>Back gate</b>. It leads out to the rear meet-up spot.</p>${blockBtn('Back gate')}`;
+ else if(p.t==='w')h=`<p><b>${esc(windows[p.i].n)}</b>. Windows are treated as fixed, so every way out uses a door.</p>`;
+ else if(p.t==='s'){const s=sensors[p.i];h=`<p><b>${esc(s.n)}</b>. ${sensorWhat[s.k]}</p>`;}
+ el.innerHTML=h;
 }
 
 function side(){
  const el=document.getElementById('side');let h='';
+ const LG=[['#ffffff','Walls (solid)'],['#a8e61d','Room you picked'],['#ff3b30','Doors'],['#b36bff','Windows'],['#4f9dff','Blue means safety'],['linear-gradient(90deg,#ff3b30 0 7%,#ff9a1f 7% 40%,#7dff3a 40%)','Escape route: red danger, orange caution, green safe'],['#4f9dff','Meeting spots'],['#4f9dff',"Zoe's route: calm music plays when you reach blue"],['linear-gradient(#fff,#fff) center/100% 100%','White outline: way out 1, the number one path, down the hall'],['repeating-linear-gradient(90deg,#ff9a1f 0 8px,transparent 8px 12px,#7dff3a 12px 20px,transparent 20px 24px)','Thinner line: backup path'],['#7dff3a','Back patio lights 1 to 3'],['#ff9a1f','Yard path lights 4 and 5'],['#4f9dff','Yard path light 6'],['#ffcf6b','Floods 1 to 4'],['linear-gradient(90deg,#fff,#4f9dff,#7dff3a)','Back gate light: white, blue or green'],['#a8e61d','Sensors'],['#ff8f6b','Kitty: smoke and CO']];
+ h+='<section class="c"><h2>What the colors mean</h2><ul class="legend">'+LG.map(([c,t])=>`<li><b style="background:${c}"></b>${t}</li>`).join('')+'</ul></section>';
  if(S.mode==='light'){
-  h+='<section><h2>Scenes</h2><div class="row">'+Object.keys(scenes).map(k=>`<button data-scene="${k}">${k}</button>`).join('')+'</div><p class="note">Tap a light on the map, or use the switches below. Exit chase runs three light paths, over and over: the hall lights toward the front door, the Bedroom 2 lights west to its patio door, and the primary bedroom lights west to its door into the hall. Hall: red, green, green. Bedroom 2: orange, green, green. Primary bedroom: red, orange, green. The lights outside the Bedroom 2 door, the patio slider and the front door stay solid green. One beep at the start of each loop.</p></section>';
-  const groups={};for(const l of lights){const g=l.r==='outside'?'Outside':l.r==='yard'?'Yard night path (along the fence)':rooms.find(r=>r.id===l.r).name;(groups[g]=groups[g]||[]).push(l);}
-  h+='<section><h2>Lights ('+S.on.length+' of '+lights.length+' on)</h2>'+Object.entries(groups).map(([g,ls])=>`<h3>${g}</h3>`+ls.map(l=>`<div class="light"><span>${l.n}</span><button class="sw ${S.on.includes(l.id)?'on':''}" data-light="${l.id}" aria-pressed="${S.on.includes(l.id)}" aria-label="${l.n}"></button></div>`).join('')).join('')+'</section>';
-  h+='<section><h2>Automation plan</h2>'+rules.map(r=>`<div class="rule"><b>When</b> ${r[0]}<br><b>Then</b> ${r[1]}</div>`).join('')+'<p class="note">Rules to build in n8n once it is running. Light names are a starting point; rename them to match your real fixtures.</p></section>';
+  h+='<section class="c"><h2>Scenes</h2><div class="row">'+Object.keys(scenes).map(k=>`<button data-scene="${k}">${k}</button>`).join('')+`<button data-fm="1" class="${S.fm?'on':''}" aria-pressed="${!!S.fm}">Flood mode${S.fm?': on':''}</button>`+'</div><p class="note">Flood mode turns yard path lights 4, 5 and 6 and all four floods on in bright white. Tap it again to go back. Emergency and Exit chase also sound the siren. Tap the red Stop button to quiet it. The Alarm button is for a break-in, Help is for when someone is in danger (it shows Lights on and Lights off buttons, so you choose in the moment), and Fire sounds the siren and says "Danger, fire!" over and over. The back gate light is white in flood mode, blue in an emergency escape (Exit chase) and green in a fire (Emergency, when Kitty goes off). Pick its color by its switch below.</p><p class="note">Tap a light on the map, or use the switches below. Exit chase runs three light paths, over and over: the hall lights toward the front door, the Bedroom 2 lights west to its patio door, and the primary bedroom lights west to its door into the hall. One beep at the start of each loop.</p></section>';
+  const groups={};for(const l of lights){const g=l.r==='outside'?'Outside':l.r==='bpatio'?'Back patio lights (green)':l.r==='flood'?'Flood (one switch for all 4)':l.r==='yard'?'Yard night path (along the fence)':rooms.find(r=>r.id===l.r).name;(groups[g]=groups[g]||[]).push(l);}
+  h+='<section class="c"><h2>Lights ('+S.on.length+' of '+lights.length+' on)</h2>'+Object.entries(groups).map(([g,ls])=>`<h3>${g}</h3>`+(ls[0].fl?(()=>{const on=ls.every(l=>S.on.includes(l.id));return `<div class="light"><span>Flood 1 to 4</span><button class="sw ${on?'on':''}" data-flood="1" aria-pressed="${on}" aria-label="Flood"></button></div>`;})():'')+(ls[0].fl?'':'')+(ls.some(l=>l.bp)?'<div class="row" style="margin:4px 0 6px"><button data-bp="1">All back patio on</button><button data-bp="0">All back patio off</button></div>':'')+ls.filter(l=>!l.fl).map(l=>`<div class="light"><span>${LC[l.id]?`<i style="display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:8px;background:${HEX[LC[l.id]]}"></i>`:''}${l.n}${LC[l.id]?` (${({G:'green',O:'orange',B:'blue'})[LC[l.id]]})`:''}</span><button class="sw ${S.on.includes(l.id)?'on':''}" data-light="${l.id}" aria-pressed="${S.on.includes(l.id)}" aria-label="${l.n}"></button></div>`+(l.id==='G1'?'<div class="row" style="margin:2px 0 8px" role="group" aria-label="Back gate light color">'+[['W','White'],['B','Blue'],['G','Green']].map(([k,t])=>`<button class="chip ${(S.gc||'W')===k?'on':''}" data-gc="${k}" aria-pressed="${(S.gc||'W')===k}"><i style="display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;background:${HEX[k]}"></i>${t}</button>`).join('')+'</div>':'')).join('')).join('')+'</section>';
+  h+='<section class="c"><h2>Automation plan</h2>'+rules.map(r=>`<div class="rule"><b>When</b> ${r[0]}<br><b>Then</b> ${r[1]}</div>`).join('')+'<p class="note">Rules to build in n8n once it is running.</p></section>';
  }else{
-  const R=routes[S.room],rn=S.room?rooms.find(r=>r.id===S.room).name:'';
-  h+='<section><h2>Pick a room</h2><div class="row">'+rooms.filter(r=>!r.out).map(r=>`<button data-pick="${r.id}" class="${!S.all&&S.room===r.id?'on':''}">${r.name}</button>`).join('')+`<button data-none="1" class="${!S.all&&!S.room?'on':''}">None</button><button data-all="1" class="${S.all?'on':''}">Fire drill: show all</button></div></section>`;
-  if(!S.all&&!S.room)h+='<section><h2>No room picked</h2><p>The map is clear. Pick a room to see its ways out, or press Fire drill: show all.</p></section>';
-  else if(!S.all)h+=`<section><h2>${rn}</h2><p><span class="tag t1">Way out 1</span></p><ol>${R.at.map(t=>`<li>${t}</li>`).join('')}</ol><p><span class="tag t2">Way out 2</span></p><ol>${R.bt.map(t=>`<li>${t}</li>`).join('')}</ol>${R.c?`<p><span class="tag t2">Way out 3</span></p><ol>${R.ct.map(t=>`<li>${t}</li>`).join('')}</ol>`:''}</section>`;
-  else h+='<section><h2>Fire drill</h2><p>Every room shows two ways out: one to the blue meet-up spot out front, one to the blue meet-up spot out back. Long dashes are way out 1, dots are way out 2. Red is where you start, green is the way out.</p></section>';
-  h+='<section><h2>Safety to-do</h2><ol><li>Add a smoke alarm inside each bedroom (white dashed boxes on the map).</li><li>Add a CO alarm near the door to the garage, since the garage is attached.</li><li>Keep the G-bag (go bag) on the back patio by the west fence, and grab it on the way out the back.</li><li>Blu\'s safety points are the two meet-up spots, out front by the street and out back past the gate.</li><li>All windows are treated as fixed, so every way out uses a door. Keep the hall, doors and back gate clear.</li><li>Show everyone the red release cord on the garage door.</li><li>Practice both ways out twice a year, once at night.</li></ol><p class="note">Suggestions for this plan. Local fire code has the final say. In a fire, get out first, then call 911.</p></section>';
+  h+='<section class="c"><h2>Pick a room</h2><div class="row">'+rooms.filter(r=>!r.out).map(r=>`<button data-pick="${r.id}" class="${!S.all&&S.room===r.id?'on':''}">${r.name}</button>`).join('')+`<button data-all="1" class="${S.all?'on':''}">Fire drill: show all</button><button data-none="1" class="${!S.all&&!S.room?'on':''}">None</button></div></section>`;
+  if(!S.all&&!S.room)h+='<section class="c"><h2>No room picked</h2><p>The map is clear. Pick a room to see its ways out, or press Fire drill: show all.</p></section>';
+  if(S.all)h+=`<section class="c"><h2>Fire drill</h2>${S.blocked?`<p class="warn">Blocked: ${esc(S.blocked)}. Each room shows its first way out that avoids it.</p>`:''}<p>Every room's first way out is drawn, red where you start and green at the way out. The back gate light shows green for a fire. Pick a room to see all its ways out.</p></section>`;
+  else if(S.room){const rn=rooms.find(r=>r.id===S.room).name,W=ways(S.room),cur=curWay(),allBl=W.length&&W.every(isBlocked);
+   h+=`<section class="c"><h2>${rn}</h2>`;
+   if(S.blocked)h+=`<p class="warn">Blocked: ${esc(S.blocked)}. ${allBl?'No way out from here avoids it. Pick another door.':'Ways out that use it are greyed out.'} <button data-unblock="1">Clear</button></p>`;
+   h+='<div class="row">'+W.map((w,i)=>`<button data-way="${i}" class="${w===cur?'on':''} ${isBlocked(w)?'blk':''}">Way out ${i+1}${i===0?' (number one)':''}${isBlocked(w)?' (blocked)':''}</button>`).join('')+'</div>';
+   if(cur){const ds=doorsOn(cur.pts);
+    h+=`<ol id="steps">${cur.txt.map(t=>`<li>${t}</li>`).join('')}</ol>`;
+    h+=`<h3>Doors on this way</h3><div class="doors">${ds.map((d,i)=>`<span><b>${i+1}</b>${esc(d.n)}</span>`).join('')}</div>`;
+    h+=`<p class="note">Ends at: ${endName(cur.pts)}</p><button data-walk="1" class="on">Walk it</button><p class="note">When the dot reaches the blue safety point, a calm chime plays, then Zoe's calm music starts: Satie's Gymnopedie No. 1, a calm classical piece that is free to use, with a soft meow or bark now and then. Tap Stop Zoe's calm music at the top to quiet it. Tap Add calm spot to put blue calm spots anywhere in the house; tap a spot again to remove it.</p>`;}
+   h+='</section>';}
+  h+='<section class="c"><h2>Meeting spots</h2><p class="note">Blue means safety. Tap a meeting spot on the map to hear the calm chime.</p><ol><li>Street meet-up (out front)</li><li>Rear meet-up (out back, past the gate)</li>'+MEETS.map(m=>`<li>${m.s} ${S.meets[m.k]?'':'<span class="note">(not placed yet)</span>'} <button data-place="${m.k}" class="${S.place===m.k?'on':''}">${S.place===m.k?'Now tap the map':S.meets[m.k]?'Move it':'Place it'}</button></li>`).join('')+'</ol></section>';
+  h+='<section class="c"><h2>Safety to-do</h2><ol><li>Add a smoke alarm inside each bedroom (white dashed boxes on the map).</li><li>Add a CO alarm near the door to the garage, since the garage is attached.</li><li>Keep the G-bag (go bag) on the back patio by the west fence, and grab it on the way out the back.</li><li>Blu\'s safety points are the two meet-up spots, out front by the street and out back past the gate.</li><li>All windows are treated as fixed, so every way out uses a door. Keep the hall, doors and back gate clear.</li><li>Show everyone the red release cord on the garage door.</li><li>Practice both ways out twice a year, once at night.</li></ol><p class="note">Suggestions for this plan. Local fire code has the final say. In a fire, get out first, then call 911.</p></section>';
  }
- h+='<section><div class="row"><button id="copy">Copy plan as JSON</button><span id="cmsg" class="copied" aria-live="polite"></span></div><p class="note">For Assistant One or n8n: rooms, lights, sensors, rules and routes.</p></section>';
+ h+='<section class="c"><div class="row"><button id="copy">Copy plan as JSON</button><span id="cmsg" class="copied" aria-live="polite"></span></div><p class="note">For Assistant One or n8n: rooms, doors, lights, sensors, rules and routes.</p></section>';
  el.innerHTML=h;
+ {const mp=document.querySelector('.map'),b=document.getElementById('m3d');mp.classList.toggle('three',!!S.three);mp.style.setProperty('--rz',(S.rz||0)+'deg');b.classList.toggle('on',!!S.three);b.textContent=S.three?'Flat view':'3D view';b.setAttribute('aria-pressed',!!S.three);document.getElementById('turn3d').hidden=!S.three;const z=document.getElementById('zoom');z.classList.toggle('on',!!S.zoom);z.textContent=S.zoom?'Show whole house':'Zoom in on living room';z.setAttribute('aria-pressed',!!S.zoom);}
  document.getElementById('mLight').className=S.mode==='light'?'on':'';
  document.getElementById('mEscape').className=S.mode==='escape'?'on':'';
+ {const b=document.getElementById('calmBtn');b.classList.toggle('calm',!!S.calmMode);b.textContent=S.calmMode?'Tap the map to add blue (tap here when done)':'Add calm spot';b.setAttribute('aria-pressed',!!S.calmMode);}
+ document.querySelectorAll('[data-lay]').forEach(b=>{b.classList.toggle('on',!!S.lay[b.dataset.lay]);b.setAttribute('aria-pressed',!!S.lay[b.dataset.lay]);});
 }
 
-function render(){draw();side();window.claude?.hot?.snapshot?.(()=>S);}
-function toggle(id){S.on=S.on.includes(id)?S.on.filter(x=>x!==id):[...S.on,id];render();}
-
-document.addEventListener('click',e=>{
- const t=e.target.closest('[data-light],[data-scene],[data-pick],[data-all],[data-room],#mLight,#mEscape,#copy');if(!t)return;
- if(t.id==='helpBtn'){return helpNow();}
- if(t.id==='listenBtn'){return toggleListen(t);}
- if(t.id==='mLight'){S.mode='light';return render();}
- if(t.id==='mEscape'){S.mode='escape';return render();}
- if(t.id==='copy'){const data={name:'Assistant One home escape plan',units:'feet',rooms,doors,windows,lights,sensors,scenes,rules:rules.map(r=>({when:r[0],then:r[1]})),routes};
-  navigator.clipboard.writeText(JSON.stringify(data,null,2)).then(()=>{document.getElementById('cmsg').textContent='Copied'},()=>{document.getElementById('cmsg').textContent='Copy blocked here'});return;}
- if(t.dataset.light){chase(false);return toggle(t.dataset.light);}
- if(t.dataset.scene){S.on=[...scenes[t.dataset.scene]];chase(t.dataset.scene==='Exit chase');return render();}
- if(t.dataset.pick){S.room=t.dataset.pick;S.all=false;return render();}
- if(t.dataset.all){S.all=true;return render();}
- if(t.dataset.none){S.room=null;S.all=false;return render();}
- if(t.dataset.room&&S.mode==='escape'&&routes[t.dataset.room]){S.room=t.dataset.room;S.all=false;return render();}
-});
-document.addEventListener('keydown',e=>{const t=e.target.closest?.('.lt');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();toggle(t.dataset.light);}});
-
-const start=d=>{if(d&&d.mode)S=Object.assign(S,d);else S.on=[...scenes['Night path']];render();};
-window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+function walk(){
+ cancelAnimationFrame(walkT);const w=curWay(),dot=document.getElementById('walker');if(!w||!dot)return;
+ const pts=w.pts,segs=[];let tot=0;for(let i=1;i<pts.length;i++){const l=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);segs.push(l);tot+=l;}
+ const lis=[...document.querySelectorAll('#steps li')],reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,dur=Math.max(3000,tot*110),t0=performance.now();
+ const frame=now=>{const f=reduce?1:Math.min(1,(now-t0)/dur);let d=f*tot,i=0;while(i<segs.length-1&&d>segs[i]){d-=segs[i];i++;}
+  const a=pts[i],b=pts[i+1],r=segs[i]?Math.min(1,d/segs[i]):1;dot.setAttribute('cx',a[0]+(b[0]-a[0])*r);dot.setAttribute('cy',Y(a[1]+(b[1]-a[1])*r));dot.style.display='';
+  const si=Math.min(lis.length-1,Math.floor(f*lis.length));lis.forEach((li,k)=>li.classList.toggle('now',k===si));
+  if(f<1)walkT=requestAnimationFrame(frame);else{chime();if(!MUS)setTimeout(()=>{if(!MUS)music(true);},1800);}};
+ walkT=requestAnimationFrame(frame);
 }
 
 const HELP_MSG='Calmly follow the green. Go to the blue.';
-function sayHelp(){try{const u=new SpeechSynthesisUtterance(HELP_MSG);u.rate=.9;u.pitch=1;speechSynthesis.cancel();speechSynthesis.speak(u);const u2=new SpeechSynthesisUtterance(HELP_MSG);u2.rate=.9;speechSynthesis.speak(u2);}catch(e){}}
-function helpNow(){S.on=[...scenes['Exit chase']];chase(true);S.mode='escape';S.all=true;render();sayHelp();}
+function sayHelp(){try{const u=new SpeechSynthesisUtterance(HELP_MSG);u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u);const u2=new SpeechSynthesisUtterance(HELP_MSG);u2.rate=.9;speechSynthesis.speak(u2);}catch(e){}}
+function helpNow(){siren(null);S.fm=false;S.em='esc';S.on=[...scenes['Exit chase'],'G1'];chase(true);S.mode='escape';S.all=true;render();sayHelp();}
 let REC=null,listening=false;
 function toggleListen(b){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){b.textContent='Voice listening not supported in this browser';return;}
- if(listening){listening=false;try{REC&&REC.stop();}catch(e){}b.classList.remove('on');b.textContent='Listen for help: off';return;}
+ if(listening){listening=false;try{REC&&REC.stop();}catch(e){}b.classList.remove('on');b.setAttribute('aria-pressed','false');b.textContent='Listen for help: off';return;}
  REC=new SR();REC.continuous=true;REC.interimResults=true;REC.lang='en-US';
  REC.onresult=ev=>{for(let i=ev.resultIndex;i<ev.results.length;i++){const w=ev.results[i][0].transcript.toLowerCase();if(/\b(help|ayuda|danger|fire|alarm|alarms|peligro|fuego|alarma)\b/.test(w)){helpNow();break;}}};
  REC.onend=()=>{if(listening){try{REC.start();}catch(e){}}};
- try{REC.start();listening=true;b.classList.add('on');b.textContent='Listen for help: on';}catch(e){}}
+ try{REC.start();listening=true;b.classList.add('on');b.setAttribute('aria-pressed','true');b.textContent='Listen for help: on';}catch(e){}}
+function saveCalm(){try{localStorage.setItem('a1-calm',JSON.stringify(S.calm));localStorage.setItem('a1-meet',JSON.stringify(S.meets));}catch(e){}}
+function render(){cancelAnimationFrame(walkT);draw();side();info();window.claude?.hot?.snapshot?.(()=>S);}
+function toggle(id){S.on=S.on.includes(id)?S.on.filter(x=>x!==id):[...S.on,id];render();}
+
+document.addEventListener('click',e=>{
+ if(e.target.closest('[data-furn]'))return;
+ const cs=e.target.closest('[data-calm]');if(cs){S.calm.splice(+cs.dataset.calm,1);saveCalm();return render();}
+ if(e.target.closest('[data-meet]'))return chime();
+ if(e.target.closest('#calmBtn')){S.calmMode=!S.calmMode;S.place=null;return render();}
+ if(e.target.closest('[data-place]')){const k=e.target.closest('[data-place]').dataset.place;S.place=S.place===k?null:k;S.calmMode=false;return render();}
+ if(S.place&&e.target.closest('#plan')&&e.clientX){const svg=document.getElementById('plan'),pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const m=svg.getScreenCTM();if(m){const p=pt.matrixTransform(m.inverse());S.meets[S.place]=[+p.x.toFixed(1),+(50-p.y).toFixed(1)];S.place=null;saveCalm();chime();return render();}}
+ if(S.calmMode&&e.target.closest('#plan')&&e.clientX){const svg=document.getElementById('plan'),pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const m=svg.getScreenCTM();if(m){const p=pt.matrixTransform(m.inverse());S.calm.push([+p.x.toFixed(1),+(50-p.y).toFixed(1)]);saveCalm();chime();return render();}}
+ const t=e.target.closest('[data-light],[data-scene],[data-pick],[data-all],[data-room],[data-thing],[data-way],[data-walk],[data-block],[data-unblock],[data-lay],[data-bp],[data-flood],[data-fm],[data-gc],[data-sir],[data-help],[data-none],[data-turn],#helpBtn,#listenBtn,#zoom,#m3d,#music,#mLight,#mEscape,#copy');if(!t)return;
+ const ds=t.dataset;
+ if(t.id==='helpBtn')return helpNow();
+ if(t.id==='listenBtn')return toggleListen(t);
+ if(ds.none){S.room=null;S.all=false;return render();}
+ if(ds.help){chase(false);S.fm=false;S.mode='light';S.on=ds.help==='1'?lights.map(l=>l.id):[];return render();}
+ if(ds.sir){const m=SIR&&SIR.mode===ds.sir?null:ds.sir;if(m==='fire'){S.em='fire';S.fm=false;if(!S.on.includes('G1'))S.on.push('G1');render();}return siren(m);}
+ if(t.id==='music')return music(!MUS);
+ if(t.id==='m3d'){S.three=!S.three;return render();}
+ if(t.id==='zoom'){S.zoom=!S.zoom;return render();}
+ if(ds.turn){S.rz=((S.rz||0)+(+ds.turn))%360;return render();}
+ if(t.id==='mLight'){S.mode='light';return render();}
+ if(t.id==='mEscape'){chase(false);S.mode='escape';return render();}
+ if(t.id==='copy'){const data={name:'Assistant One home escape plan',units:'feet',rooms,furniture:FURN.map(f=>{const [x,y]=furnPos(f);return {name:f.n,x,y,w:f.w,h:f.h};}),doors:[...doors,GATE],windows,lights,sensors,scenes,rules:rules.map(r=>({when:r[0],then:r[1]})),routes};
+  navigator.clipboard.writeText(JSON.stringify(data,null,2)).then(()=>{document.getElementById('cmsg').textContent='Copied'},()=>{document.getElementById('cmsg').textContent='Copy blocked here'});return;}
+ if(ds.bp){chase(false);const B=lights.filter(l=>l.bp).map(l=>l.id);S.on=S.on.filter(x=>!B.includes(x));if(ds.bp==='1')S.on.push(...B);return render();}
+ if(ds.lay){S.lay[ds.lay]=S.lay[ds.lay]?0:1;return render();}
+ if(ds.flood||(ds.light&&lights.find(l=>l.id===ds.light)?.fl)){chase(false);const F=lights.filter(l=>l.fl).map(l=>l.id),fon=F.every(x=>S.on.includes(x));S.on=S.on.filter(x=>!F.includes(x));if(!fon)S.on.push(...F);return render();}
+ if(ds.light){chase(false);if(ds.light==='P6'&&!S.on.includes('P6')&&!S.fm)chime();return toggle(ds.light);}
+ if(ds.gc){S.gc=ds.gc;if(ds.gc==='B')chime();S.em=false;S.fm&&(S.fm=false,S.on=S.on.filter(x=>!FMODE.includes(x)).concat(S.fmWas||[]));if(!S.on.includes('G1'))S.on.push('G1');return render();}
+ if(ds.fm){chase(false);if(S.fm){S.on=S.on.filter(x=>!FMODE.includes(x)).concat(S.fmWas||[]);S.fm=false;}else{S.fmWas=S.on.filter(x=>FMODE.includes(x));S.on=[...new Set([...S.on,...FMODE])];S.fm=true;}return render();}
+ if(ds.scene){S.fm=false;S.em=ds.scene==='Emergency'?'fire':ds.scene==='Exit chase'?'esc':false;siren(S.em==='fire'?'fire':S.em?'wail':null);S.on=[...scenes[ds.scene]];if(S.em&&!S.on.includes('G1'))S.on.push('G1');chase(ds.scene==='Exit chase');return render();}
+ if(ds.thing){const [a,b]=ds.thing.split(':');S.pick={t:a,i:b===undefined?0:+b};return render();}
+ if(ds.block){S.blocked=ds.block;return render();}
+ if(ds.unblock){S.blocked=null;return render();}
+ if(ds.way){S.way=+ds.way;render();return walk();}
+ if(ds.walk)return walk();
+ if(ds.pick){S.room=ds.pick;S.all=false;S.way=0;return render();}
+ if(ds.all){S.all=true;return render();}
+ if(ds.room&&S.mode==='escape'&&routes[ds.room]){S.room=ds.room;S.all=false;S.way=0;return render();}
+});
+function saveFurn(){try{localStorage.setItem('a1-furn',JSON.stringify(S.furn));}catch(e){}}
+{const svg=document.getElementById('plan');let FD=null;
+ const sp=e=>{const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const m=svg.getScreenCTM();return m?pt.matrixTransform(m.inverse()):null;};
+ svg.addEventListener('touchstart',e=>{if(e.target.closest('.furn:not(.locked)'))e.preventDefault();},{passive:false});
+ svg.addEventListener('pointerdown',e=>{const g=e.target.closest('.furn:not(.locked)');if(!g)return;const f=FURN.find(x=>x.k===g.dataset.furn),p=sp(e);if(!p)return;const [fx,fy]=furnPos(f);FD={g,k:f.k,dx:p.x-fx,dy:p.y-Y(fy),x:fx,y:fy};try{g.setPointerCapture(e.pointerId);}catch(_){}e.preventDefault();});
+ svg.addEventListener('pointermove',e=>{if(!FD)return;const p=sp(e);if(!p)return;FD.x=Math.max(0,Math.min(40,p.x-FD.dx));FD.y=Math.max(-4,Math.min(50,50-(p.y-FD.dy)));FD.g.setAttribute('transform',`translate(${FD.x} ${Y(FD.y)})`);});
+ const up=()=>{if(!FD)return;S.furn[FD.k]=[+FD.x.toFixed(1),+FD.y.toFixed(1)];FD=null;saveFurn();render();};
+ svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);
+ document.addEventListener('keydown',e=>{const g=e.target.closest?.('[data-furn]');const mv={ArrowLeft:[-.5,0],ArrowRight:[.5,0],ArrowUp:[0,.5],ArrowDown:[0,-.5]}[e.key];if(!g||!mv)return;e.preventDefault();const f=FURN.find(x=>x.k===g.dataset.furn),[x,y]=furnPos(f);S.furn[f.k]=[+(x+mv[0]).toFixed(1),+(y+mv[1]).toFixed(1)];saveFurn();render();document.querySelector(`[data-furn="${f.k}"]`)?.focus();});}
+document.addEventListener('keydown',e=>{const t=e.target.closest?.('svg [tabindex]');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();t.dispatchEvent(new MouseEvent('click',{bubbles:true}));}});
+
+const start=d=>{try{const fu=JSON.parse(localStorage.getItem('a1-furn')||'{}');S.furn={};for(const f of FURN){const p=fu&&fu[f.k];if(Array.isArray(p)&&p.length===2&&p.every(Number.isFinite))S.furn[f.k]=p;}}catch(e){}try{const c=JSON.parse(localStorage.getItem('a1-calm')||'[]');if(Array.isArray(c))S.calm=c.filter(p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite));const mm=JSON.parse(localStorage.getItem('a1-meet')||'{}');S.meets={};for(const m of MEETS){const p=mm&&mm[m.k];if(Array.isArray(p)&&p.length===2&&p.every(Number.isFinite))S.meets[m.k]=p;}}catch(e){}if(d&&d.mode){S=Object.assign(S,d);if(!Array.isArray(S.calm))S.calm=[];if(!S.meets||typeof S.meets!=='object')S.meets={};if(!S.furn||typeof S.furn!=='object')S.furn={};S.calmMode=false;S.place=null;if(typeof S.rz!=='number')S.rz=-20;S.lay=Object.assign({doors:1,windows:1,sensors:1,yard:1,names:0},d.lay||{});}else S.on=[...scenes['Night path']];render();};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+<script>
+{const els=[...document.querySelectorAll('.hero>div,.map,#what h2,#what .lead,.card,.pack>*')];
+els.forEach(el=>{el.classList.add('tilt');const sib=[...el.parentElement.children].filter(x=>x.classList.contains('tilt'));el.style.transitionDelay=(sib.indexOf(el)*0.12)+'s';});
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.15});els.forEach(el=>io.observe(el));}
+else els.forEach(el=>el.classList.add('in'));}
 </script>
 <script src="../tv.js"></script>
 </body>
