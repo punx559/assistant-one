@@ -172,13 +172,14 @@ body{background:#000;color:#fff}
 .chk{height:26px;background:repeating-conic-gradient(#000 0 25%,#fff 0 50%) 0 0/26px 26px}
 
 /* header: Blu Dog by Oli Black, CASES in big lime letters, all the way across, no box */
-.casehead{background:#000;color:#fff}
-.casehead .row{max-width:1400px;margin:auto;padding:14px max(3vw,14px) 10px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.casehead{position:static;background:#000;color:#fff}
+.casehead>div.chk{max-width:none;margin:0;padding:0;display:block}
+.casehead .row{max-width:1400px;margin:auto;padding:14px max(3vw,14px) 10px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 14px}
 .casehead .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff;white-space:nowrap}
 .casehead .brand img{width:46px;height:auto}
-.casehead .brand b{font-size:clamp(24px,3.2vw,40px);font-weight:850;font-stretch:125%;letter-spacing:-.01em}
+.casehead .brand b{font-size:clamp(21px,3.2vw,40px);font-weight:850;font-stretch:125%;letter-spacing:-.01em}
 .casehead .brand small{font-size:clamp(13px,1.5vw,19px);font-weight:750;margin-left:4px}
-.casehead .line{font-size:clamp(44px,8.5vw,112px);line-height:.9;font-weight:900;font-stretch:125%;color:var(--lime);letter-spacing:.01em}
+.casehead .line{font-size:clamp(32px,9vw,112px);line-height:.9;font-weight:900;font-stretch:125%;color:var(--lime);letter-spacing:.01em}
 .bar{position:sticky;top:0;z-index:20;background:#000;border-bottom:2px dashed var(--lime)}
 .bar .row{max-width:1400px;margin:auto;padding:6px max(3vw,14px);display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none}
 .bar .row::-webkit-scrollbar{display:none}
@@ -268,7 +269,9 @@ form.cf{display:grid;gap:16px}
 .stampcorner img{width:64px;height:64px;border-radius:50%;background:#fff}
 
 @media(max-width:900px){
+ .casehead .brand span{display:grid;line-height:1.05}.casehead .brand small{margin-left:0}
  .chero .cx,.signup{grid-template-columns:minmax(0,1fr)}
+ .chero .shot{order:-1}
  .views,.mgrid,.models{grid-template-columns:minmax(0,1fr)}
  .cf .two2{grid-template-columns:minmax(0,1fr)}
  .casehead .brand img{width:38px}
