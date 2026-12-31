@@ -568,7 +568,7 @@ const dayKey=(d=new Date())=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.g
 const yKey=()=>{const d=new Date();d.setDate(d.getDate()-1);return dayKey(d)};
 
 /* language */
-const setLang=l=>{root.dataset.lang=l;root.lang=l;$('b-en').setAttribute('aria-pressed',l==='en');$('b-es').setAttribute('aria-pressed',l==='es');store.set('bd-lang',l);renderAll()};
+const setLang=l=>{root.dataset.lang=l;root.lang=l;$('b-en').setAttribute('aria-pressed',l==='en');$('b-es').setAttribute('aria-pressed',l==='es');store.set('bd-lang',l);try{localStorage.setItem('blu-lang',l)}catch(e){}renderAll()};
 $('b-en').onclick=()=>setLang('en');$('b-es').onclick=()=>setLang('es');
 
 /* sound */
@@ -718,7 +718,7 @@ pform.addEventListener('submit',e=>{e.preventDefault();const m=$('pf-msg'),em=$(
   pform.reset();const pk=$('infopack');pk.hidden=false;pk.focus()});
 
 function renderAll(){showSnd();showBarks();renderMiles();renderPets();renderBell();setRain(raining)}
-let start='en';try{start=localStorage.getItem('bd-lang');start=start?JSON.parse(start):((navigator.language||'').startsWith('es')?'es':'en')}catch(e){}
+let start='en';try{start=localStorage.getItem('bd-lang');start=start?JSON.parse(start):(localStorage.getItem('blu-lang')||((navigator.language||'').startsWith('es')?'es':'en'))}catch(e){}
 setLang(start==='es'?'es':'en');
 }
 </script>

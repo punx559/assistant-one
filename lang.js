@@ -121,35 +121,56 @@ var H={
 "Pre-order list":"Lista de <span style=\"color:#fff;-webkit-text-stroke:2px #000\">preventa</span>",
 "Possible giveaway":"Posible <span style=\"color:#000\">sorteo</span>"
 };
-var KEY='blu-lang',cur='en',textNodes=[],attrNodes=[],heads=[];
+var X=window.BLU_I18N||{};for(var k in X)T[k]=X[k];
+var P=window.BLU_I18N_P||[];
+var KEY='blu-lang',cur='en',heads=[],busy=false;
 var norm=function(s){return s.replace(/\s+/g,' ').trim()};
-function collect(){
- document.querySelectorAll('h1,h2').forEach(function(h){var k=norm(h.textContent);if(H[k]&&h.children.length){heads.push({el:h,en:h.innerHTML,es:H[k]});h.dataset.i18n='1'}});
- var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
-  var p=n.parentNode;if(!p||/^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA)$/.test(p.nodeName))return NodeFilter.FILTER_REJECT;
-  if(p.closest&&p.closest('[data-i18n],.lang'))return NodeFilter.FILTER_REJECT;
-  return T[norm(n.nodeValue)]!==undefined?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP}});
- var n;while((n=w.nextNode())){var raw=n.nodeValue,k=norm(raw),lead=raw.match(/^\s*/)[0],tail=raw.match(/\s*$/)[0];textNodes.push({n:n,en:raw,es:lead+T[k]+tail})}
- document.querySelectorAll('[placeholder],[alt],[aria-label],[title]').forEach(function(el){
-  ['placeholder','alt','aria-label','title'].forEach(function(a){var v=el.getAttribute(a);if(v&&T[norm(v)]!==undefined&&!el.closest('.lang'))attrNodes.push({el:el,a:a,en:v,es:T[norm(v)]})})});
+function tr(s){var k=norm(s);if(T[k]!==undefined)return T[k];for(var i=0;i<P.length;i++){var m=k.match(P[i][0]);if(m){var r=P[i][1](m,function(x){return T[x]!==undefined?T[x]:x});if(r!=null)return r}}return null}
+var ATTRS=['placeholder','alt','aria-label','title'];
+function skip(p){return !p||/^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA)$/.test(p.nodeName)||(p.closest&&p.closest('[data-i18n],.lang'))}
+function doText(n){
+ if(skip(n.parentNode))return;
+ if(cur==='es'){var v=n.nodeValue,es=tr(v);if(es!=null&&es!==norm(v)){n.__en=v;n.nodeValue=v.match(/^\s*/)[0]+es+v.match(/\s*$/)[0];}}
+ else if(n.__en!==undefined){n.nodeValue=n.__en;delete n.__en}
 }
+function doEl(el){
+ if(el.closest&&el.closest('.lang'))return;
+ ATTRS.forEach(function(a){if(!el.hasAttribute(a))return;var v=el.getAttribute(a);el.__ena=el.__ena||{};
+  if(cur==='es'){var es=tr(v);if(es!=null&&es!==v){el.__ena[a]=v;el.setAttribute(a,es)}}
+  else if(el.__ena[a]!==undefined){el.setAttribute(a,el.__ena[a]);delete el.__ena[a]}});
+}
+function walk(root){
+ if(root.nodeType===3){doText(root);return}
+ if(root.nodeType!==1)return;
+ doEl(root);
+ var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT);var n;
+ while((n=w.nextNode())){if(n.nodeType===3)doText(n);else doEl(n)}
+}
+function collectHeads(){document.querySelectorAll('h1,h2').forEach(function(h){var k=norm(h.textContent);if(H[k]&&h.children.length){heads.push({el:h,en:h.innerHTML,es:H[k]});h.dataset.i18n='1'}})}
 function apply(l){
  cur=l==='es'?'es':'en';var es=cur==='es';
+ busy=true;
  heads.forEach(function(h){h.el.innerHTML=es?h.es:h.en});
- textNodes.forEach(function(t){t.n.nodeValue=es?t.es:t.en});
- attrNodes.forEach(function(t){t.el.setAttribute(t.a,es?t.es:t.en)});
+ walk(document.body);
+ busy=false;
  document.documentElement.lang=cur;
- document.title=es?T['The Blu case | Blu Dog by Oli Black']:'The Blu case | Blu Dog by Oli Black';
- document.querySelectorAll('.lang button').forEach(function(b){var on=b.dataset.l===cur;b.setAttribute('aria-pressed',on?'true':'false')});
- try{localStorage.setItem(KEY,cur)}catch(e){}
+ if(!window.__enTitle)window.__enTitle=document.title;
+ var tt=tr(window.__enTitle);document.title=es&&tt?tt:window.__enTitle;
+ document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===cur?'true':'false')});
+ try{localStorage.setItem(KEY,cur);localStorage.setItem('bd-lang',JSON.stringify(cur))}catch(e){}
  document.dispatchEvent(new CustomEvent('blu-lang',{detail:cur}));
 }
+// text the page draws later (maps, buttons, notes) gets switched too
+new MutationObserver(function(ms){if(busy||cur!=='es')return;busy=true;ms.forEach(function(m){
+ if(m.type==='childList')m.addedNodes.forEach(walk);else if(m.type==='characterData')doText(m.target);else if(m.type==='attributes')doEl(m.target)});busy=false})
+ .observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTRS});
+if(!document.getElementById('lang-css')){var st=document.createElement('style');st.id='lang-css';st.textContent='.lang{display:inline-flex;border:2px solid #b6ff3b;border-radius:999px;overflow:hidden;background:#000;vertical-align:middle}.lang button{appearance:none;border:0;border-radius:0;background:transparent;color:#fff;font:inherit;font-size:15px;font-weight:800;padding:9px 16px;min-height:40px;cursor:pointer;letter-spacing:.02em}.lang button[aria-pressed="true"]{background:#b6ff3b;color:#000}.lang button:focus-visible{outline:3px solid #fff;outline-offset:-5px}';document.head.appendChild(st)}
 window.bluT=function(s){return cur==='es'&&T[s]!==undefined?T[s]:s};
 window.bluLang=function(){return cur};
-collect();
+collectHeads();
 document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){apply(b.dataset.l)})});
-var start='en',q=(location.search.match(/[?&]lang=(en|es)/)||[])[1];
-try{var saved=localStorage.getItem(KEY)}catch(e){}
-if(q)start=q;else if(saved)start=saved;else if((navigator.language||'').toLowerCase().indexOf('es')===0)start='es';
+var start='en',q=(location.search.match(/[?&]lang=(en|es)/)||[])[1],saved=null;
+try{saved=localStorage.getItem(KEY);if(!saved){var bd=localStorage.getItem('bd-lang');if(bd)saved=JSON.parse(bd)}}catch(e){}
+if(q)start=q;else if(saved==='es'||saved==='en')start=saved;else if((navigator.language||'').toLowerCase().indexOf('es')===0)start='es';
 apply(start);
 })();
