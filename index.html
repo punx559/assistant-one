@@ -173,6 +173,11 @@ body{background:#000;color:#fff}
 
 /* header: Blu Dog by Oli Black, CASES in big lime letters, all the way across, no box */
 .casehead{position:static;background:#000;color:#fff}
+.casehead .langbar{max-width:1400px;margin:auto;padding:10px max(3vw,14px) 0;display:flex;justify-content:flex-end}
+.lang{display:inline-flex;border:2px solid var(--lime);border-radius:999px;overflow:hidden;background:#000}
+.lang button{appearance:none;border:0;background:transparent;color:#fff;font:inherit;font-size:15px;font-weight:800;padding:9px 16px;min-height:40px;cursor:pointer;letter-spacing:.02em}
+.lang button[aria-pressed="true"]{background:var(--lime);color:#000}
+.lang button:focus-visible{outline:3px solid #fff;outline-offset:-5px}
 .casehead>div.chk{max-width:none;margin:0;padding:0;display:block}
 .casehead .row{max-width:1400px;margin:auto;padding:14px max(3vw,14px) 10px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 14px}
 .casehead .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff;white-space:nowrap}
@@ -285,6 +290,7 @@ footer nav{flex-wrap:wrap;gap:4px 18px}
 </head>
 <body>
 <header class="casehead">
+<div class="langbar"><div class="lang" role="group" aria-label="Language / Idioma"><button type="button" data-l="en" aria-pressed="true" lang="en">English</button><button type="button" data-l="es" aria-pressed="false" lang="es">Español</button></div></div>
 <div class="row">
 <a class="brand" href="#top"><img src="img/logo-white.png" alt=""><span><b>Blu Dog</b><small>by Oli Black</small></span></a>
 <span class="line" aria-label="Cases">CASES</span>
@@ -559,16 +565,18 @@ btns.forEach(b=>b.addEventListener('click',()=>{
 document.getElementById('share').addEventListener('click',async()=>{
  const url='https://oliblack.xyz/',say=document.getElementById('shared');say.textContent='';
  if(navigator.share){try{await navigator.share({title:'Oli Black',text:'The Blu case by Oli Black. Join the pre-order list. #TeamBlu #OliBlack #BluDogCoin',url});return}catch(e){if(e.name==='AbortError')return}}
- try{await navigator.clipboard.writeText(url);say.textContent='Link copied'}catch(e){say.textContent='Copy this link: '+url}
+ try{await navigator.clipboard.writeText(url);say.textContent=(window.bluT?bluT('Link copied'):'Link copied')}catch(e){say.textContent=(window.bluT?bluT('Copy this link: '):'Copy this link: ')+url}
 });
 </script>
 <script src="tv.js"></script>
+<script src="lang.js?v=1"></script>
 <script>
 // Pre-order interest list and giveaway signup (Dec 31, 2026).
 // The site is a plain GitHub page, so each signup goes to Oli Black as a filled-in WhatsApp message
 // (his pick). A copy is also kept on the visitor's own device. No tokens, no wallet, no payment.
 {
 const WA='15595710760';
+const t=s=>window.bluT?window.bluT(s):s;
 const val=(f,n)=>{const e=f.elements[n];if(!e)return'';if(e instanceof RadioNodeList)return e.value||'';return(e.value||'').trim()};
 function setup(id,title,fields){
  const f=document.getElementById(id),err=document.getElementById(id+'-err'),ok=document.getElementById(id+'-ok'),wa=document.getElementById(id+'-wa');
@@ -576,9 +584,9 @@ function setup(id,title,fields){
   e.preventDefault();err.textContent='';
   const d={};fields.forEach(([k])=>d[k]=val(f,k));
   const miss=fields.filter(([k,,req])=>req&&!d[k]).map(([,l])=>l);
-  if(miss.length){err.textContent='Please fill in: '+miss.join(', ')+'.';const first=fields.find(([k,,req])=>req&&!d[k]);if(first)f.elements[first[0]].focus();return}
-  if(d.phone&&d.phone.replace(/\D/g,'').length<7){err.textContent='Please check your phone or WhatsApp number.';f.elements.phone.focus();return}
-  const lines=[title].concat(fields.filter(([k])=>d[k]).map(([k,l])=>l+': '+d[k])).concat(['#TeamBlu #OliBlack']);
+  if(miss.length){err.textContent=t('Please fill in: ')+miss.map(t).join(', ')+'.';const first=fields.find(([k,,req])=>req&&!d[k]);if(first)f.elements[first[0]].focus();return}
+  if(d.phone&&d.phone.replace(/\D/g,'').length<7){err.textContent=t('Please check your phone or WhatsApp number.');f.elements.phone.focus();return}
+  const lines=[t(title)].concat(fields.filter(([k])=>d[k]).map(([k,l])=>t(l)+': '+(k==='films'||k==='interest'?t(d[k]):d[k]))).concat(['#TeamBlu #OliBlack']);
   const url='https://wa.me/'+WA+'?text='+encodeURIComponent(lines.join('\n'));
   try{const all=JSON.parse(localStorage.getItem('blu-signups')||'[]');all.push({form:id,at:new Date().toISOString(),...d});localStorage.setItem('blu-signups',JSON.stringify(all))}catch(x){}
   wa.href=url;
@@ -589,14 +597,17 @@ function setup(id,title,fields){
 setup('pre','Blu case pre-order list',[['name','Name',1],['phone','Phone/WhatsApp',1],['city','City',1],['plays','Plays at',0],['films','Films training',0],['interest','Interest',0],['notes','Notes',0]]);
 setup('give','Blu case giveaway signup',[['name','Name',1],['phone','Phone/WhatsApp',1],['city','City',1]]);
 
-const site='https://oliblack.xyz/',say='The Blu case by Oli Black. Join the pre-order list. #TeamBlu #OliBlack #BluDogCoin';
+const site='https://oliblack.xyz/',SAY='The Blu case by Oli Black. Join the pre-order list. #TeamBlu #OliBlack #BluDogCoin';
+function links(){const say=t(SAY);
 document.getElementById('sh-wa').href='https://wa.me/?text='+encodeURIComponent(say+' '+site);
 document.getElementById('sh-x').href='https://x.com/intent/post?text='+encodeURIComponent(say)+'&url='+encodeURIComponent(site);
-document.getElementById('sh-fb').href='https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(site);
+document.getElementById('sh-fb').href='https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(site);}
+links();document.addEventListener('blu-lang',links);
 async function share(out){
  out.textContent='';
- if(navigator.share){try{await navigator.share({title:'The Blu case by Oli Black',text:say,url:site});return}catch(e){if(e.name==='AbortError')return}}
- try{await navigator.clipboard.writeText(say+' '+site);out.textContent='Link copied'}catch(e){out.textContent='Copy this link: '+site}
+ const say=t(SAY);
+ if(navigator.share){try{await navigator.share({title:t('The Blu case by Oli Black'),text:say,url:site});return}catch(e){if(e.name==='AbortError')return}}
+ try{await navigator.clipboard.writeText(say+' '+site);out.textContent=t('Link copied')}catch(e){out.textContent=t('Copy this link: ')+site}
 }
 document.getElementById('share2').addEventListener('click',()=>share(document.getElementById('shared2')));
 window.__bluShare=share;
