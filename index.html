@@ -173,7 +173,7 @@ body{background:#000;color:#fff}
 
 /* header: Blu Dog by Oli Black, CASES in big lime letters, all the way across, no box */
 .casehead{position:static;background:#000;color:#fff}
-.casehead .langbar{max-width:1400px;margin:auto;padding:10px max(3vw,14px) 0;display:flex;justify-content:flex-end}
+.casehead .langbar{max-width:1400px;margin:auto;padding:10px max(3vw,14px) 0;display:flex;justify-content:flex-end;align-items:center}
 .lang{display:inline-flex;border:2px solid var(--lime);border-radius:999px;overflow:hidden;background:#000}
 .lang button{appearance:none;border:0;background:transparent;color:#fff;font:inherit;font-size:15px;font-weight:800;padding:9px 16px;min-height:40px;cursor:pointer;letter-spacing:.02em}
 .lang button[aria-pressed="true"]{background:var(--lime);color:#000}
@@ -402,7 +402,7 @@ footer nav{flex-wrap:wrap;gap:4px 18px}
 <div class="side">
 <div class="box blk"><h3 style="font-size:26px;font-weight:900;margin:0 0 8px">How it works</h3><p class="small" style="color:#fff">1. Fill in the form.<br>2. WhatsApp opens with your signup.<br>3. Tap Send. You're on the list.</p></div>
 <div class="box blk"><h3 style="font-size:26px;font-weight:900;margin:0 0 8px">Spread the word</h3>
-<div class="share"><button type="button" id="share2">Share</button><a id="sh-wa" href="#" target="_blank" rel="noopener">WhatsApp</a><a id="sh-x" href="#" target="_blank" rel="noopener">X</a><a id="sh-fb" href="#" target="_blank" rel="noopener">Facebook</a></div>
+<div class="share"><button type="button" id="share2">Share</button><a id="sh-wa" href="#" target="_blank" rel="noopener">WhatsApp</a><a id="sh-x" href="#" target="_blank" rel="noopener">X</a><a id="sh-fb" href="https://www.facebook.com/810076238861168" target="_blank" rel="noopener">Facebook</a></div>
 <p class="tags" style="margin-top:12px">#TeamBlu #OliBlack #BluDogCoin</p><span id="shared2" role="status" class="small"></span></div>
 </div>
 </div></section>
@@ -569,7 +569,7 @@ document.getElementById('share').addEventListener('click',async()=>{
 });
 </script>
 <script src="tv.js"></script>
-<script src="lang.js?v=2"></script>
+<script src="lang.js?v=2"></script><script src="share.js?v=1"></script>
 <script>
 // Pre-order interest list and giveaway signup (Dec 31, 2026).
 // The site is a plain GitHub page, so each signup goes to Oli Black as a filled-in WhatsApp message
@@ -601,7 +601,7 @@ const site='https://oliblack.xyz/',SAY='The Blu case by Oli Black. Join the pre-
 function links(){const say=t(SAY);
 document.getElementById('sh-wa').href='https://wa.me/?text='+encodeURIComponent(say+' '+site);
 document.getElementById('sh-x').href='https://x.com/intent/post?text='+encodeURIComponent(say)+'&url='+encodeURIComponent(site);
-document.getElementById('sh-fb').href='https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(site);}
+}
 links();document.addEventListener('blu-lang',links);
 async function share(out){
  out.textContent='';
