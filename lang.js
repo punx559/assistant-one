@@ -44,6 +44,10 @@ var T={
 "Soft back pads, shoulder pads and strap loops, so you can wear it.":"Almohadillas suaves para la espalda, hombreras y presillas para correas, para que lo cargues en la espalda.",
 "Wheels and pull handle":"Ruedas y asa para jalar",
 "Two wheels and a pull handle. It rolls like a carry-on.":"Dos ruedas y un asa para jalar. Rueda como maleta de mano.",
+"Prosthetic locker":"Casillero para prótesis",
+"A tall locker with its own key lock, in place of the safe box and lunchbox. Soft holders are shaped to fit your own prosthetic arm. Still being designed, not tested yet.":"Un casillero alto con su propia chapa, en lugar de la caja fuerte y la lonchera. Los soportes suaves se hacen a la forma de tu propia prótesis de brazo. Todavía lo estamos diseñando y aún no está probado.",
+"Option, coming soon":"Opción, próximamente",
+"Prosthetic locker: the tall front door of the Blu case open, with a stand-in prosthetic arm held by soft holders and two lime green straps":"Casillero para prótesis: la puerta alta del estuche Blu abierta, con una prótesis de brazo de muestra sujeta con soportes suaves y dos correas verde lima",
 "Custom designs":"Diseños personalizados",
 "Every door has a flat pocket for a full-color custom skin, made to your design.":"Cada puerta tiene un hueco plano para un vinil personalizado a todo color, hecho con tu diseño.",
 // models
