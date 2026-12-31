@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Oli Black XYZ</title>
-<meta name="claude:search" content="Home page for Oli Black, the hub that leads to three projects: Assistant One, a wearable safety helper; BLUDORANT, a color deodorant; and Blu Dog Coin, a barter coin. Opens with a cel shaded fortune teller machine that asks for 2 Blu Dog Coins (pretend for now) and a video on getting 3 free coins. Includes a pool player version with cue locks, alarm and streaming, and snap-on modules. Shows the Blu husky logo on a drawing board, the by Oli Black product tag, a color picker for the deodorant stick, and links to each project. Black and gray vector art, lime, hot pink and baby blue with checkerboard strips.">
-<meta name="description" content="Oli Black's drawing board: Assistant One, BLUDORANT and Blu Dog Coin.">
+<title>The Blu case | Blu Dog by Oli Black</title>
+<meta name="claude:search" content="Home page of oliblack.xyz, relaunched around the Blu case: a modular rolling pool cue case in black with lime green diamond edges, built by Oli Black. Shows the case and its modules (safe box, lunchbox tray, electronics and alarm door, back lockers, lockboxes, action camera clip, phone tripod, boom rig, jump handle box, backpack mode, wheels) from the real 3D model, a pre-order interest list and a possible giveaway signup that send a WhatsApp message to Oli Black, a free preview with no token, wallet or gas fee, and below it Assistant One, BLUDORANT and Blu Dog Coin.">
+<meta name="description" content="The Blu case by Oli Black: a modular rolling pool cue case with security, projection for training and live streaming. Join the pre-order list.">
 <link rel="canonical" href="https://oliblack.xyz/">
-<meta property="og:title" content="Oli Black XYZ">
-<meta property="og:description" content="Assistant One, BLUDORANT and Blu Dog Coin.">
+<meta property="og:title" content="The Blu case by Oli Black">
+<meta property="og:description" content="Security, projection for training and live streaming in one rolling pool cue case. #TeamBlu #OliBlack #BluDogCoin">
 <meta property="og:url" content="https://oliblack.xyz/">
-<meta property="og:image" content="https://oliblack.xyz/img/tag.jpg">
+<meta property="og:image" content="https://oliblack.xyz/img/case/hero-table.jpg">
 <link rel="icon" type="image/png" href="img/logo-black.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=Bagel+Fat+One&display=swap">
@@ -164,122 +164,267 @@ body{background:url(img/stars.svg) 0 0/640px 640px,linear-gradient(165deg,var(--
  #tag{padding-top:0}#tag .in{background:none}
 }
 
-/* Fortune teller coin gate (Dec 28, 2026). Coins are pretend: no wallet, no payment. */
-#fortune .gate{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
-#fortune .machine{display:block;background:#000;border:6px solid var(--lime);box-shadow:7px 8px 0 #000,0 0 28px rgba(168,230,29,.35);transform:rotate(-2deg);max-width:520px;margin:auto;width:100%}
-#fortune .machine img{width:100%}
-#fortune h1,#fortune h2{paint-order:stroke fill;-webkit-text-stroke:6px #000;text-shadow:4px 5px 0 #000}
-#fortune h1 b,#fortune .lede b,#fortune .by b{color:var(--lime)}
-#fortune .by{font-weight:850;font-stretch:125%;font-size:clamp(22px,2.4vw,30px)}
-#fortune .slots{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
-#fortune .slot{position:relative;width:96px;height:96px;border-radius:50%;background:#000;border:4px dashed var(--lime);display:grid;place-items:center;box-shadow:7px 8px 0 #000}
-#fortune .slot span{font-weight:850;font-size:30px;color:#6f6f78}
-#fortune .slot img{position:absolute;inset:-4px;width:calc(100% + 8px);height:calc(100% + 8px);opacity:0}
-#fortune .slot.full{border-style:solid}
-#fortune .slot.full img{animation:ftdrop .55s cubic-bezier(.3,1.4,.5,1) forwards}
-@keyframes ftdrop{0%{opacity:1;transform:translateY(-140px) rotateY(0)}70%{transform:translateY(6px) rotateY(540deg)}100%{opacity:1;transform:none}}
-#fortune .count{font-weight:850;font-stretch:125%;font-size:24px}
-#fortune .row{display:flex;flex-wrap:wrap;gap:10px}
-#fortune button.btn{font:750 19px Archivo,Verdana,sans-serif;cursor:pointer}
-#fortune button.btn[disabled]{opacity:.5;cursor:default}
-#fortune .watch{color:#fff;font-weight:750;text-decoration:underline;text-underline-offset:6px}
-#fortune .small{font-size:15px;color:#e8e2ff}
-#ftfuture[hidden]{display:none}
-#ftfuture .card{background:#000;border:6px solid var(--lime);box-shadow:7px 8px 0 #000;padding:26px 28px;display:grid;gap:12px;margin-bottom:40px;transform:rotate(-1deg)}
-#ftfuture .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
-#ftfuture .tile{display:grid;gap:14px;align-content:start;text-decoration:none}
-#ftfuture .tile .pic{aspect-ratio:1;background:#000;border:6px solid var(--lime);box-shadow:7px 8px 0 #000;transform:rotate(-2deg);overflow:hidden;display:grid;place-items:center}
-#ftfuture .tile:nth-child(2) .pic{transform:rotate(2deg)}
-#ftfuture .tile .pic img{width:100%;height:100%;object-fit:cover}
-#ftfuture .tile .pic svg{width:78%;height:auto}
-#ftcoins .two{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
-#ftcoins .vid{display:block;width:100%;max-width:560px;margin:auto;background:#000;border:6px solid var(--lime);box-shadow:7px 8px 0 #000;transform:rotate(2deg)}
-#ftcoins .steps{list-style:none;margin:0;padding:0;display:grid;gap:14px}
-#ftcoins .steps li{display:flex;align-items:center;gap:16px;font-weight:750;font-size:20px}
-#ftcoins .steps i{flex:none;width:52px;height:52px;border-radius:50%;background:var(--lime);color:#000;border:4px solid #000;display:grid;place-items:center;font-style:normal;font-weight:900;font-size:24px}
-#ftcoins .steps .warn i{background:#f5187f;color:#fff}
-#ftshow .in{display:grid;gap:22px;justify-items:center;text-align:center}
-#ftshow h2{paint-order:stroke fill;-webkit-text-stroke:6px #000;text-shadow:4px 5px 0 #000}
-#ftshow .vid{display:block;width:100%;max-width:640px;background:#000;border:6px solid var(--lime);box-shadow:7px 8px 0 #000;transform:rotate(-1deg)}
-@media(max-width:820px){#fortune .gate,#ftfuture .tiles,#ftcoins .two{grid-template-columns:minmax(0,1fr)}#fortune .machine{width:calc(100% - 20px)}}
-@media(prefers-reduced-motion:reduce){#fortune .slot.full img{animation:none;opacity:1}}
+/* Blu case relaunch (Dec 31, 2026). Case look: true black, lime, checkerboard bands, stitch lines, chunky color boxes.
+   Older home page (fortune teller on top): git history before this commit. */
+:root{--black:#000;--lime:#b6ff3b;--pink:#f5187f;--baby:#bfe3f5;--purple:#843ee8}
+body{background:#000;color:#fff}
+.cx{max-width:1240px;margin:auto;padding:clamp(40px,6vw,96px) max(4vw,16px)}
+.chk{height:26px;background:repeating-conic-gradient(#000 0 25%,#fff 0 50%) 0 0/26px 26px}
+
+/* header: Blu Dog by Oli Black, CASES in big lime letters, all the way across, no box */
+.casehead{background:#000;color:#fff}
+.casehead .row{max-width:1400px;margin:auto;padding:14px max(3vw,14px) 10px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.casehead .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff;white-space:nowrap}
+.casehead .brand img{width:46px;height:auto}
+.casehead .brand b{font-size:clamp(24px,3.2vw,40px);font-weight:850;font-stretch:125%;letter-spacing:-.01em}
+.casehead .brand small{font-size:clamp(13px,1.5vw,19px);font-weight:750;margin-left:4px}
+.casehead .line{font-size:clamp(44px,8.5vw,112px);line-height:.9;font-weight:900;font-stretch:125%;color:var(--lime);letter-spacing:.01em}
+.bar{position:sticky;top:0;z-index:20;background:#000;border-bottom:2px dashed var(--lime)}
+.bar .row{max-width:1400px;margin:auto;padding:6px max(3vw,14px);display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none}
+.bar .row::-webkit-scrollbar{display:none}
+.bar a{flex:none;color:#fff;text-decoration:none;font-weight:750;font-size:16px;padding:11px 10px;white-space:nowrap}
+.bar a:hover{color:var(--lime)}
+.bar a.go{margin-left:auto;background:var(--lime);color:#000;border-radius:4px;padding:11px 16px}
+
+/* chunky boxes with punchy stitch lines */
+.box{position:relative;border:4px solid #000;box-shadow:8px 8px 0 #000;outline:3px dashed currentColor;outline-offset:-13px;padding:clamp(24px,3.4vw,40px)}
+.box.lime{background:var(--lime);color:#000}
+.box.pink{background:var(--pink);color:#fff}
+.box.baby{background:var(--baby);color:#000}
+.box.white{background:#fff;color:#000}
+.box.blk{background:#000;color:#fff;border-color:var(--lime);box-shadow:8px 8px 0 var(--lime)}
+.on-dark .box{box-shadow:8px 8px 0 var(--lime)}
+
+.free{background:var(--lime);color:#000;text-align:center;font-weight:850;font-size:clamp(16px,2vw,20px);padding:10px 14px;outline:3px dashed #000;outline-offset:-7px}
+
+.chero .cx{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.chero h1{font-size:clamp(46px,7vw,100px);font-weight:900;font-stretch:125%;line-height:.92;letter-spacing:-.02em}
+.chero h1 em{font-style:normal;color:var(--lime)}
+.chero .lead{font-size:clamp(19px,2.1vw,24px);margin:18px 0 22px;max-width:30em}
+.only{list-style:none;margin:0 0 26px;padding:0;display:grid;gap:10px}
+.only li{display:flex;align-items:center;gap:12px;font-weight:800;font-size:clamp(18px,2vw,22px);padding:10px 14px;border:3px solid var(--lime);outline:2px dashed var(--lime);outline-offset:-8px}
+.only li i{flex:none;width:30px;height:30px;border-radius:50%;background:var(--lime);color:#000;display:grid;place-items:center;font-style:normal;font-weight:900;font-size:17px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.cbtn{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:12px 26px;font:850 19px Archivo,Verdana,sans-serif;text-decoration:none;border:4px solid #000;border-radius:6px;cursor:pointer;box-shadow:5px 5px 0 #fff;background:var(--lime);color:#000}
+.cbtn:hover{transform:translate(2px,2px);box-shadow:3px 3px 0 #fff}
+.cbtn.alt{background:var(--pink);color:#fff}
+.cbtn.wht{background:#fff;color:#000;box-shadow:5px 5px 0 var(--lime)}
+.shot{margin:0}
+.shot img{width:100%;border:5px solid var(--lime);background:#000}
+.dis{font-size:14px;line-height:1.4;color:#d9d9d9;margin:10px 0 0;max-width:none}
+.box .dis{color:inherit;opacity:.85}
+
+.sect h2{font-size:clamp(36px,5vw,66px);font-weight:900;font-stretch:125%;line-height:.95;margin:0 0 12px}
+.sect h2 em{font-style:normal;color:var(--lime)}
+.sect .sub{font-size:clamp(18px,2vw,22px);max-width:34em;margin:0 0 30px}
+
+.views{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.views figure{margin:0}
+.views img{width:100%;border:4px solid var(--lime)}
+.views figcaption{font-weight:800;margin-top:10px;font-size:18px}
+
+.mgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.mod{display:grid;align-content:start;gap:0}
+.mod img{width:100%;aspect-ratio:1;object-fit:cover;border:4px solid #000;border-bottom:0;background:#000}
+.mod .box{box-shadow:6px 6px 0 #000;padding:18px 20px 20px;outline-offset:-10px}
+.mod h3{font-size:clamp(22px,2.3vw,28px);font-weight:900;font-stretch:118%;margin:0 0 6px;line-height:1.05}
+.mod p{margin:0;font-size:17px;line-height:1.4}
+.mod .tag{display:inline-block;margin-top:10px;font-size:14px;font-weight:850;background:#000;color:var(--lime);padding:4px 10px;border-radius:3px}
+
+.models{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.models .box h3{font-size:clamp(26px,3vw,36px);font-weight:900;font-stretch:118%;margin:0 0 8px}
+.models .box p{margin:0}
+
+form.cf{display:grid;gap:16px}
+.cf label,.cf legend{font-weight:850;font-size:18px}
+.cf .f{display:grid;gap:6px}
+.cf input[type=text],.cf input[type=tel],.cf textarea{width:100%;font:600 19px Archivo,Verdana,sans-serif;padding:14px;border:3px solid #000;border-radius:6px;background:#fff;color:#000}
+.cf textarea{min-height:96px;resize:vertical}
+.cf fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}
+.cf .opts{display:flex;flex-wrap:wrap;gap:10px}
+.cf .opts label{display:flex;align-items:center;gap:8px;min-height:52px;padding:8px 16px;border:3px solid #000;border-radius:6px;background:#fff;color:#000;cursor:pointer;font-size:18px}
+.cf .opts input{width:22px;height:22px;accent-color:#000}
+.cf .opts label:has(input:checked){background:#000;color:var(--lime)}
+.cf .two2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.cf .err{color:#a00000;font-weight:850;min-height:1.2em}
+.box.pink .cf .err{color:#fff}
+.cf button{justify-self:start}
+.ok{display:none}
+.ok.show{display:block}
+.ok h3{font-size:clamp(28px,3.4vw,40px);font-weight:900;font-stretch:118%;margin:0 0 10px}
+.ok p{margin:0 0 14px;font-size:19px}
+.ok .cbtn{box-shadow:5px 5px 0 #000}
+.small{font-size:15px;line-height:1.4;max-width:40em}
+.signup{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:start}
+.signup .side{display:grid;gap:18px}
+.share{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.share a,.share button{display:inline-flex;align-items:center;min-height:50px;padding:8px 18px;border:3px solid var(--lime);border-radius:6px;background:#000;color:var(--lime);font:800 17px Archivo,Verdana,sans-serif;text-decoration:none;cursor:pointer}
+.tags{font-weight:850;color:var(--lime)}
+
+.more{background:url(img/stars.svg) 0 0/640px 640px,linear-gradient(165deg,var(--sky1),var(--sky2))}
+.more>.cx{padding-bottom:0}
+.more .moreh{font-size:clamp(34px,4.6vw,60px);font-weight:900;font-stretch:125%;line-height:1}
+.stampcorner{display:flex;justify-content:flex-end;padding:18px max(3vw,14px) 22px}
+.stampcorner img{width:64px;height:64px;border-radius:50%;background:#fff}
+
+@media(max-width:900px){
+ .chero .cx,.signup{grid-template-columns:minmax(0,1fr)}
+ .views,.mgrid,.models{grid-template-columns:minmax(0,1fr)}
+ .cf .two2{grid-template-columns:minmax(0,1fr)}
+ .casehead .brand img{width:38px}
+}
+@media(min-width:600px) and (max-width:900px){.mgrid,.views{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 </style>
 </head>
 <body>
-<header><div>
-<a class="mark" href="#top"><img src="img/logo-white.png" alt=""><span>Blu Dog <small>by Oli Black</small></span></a>
-<nav aria-label="Projects"><a href="#assistant">Assistant One</a><a class="bd" href="#bludorant">BLUDORANT</a><a href="#coin">Blu Dog Coin</a></nav>
-<div class="top"><a class="em" href="mailto:info@bludogcoin.xyz?subject=Oli%20Black%20XYZ" aria-label="Email info@bludogcoin.xyz"><span class="w">info@bludogcoin.xyz</span><span class="n">Email<i> me</i></span></a><a class="wa" href="https://wa.me/15595710760?text=Hi%20Oli%20Black%2C%20I%20found%20you%20at%20oliblack.xyz.%20" target="_blank" rel="noopener" aria-label="Message me on WhatsApp">Message me</a></div>
-</div></header>
+<header class="casehead">
+<div class="row">
+<a class="brand" href="#top"><img src="img/logo-white.png" alt=""><span><b>Blu Dog</b><small>by Oli Black</small></span></a>
+<span class="line" aria-label="Cases">CASES</span>
+</div>
+<div class="chk"></div>
+</header>
+<div class="bar"><nav class="row" aria-label="Sections">
+<a href="#case">The case</a><a href="#modules">Modules</a><a href="#models">Models</a><a href="#giveaway">Giveaway</a><a href="#more">More</a><a class="go" href="#preorder">Pre-order list</a>
+</nav></div>
 
 <main id="top">
-<section id="fortune"><div class="in gate">
-<picture class="machine">
-<source srcset="img/fortune-teller-still.png" media="(prefers-reduced-motion: reduce)">
-<img src="img/fortune-teller.gif" width="720" height="960" alt="A cel shaded fortune teller machine: Blu in a purple hood with a glowing lime crystal ball. Two Blu Dog Coins drop in the slot and a card prints out that says The full future of Blu Dog, by Oli Black.">
-</picture>
-<div class="txt">
-<h1>Enter <b>2 Blu Dog Coins</b></h1>
-<p class="lede">to get the full future of Blu Dog.</p>
-<p class="by">by <b>Oli Black</b></p>
-<div class="slots" aria-live="polite">
-<div class="slot" id="fts1"><span>1</span><img src="img/coin-new.png" alt=""></div>
-<div class="slot" id="fts2"><span>2</span><img src="img/coin-new.png" alt=""></div>
-<div class="count" id="ftcount">0 of 2</div>
+<div class="free" role="note">Free preview: no token, no wallet, no gas fees. Look around.</div>
+
+<section class="chero" id="case"><div class="cx">
+<div>
+<h1>The <em>Blu</em> case</h1>
+<p class="lead">A modular rolling pool cue case, printed and built by Oli Black. The newest and only case with:</p>
+<ul class="only">
+<li><i>1</i>Security and protection, ready to go</li>
+<li><i>2</i>Projection for training</li>
+<li><i>3</i>Live streaming, stream ready</li>
+<li><i>4</i>Referee ready</li>
+<li><i>5</i>Ready to build</li>
+<li><i>6</i>Custom designs available</li>
+</ul>
+<div class="cta"><a class="cbtn" href="#preorder">Join the pre-order list</a><a class="cbtn alt" href="#giveaway">Giveaway signup</a></div>
 </div>
-<div class="row">
-<button class="btn" id="ftdrop" type="button">Drop a coin</button>
-<button class="btn" id="ftreset" type="button" hidden>Start over</button>
+<figure class="shot">
+<img src="img/case/hero-table.jpg" width="1200" height="1312" alt="The Blu case in black with lime green edges and the alarm panel on its front door, beside a real 9 foot pool table. A tripod boom over the table shines a lime shot drill onto the cloth.">
+<figcaption class="dis">Images are representative of the planned build. Final production appearance and specifications may vary slightly.</figcaption>
+</figure>
+</div></section>
+<div class="chk"></div>
+
+<section class="sect" id="build"><div class="cx">
+<h2>Our design. <em>Our build.</em></h2>
+<p class="sub">Every picture here comes from the real 3D model of the case: black with lime green diamond edges, M3 hardware, a Blu stamp on every piece.</p>
+<div class="views">
+<figure><img src="img/case/hero.jpg" width="1200" height="1500" loading="lazy" alt="The Blu case closed and locked, black with lime green diamond edges, carry handle on top"><figcaption>Closed and locked</figcaption></figure>
+<figure><img src="img/case/front-open.jpg" width="1200" height="1500" loading="lazy" alt="The Blu case with its three front doors open: safe box at the bottom, lunchbox tray in the middle, electronics and alarm at the top"><figcaption>Front doors open</figcaption></figure>
+<figure><img src="img/case/back-open.jpg" width="1200" height="1500" loading="lazy" alt="The back of the Blu case with three locker doors open and the lid up"><figcaption>Back lockers and lid open</figcaption></figure>
 </div>
-<a class="watch" href="#ftcoins">No coins yet? Watch how to get 3 free coins</a>
-<p class="small">For now the coins here are pretend. Nothing is paid or sent.</p>
+<p class="dis">Images are representative of the planned build. Final production appearance and specifications may vary slightly.</p>
+</div></section>
+<div class="chk"></div>
+
+<section class="sect" id="modules"><div class="cx">
+<h2>The <em>modules</em></h2>
+<p class="sub">Each one is part of the actual build, not just a concept.</p>
+<div class="mgrid">
+<div class="mod"><img src="img/case/m-safe.jpg" width="900" height="900" loading="lazy" alt="Safe box: the bottom front door of the Blu case open, with its key lock"><div class="box white"><h3>Safe box</h3><p>The bottom front door has its own key lock, for your wallet, keys and phone.</p><span class="tag">Security</span></div></div>
+<div class="mod"><img src="img/case/m-lunch.jpg" width="900" height="900" loading="lazy" alt="Lunchbox tray: the middle front door folded down flat like a tray"><div class="box lime"><h3>Lunchbox tray</h3><p>The middle door folds down into a tray for food, with a ring that holds your cup or can.</p><span class="tag">Built in</span></div></div>
+<div class="mod"><img src="img/case/m-alarm.jpg" width="900" height="900" loading="lazy" alt="Electronics and alarm: the top front door open with the alarm hub mounted on it and the backup battery inside"><div class="box pink"><h3>Electronics and alarm</h3><p>The top door holds the alarm hub kit, with a backup battery inside to keep it on.</p><span class="tag">Alarm model</span></div></div>
+<div class="mod"><img src="img/case/m-lockers.jpg" width="900" height="900" loading="lazy" alt="Back lockers: three locking doors on the back of the case, open, with holders for a laptop, an iPad and phones"><div class="box baby"><h3>Back lockers</h3><p>Three locking lockers on the back: a 14 inch laptop, an iPad and two phones.</p><span class="tag">Security</span></div></div>
+<div class="mod"><img src="img/case/m-lockboxes.jpg" width="900" height="900" loading="lazy" alt="Lockboxes: the lid of the case lifted, showing two small locking boxes inside the top"><div class="box white"><h3>Lockboxes</h3><p>Two small locking boxes under the lid for chalk, tips and small gear.</p><span class="tag">Accessory boxes</span></div></div>
+<div class="mod"><img src="img/case/m-camclip.jpg" width="900" height="900" loading="lazy" alt="Action camera clip: a lime green clip slid up out of the top corner of the case"><div class="box lime"><h3>Action camera clip</h3><p>Slides up out of either top corner. A standard three-finger action camera mount, flush when packed.</p><span class="tag">Stream ready</span></div></div>
+<div class="mod"><img src="img/case/m-tripod.jpg" width="900" height="900" loading="lazy" alt="Phone tripod: a printed tripod with a ball head, a phone clamp, a cue rest and a camera mount"><div class="box pink"><h3>Phone tripod</h3><p>Two tripods ride in the side bricks. Ball head, phone clamp, a cue rest and a camera mount.</p><span class="tag">Stream ready</span></div></div>
+<div class="mod"><img src="img/case/m-rig.jpg" width="900" height="900" loading="lazy" alt="Boom rig: a tall tripod with a boom arm and a gimbal mount at the end, holding a soft cue case low on the pole"><div class="box baby"><h3>Boom rig</h3><p>A tall rig with a boom arm and a gimbal mount up high, to hang a phone or a small projector over the table.</p><span class="tag">Projection for training</span></div></div>
+<div class="mod"><img src="img/case/m-jump.jpg" width="900" height="900" loading="lazy" alt="Jump handle box: a tall, thin black box with a hook at the top and a lime green lid"><div class="box white"><h3>Jump handle box</h3><p>A tall, thin box that hangs inside a side brick and holds your jump cue handle.</p><span class="tag">Built in</span></div></div>
+<div class="mod"><img src="img/case/m-backpack.jpg" width="900" height="900" loading="lazy" alt="Backpack mode: the back of the case with soft back pads and shoulder pads"><div class="box lime"><h3>Backpack mode</h3><p>Soft back pads, shoulder pads and strap loops, so you can wear it.</p><span class="tag">Built in</span></div></div>
+<div class="mod"><img src="img/case/m-rolling.jpg" width="900" height="900" loading="lazy" alt="Rolling: the case with its pull handle up and two wheels at the bottom"><div class="box pink"><h3>Wheels and pull handle</h3><p>Two wheels and a pull handle. It rolls like a carry-on.</p><span class="tag">Built in</span></div></div>
+<div class="mod"><img src="img/case/m-skins.jpg" width="900" height="900" loading="lazy" alt="Custom designs: the front doors of the case, each with a flat pocket for a full-color skin"><div class="box baby"><h3>Custom designs</h3><p>Every door has a flat pocket for a full-color custom skin, made to your design.</p><span class="tag">Custom</span></div></div>
+
+</div>
+<p class="dis" style="margin-top:22px">Images are representative of the planned build. Final production appearance and specifications may vary slightly.</p>
+</div></section>
+<div class="chk"></div>
+
+<section class="sect" id="models"><div class="cx">
+<h2>Pick your <em>Blu case</em></h2>
+<p class="sub">Tell us which one you want on the pre-order list. Prices come later.</p>
+<div class="models">
+<div class="box lime"><h3>Base</h3><p>The rolling case with every locking door, the lockers, the tripods and the camera clips.</p></div>
+<div class="box pink"><h3>Alarm</h3><p>Everything in the Base, plus the alarm hub kit and backup battery behind the front electronics door.</p></div>
+<div class="box baby"><h3>Tester</h3><p>Want to try an early case and tell us what works? Pick Tester on the list.</p></div>
 </div>
 </div></section>
 <div class="chk"></div>
 
-<section id="ftfuture" hidden><div class="in">
-<div class="card">
-<h2>The full future of Blu Dog</h2>
-<p>by <b>Oli Black</b>. You're in. Here's what's on the drawing board.</p>
+<section class="sect" id="preorder"><div class="cx signup">
+<div class="box lime">
+<h2 style="color:#000">Pre-order <span style="color:#fff;-webkit-text-stroke:2px #000">list</span></h2>
+<p class="small" style="margin:0 0 18px">Join the list and be first in line. It's free and you don't pay anything now.</p>
+<form class="cf" id="pre" novalidate>
+<div class="two2">
+<div class="f"><label for="p-name">Name</label><input id="p-name" name="name" type="text" autocomplete="name" required></div>
+<div class="f"><label for="p-phone">Phone or WhatsApp</label><input id="p-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required></div>
+<div class="f"><label for="p-city">City</label><input id="p-city" name="city" type="text" autocomplete="address-level2" required></div>
+<div class="f"><label for="p-plays">Where do you play?</label><input id="p-plays" name="plays" type="text" placeholder="Pool hall or league"></div>
 </div>
-<div class="tiles">
-<a class="tile" href="assistant-one/#plans"><div class="pic"><img src="img/alarm-kit.jpg" alt="The Assistant One alarm kit in black and lime"></div><h3>The plans</h3><p>The build plans for the alarm kit.</p></a>
-<a class="tile" href="assistant-one/"><div class="pic"><svg viewBox="0 0 200 160" role="img" aria-label="A simple escape map drawing: walls in green, a red start dot and a green arrow to the door"><rect x="10" y="10" width="180" height="140" fill="none" stroke="#a8e61d" stroke-width="6"/><path d="M10 80H100V10M100 80V150M140 80H190" stroke="#a8e61d" stroke-width="6" fill="none"/><rect x="60" y="146" width="28" height="8" fill="#ff3b3b"/><rect x="186" y="30" width="8" height="26" fill="#9b5cff"/><path d="M150 40C120 60 70 70 74 130" stroke="#a8e61d" stroke-width="7" fill="none" stroke-dasharray="12 8"/><path d="M62 118l12 22 12-22z" fill="#a8e61d"/><circle cx="150" cy="40" r="10" fill="#ff3b3b"/></svg></div><h3>The escape map</h3><p>Walk away from red, toward green.</p></a>
-<a class="tile" href="assistant-one/"><div class="pic"><img src="img/real-rig.jpg" alt="The real Assistant One rig in testing"></div><h3>Assistant One</h3><p>See what we've got going on.</p></a>
+<fieldset><legend>Do you film your training?</legend><div class="opts">
+<label><input type="radio" name="films" value="Yes">Yes</label><label><input type="radio" name="films" value="No">No</label>
+</div></fieldset>
+<fieldset><legend>Which one interests you?</legend><div class="opts">
+<label><input type="radio" name="interest" value="Base">Base</label><label><input type="radio" name="interest" value="Alarm">Alarm</label><label><input type="radio" name="interest" value="Tester">Tester</label>
+</div></fieldset>
+<div class="f"><label for="p-notes">Notes</label><textarea id="p-notes" name="notes" placeholder="Custom colors, questions, anything"></textarea></div>
+<p class="err" id="pre-err" role="alert"></p>
+<button class="cbtn wht" type="submit" style="box-shadow:5px 5px 0 #000">Join the list</button>
+<p class="small">Your signup goes to Oli Black on WhatsApp, and it's only used for the Blu case list.</p>
+</form>
+<div class="ok" id="pre-ok" role="status" tabindex="-1">
+<h3>You're almost on the list!</h3>
+<p>We opened WhatsApp with your signup filled in. <b>Tap Send in WhatsApp to finish your signup.</b></p>
+<p><a class="cbtn wht" id="pre-wa" href="#" target="_blank" rel="noopener">Open WhatsApp to send</a></p>
+<p class="small">WhatsApp didn't open? Tap the button above.</p>
 </div>
-</div></section>
-
-<section id="ftcoins"><div class="in two">
-<div class="txt">
-<h2>Get your coins</h2>
-<ol class="steps">
-<li><i>1</i>Open your crypto wallet, or make your first one.</li>
-<li class="warn"><i>!</i>Never share your secret words.</li>
-<li><i>2</i>Send me your wallet address.</li>
-<li><i>3</i>I send you 3 free coins.</li>
-</ol>
-<p class="lede">Use <b>2</b> at the fortune teller. Keep <b>1</b> for later. There are only so many.</p>
-<a class="btn" href="https://wa.me/15595710760?text=Hi%20Oli%20Black%2C%20I%20want%20my%20Blu%20Dog%20Coins.%20" target="_blank" rel="noopener">Message me</a>
 </div>
-<video class="vid" controls playsinline preload="metadata" poster="img/coins-how-to-poster.jpg" width="1080" height="1080"><source src="img/coins-how-to.mp4" type="video/mp4"></video>
-</div></section>
-
-<section id="ftshow"><div class="in">
-<h2>Show me how</h2>
-<p class="lede">Open a MetaMask wallet, get your 3 free coins, and visit oliblack.xyz.</p>
-<video class="vid" controls playsinline preload="metadata" poster="img/metamask-how-to-poster.jpg" width="1080" height="1080"><source src="img/metamask-how-to.mp4" type="video/mp4"></video>
+<div class="side">
+<div class="box blk"><h3 style="font-size:26px;font-weight:900;margin:0 0 8px">How it works</h3><p class="small" style="color:#fff">1. Fill in the form.<br>2. WhatsApp opens with your signup.<br>3. Tap Send. You're on the list.</p></div>
+<div class="box blk"><h3 style="font-size:26px;font-weight:900;margin:0 0 8px">Spread the word</h3>
+<div class="share"><button type="button" id="share2">Share</button><a id="sh-wa" href="#" target="_blank" rel="noopener">WhatsApp</a><a id="sh-x" href="#" target="_blank" rel="noopener">X</a><a id="sh-fb" href="#" target="_blank" rel="noopener">Facebook</a></div>
+<p class="tags" style="margin-top:12px">#TeamBlu #OliBlack #BluDogCoin</p><span id="shared2" role="status" class="small"></span></div>
+</div>
 </div></section>
 <div class="chk"></div>
 
-<section class="hero">
-<img src="img/drawing-board.svg" width="1550" height="1720" alt="The Blu husky logo, by Oli Black, on a gray panel with warped pieces of a phone around it">
-<div class="txt">
-<h1>Oli Black</h1>
-<p>Welcome to my drawing board. Three projects, one dog. His name is Blu.</p>
-<div class="go"><a class="btn" href="#assistant">Assistant One</a><a class="btn bd" href="#bludorant">BLUDORANT</a><a class="btn" href="#coin">Blu Dog Coin</a></div>
+<section class="sect" id="giveaway"><div class="cx signup">
+<div class="box pink">
+<h2>Possible <span style="color:#000">giveaway</span></h2>
+<p class="small" style="margin:0 0 18px">We may give away a Blu case. Sign up to hear first if it happens. No purchase needed. No tokens, no wallet, no gas fees.</p>
+<form class="cf" id="give" novalidate>
+<div class="two2">
+<div class="f"><label for="g-name">Name</label><input id="g-name" name="name" type="text" autocomplete="name" required></div>
+<div class="f"><label for="g-phone">Phone or WhatsApp</label><input id="g-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required></div>
 </div>
-</section>
+<div class="f"><label for="g-city">City</label><input id="g-city" name="city" type="text" autocomplete="address-level2" required></div>
+<p class="err" id="give-err" role="alert"></p>
+<button class="cbtn wht" type="submit" style="box-shadow:5px 5px 0 #000">Sign me up</button>
+<p class="small">Signing up is only interest. It isn't an entry and there are no rules or prizes yet.</p>
+</form>
+<div class="ok" id="give-ok" role="status" tabindex="-1">
+<h3>Almost done!</h3>
+<p>We opened WhatsApp with your giveaway signup. <b>Tap Send in WhatsApp to finish your signup.</b></p>
+<p><a class="cbtn wht" id="give-wa" href="#" target="_blank" rel="noopener">Open WhatsApp to send</a></p>
+</div>
+</div>
+<div class="side">
+<figure class="shot"><img src="img/case/rolling.jpg" width="1200" height="1500" loading="lazy" alt="The Blu case tipped back on its two wheels with the pull handle up">
+<figcaption class="dis">Images are representative of the planned build. Final production appearance and specifications may vary slightly.</figcaption></figure>
+</div>
+</div></section>
 <div class="chk"></div>
+
+<div class="more" id="more">
+<div class="cx"><h2 class="moreh">More from Oli Black</h2></div>
 
 <section id="assistant"><div class="in two">
 <div class="txt">
@@ -384,14 +529,15 @@ body{background:url(img/stars.svg) 0 0/640px 640px,linear-gradient(165deg,var(--
 <img class="tall" style="--r:.466" src="img/phone.jpg" alt="The Blu logo as a phone wallpaper">
 </div>
 </div></section>
+</div><!-- /more -->
 </main>
 
 <footer><div class="chk"></div><div class="in">
 <img src="img/logo-white.png" alt="Blu logo">
 <p>Oli Black XYZ<small>© 2026 Oli Black. All rights reserved.</small></p>
-<nav aria-label="Footer"><a href="#assistant">Assistant One</a><a class="bd" href="#bludorant">BLUDORANT</a><a href="#coin">Blu Dog Coin</a></nav>
+<nav aria-label="Footer"><a href="#case">The Blu case</a><a href="#assistant">Assistant One</a><a class="bd" href="#bludorant">BLUDORANT</a><a href="#coin">Blu Dog Coin</a></nav>
 <div class="reach"><b>Contact</b><a href="mailto:info@bludogcoin.xyz?subject=Oli%20Black%20XYZ">info@bludogcoin.xyz</a><a class="msg" href="https://wa.me/15595710760?text=Hi%20Oli%20Black%2C%20I%20found%20you%20at%20oliblack.xyz.%20" target="_blank" rel="noopener">Message me on WhatsApp</a><button type="button" id="share">Share this site</button><span id="shared" role="status"></span></div>
-</div></footer>
+</div><div class="stampcorner"><img src="img/case/blu-stamp.png" width="128" height="128" alt="Blu stamp"></div></footer>
 <script>
 {
 const sec=document.getElementById('bludorant'),btns=[...sec.querySelectorAll('[data-c]')];
@@ -406,27 +552,48 @@ btns.forEach(b=>b.addEventListener('click',()=>{
 <script>
 document.getElementById('share').addEventListener('click',async()=>{
  const url='https://oliblack.xyz/',say=document.getElementById('shared');say.textContent='';
- if(navigator.share){try{await navigator.share({title:'Oli Black',text:'Assistant One, BLUDORANT and Blu Dog Coin.',url});return}catch(e){if(e.name==='AbortError')return}}
+ if(navigator.share){try{await navigator.share({title:'Oli Black',text:'The Blu case by Oli Black. Join the pre-order list. #TeamBlu #OliBlack #BluDogCoin',url});return}catch(e){if(e.name==='AbortError')return}}
  try{await navigator.clipboard.writeText(url);say.textContent='Link copied'}catch(e){say.textContent='Copy this link: '+url}
 });
 </script>
 <script src="tv.js"></script>
 <script>
+// Pre-order interest list and giveaway signup (Dec 31, 2026).
+// The site is a plain GitHub page, so each signup goes to Oli Black as a filled-in WhatsApp message
+// (his pick). A copy is also kept on the visitor's own device. No tokens, no wallet, no payment.
 {
-  const need = 2; let n = 0;
-  const $ = id => document.getElementById(id);
-  const drop = $('ftdrop'), reset = $('ftreset'), count = $('ftcount'), future = $('ftfuture');
-  const show = () => {
-    for (let k = 1; k <= need; k++) $('fts' + k).classList.toggle('full', k <= n);
-    count.textContent = n + ' of ' + need;
-    drop.disabled = n >= need; reset.hidden = n === 0; future.hidden = n < need;
-  };
-  drop.addEventListener('click', () => {
-    if (n >= need) return; n++; show();
-    if (n === need) setTimeout(() => future.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start'}), 650);
-  });
-  reset.addEventListener('click', () => { n = 0; show(); $('fortune').scrollIntoView(); });
-  show();
+const WA='15595710760';
+const val=(f,n)=>{const e=f.elements[n];if(!e)return'';if(e instanceof RadioNodeList)return e.value||'';return(e.value||'').trim()};
+function setup(id,title,fields){
+ const f=document.getElementById(id),err=document.getElementById(id+'-err'),ok=document.getElementById(id+'-ok'),wa=document.getElementById(id+'-wa');
+ f.addEventListener('submit',e=>{
+  e.preventDefault();err.textContent='';
+  const d={};fields.forEach(([k])=>d[k]=val(f,k));
+  const miss=fields.filter(([k,,req])=>req&&!d[k]).map(([,l])=>l);
+  if(miss.length){err.textContent='Please fill in: '+miss.join(', ')+'.';const first=fields.find(([k,,req])=>req&&!d[k]);if(first)f.elements[first[0]].focus();return}
+  if(d.phone&&d.phone.replace(/\D/g,'').length<7){err.textContent='Please check your phone or WhatsApp number.';f.elements.phone.focus();return}
+  const lines=[title].concat(fields.filter(([k])=>d[k]).map(([k,l])=>l+': '+d[k])).concat(['#TeamBlu #OliBlack']);
+  const url='https://wa.me/'+WA+'?text='+encodeURIComponent(lines.join('\n'));
+  try{const all=JSON.parse(localStorage.getItem('blu-signups')||'[]');all.push({form:id,at:new Date().toISOString(),...d});localStorage.setItem('blu-signups',JSON.stringify(all))}catch(x){}
+  wa.href=url;
+  f.hidden=true;ok.classList.add('show');ok.focus();ok.scrollIntoView({block:'center'});
+  try{window.open(url,'_blank','noopener')}catch(x){}
+ });
+}
+setup('pre','Blu case pre-order list',[['name','Name',1],['phone','Phone/WhatsApp',1],['city','City',1],['plays','Plays at',0],['films','Films training',0],['interest','Interest',0],['notes','Notes',0]]);
+setup('give','Blu case giveaway signup',[['name','Name',1],['phone','Phone/WhatsApp',1],['city','City',1]]);
+
+const site='https://oliblack.xyz/',say='The Blu case by Oli Black. Join the pre-order list. #TeamBlu #OliBlack #BluDogCoin';
+document.getElementById('sh-wa').href='https://wa.me/?text='+encodeURIComponent(say+' '+site);
+document.getElementById('sh-x').href='https://x.com/intent/post?text='+encodeURIComponent(say)+'&url='+encodeURIComponent(site);
+document.getElementById('sh-fb').href='https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(site);
+async function share(out){
+ out.textContent='';
+ if(navigator.share){try{await navigator.share({title:'The Blu case by Oli Black',text:say,url:site});return}catch(e){if(e.name==='AbortError')return}}
+ try{await navigator.clipboard.writeText(say+' '+site);out.textContent='Link copied'}catch(e){out.textContent='Copy this link: '+site}
+}
+document.getElementById('share2').addEventListener('click',()=>share(document.getElementById('shared2')));
+window.__bluShare=share;
 }
 </script>
 </body>
