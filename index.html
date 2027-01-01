@@ -579,6 +579,8 @@ document.getElementById('share').addEventListener('click',async()=>{
 // (his pick). A copy is also kept on the visitor's own device. No tokens, no wallet, no payment.
 {
 const WA='15599937799';
+// Google Sheet copy of each signup (Website Test sheet). Empty = off.
+const SHEET='https://script.google.com/macros/s/AKfycbzyTxQR8vxWqkouV7uv4uC2Dz1_DdtT2U-wCbEW9sLFRKaqVKoxbdmA-v37jIwo9QRP/exec';
 const t=s=>window.bluT?window.bluT(s):s;
 const val=(f,n)=>{const e=f.elements[n];if(!e)return'';if(e instanceof RadioNodeList)return e.value||'';return(e.value||'').trim()};
 function setup(id,title,fields){
@@ -592,6 +594,7 @@ function setup(id,title,fields){
   const lines=[t(title)].concat(fields.filter(([k])=>d[k]).map(([k,l])=>t(l)+': '+(k==='films'||k==='interest'?t(d[k]):d[k]))).concat(['#TeamBlu #OliBlack']);
   const url='https://wa.me/'+WA+'?text='+encodeURIComponent(lines.join('\n'));
   try{const all=JSON.parse(localStorage.getItem('blu-signups')||'[]');all.push({form:id,at:new Date().toISOString(),...d});localStorage.setItem('blu-signups',JSON.stringify(all))}catch(x){}
+  if(SHEET){try{const body=new URLSearchParams({form:id==='pre'?'Pre-order':'Giveaway',email:'',...d});fetch(SHEET,{method:'POST',mode:'no-cors',keepalive:true,body})}catch(x){}}
   wa.href=url;
   f.hidden=true;ok.classList.add('show');ok.focus();ok.scrollIntoView({block:'center'});
   try{window.open(url,'_blank','noopener')}catch(x){}
