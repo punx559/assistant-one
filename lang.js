@@ -4,6 +4,17 @@
 // Brand names stay as they are: Blu, Blu Dog, Oli Black, CASES, Assistant One, BLUDORANT, Kitty Detector, Power Hub, Blu Dog Coin.
 (function(){
 var T={
+"Two tripods that set up anywhere":"Dos tripiés que se arman donde sea",
+"The two things that make the Blu case different.":"Las dos cosas que hacen diferente al estuche Blu.",
+"Your own alarm hub on the front door, with two motion sensors, a 360 camera and a 12 volt backup battery that keeps it on. Every door and locker locks with a key.":"Tu propia central de alarma en la puerta delantera, con dos sensores de movimiento, una cámara 360 y una batería de respaldo de 12 voltios que la mantiene encendida. Cada puerta y cada casillero cierra con llave.",
+"Being designed to handle rain and road spray on a moped.":"Lo estamos diseñando para aguantar la lluvia y el agua del camino en moto.",
+"Tripods":"Tripiés",
+"Two tripods ride in the side bricks, on every case. Each stands 5 feet tall on flip-lock legs, with a ball head, a phone clamp with a side camera insert, a cue rest and a camera mount. Film your match, hold your phone or camera, and set up anywhere.":"Cada estuche trae dos tripiés guardados en los bloques de los lados. Cada uno mide 5 pies (1.5 m) de alto, con patas de seguro abatible, cabeza de bola, pinza para celular con inserto lateral para cámara, apoyo para el taco y montura para cámara. Graba tu partida, sostén tu celular o tu cámara y ármalo donde sea.",
+"On every case":"En cada estuche",
+"Security: the top front door of the Blu case open with the alarm hub mounted on it and the backup battery inside":"Seguridad: la puerta delantera de arriba del estuche Blu abierta, con la central de alarma montada y la batería de respaldo adentro",
+"Tripods: a printed tripod with a ball head, a phone clamp, a cue rest and a camera mount":"Tripiés: un tripié impreso con cabeza de bola, pinza para celular, apoyo para el taco y montura para cámara",
+"The top door holds your alarm hub: two motion sensors, a 360 camera, and a 12 volt backup battery inside to keep it on.":"La puerta de arriba lleva tu central de alarma: dos sensores de movimiento, una cámara 360 y una batería de respaldo de 12 voltios adentro para que siga encendida.",
+"Two tripods on every case. 5 feet tall, flip-lock legs, ball head, phone clamp, cue rest and camera mount. Film, stream or set up anywhere.":"Dos tripiés en cada estuche. 5 pies (1.5 m) de alto, patas de seguro abatible, cabeza de bola, pinza para celular, apoyo para el taco y montura para cámara. Graba, transmite o ármalo donde sea.",
 // top of the page
 "The case":"El estuche","Modules":"Módulos","Models":"Modelos","Giveaway":"Sorteo","More":"Más","Pre-order list":"Lista de preventa",
 "Free preview: no token, no wallet, no gas fees. Look around.":"Vista previa gratis: sin token, sin wallet, sin comisiones de gas. Échale un vistazo.",
@@ -127,6 +138,7 @@ var T={
 };
 // headings with a colored word inside: swapped whole, keyed by their English text
 var H={
+"Security first. Tripods everywhere.":"Seguridad primero. <em>Tripiés donde sea.</em>",
 "The Blu case":"El estuche <em>Blu</em>",
 "Our design. Our build.":"Nuestro diseño. <em>Nuestra construcción.</em>",
 "The modules":"Los <em>módulos</em>",
