@@ -288,6 +288,7 @@ form.cf[hidden]{display:none}
 @media(min-width:600px) and (max-width:900px){.mgrid,.views{grid-template-columns:repeat(2,minmax(0,1fr))}}
 footer nav{flex-wrap:wrap;gap:4px 18px}
 
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 </style>
 </head>
 <body>
@@ -380,7 +381,8 @@ footer nav{flex-wrap:wrap;gap:4px 18px}
 <form class="cf" id="pre" novalidate>
 <div class="two2">
 <div class="f"><label for="p-name">Name</label><input id="p-name" name="name" type="text" autocomplete="name" required></div>
-<div class="f"><label for="p-phone">Phone or WhatsApp</label><input id="p-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required></div>
+<div class="f"><label for="p-email">Email</label><input id="p-email" name="email" type="email" autocomplete="email" inputmode="email"></div>
+<div class="f"><label for="p-phone">Phone or WhatsApp</label><input id="p-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel"></div>
 <div class="f"><label for="p-city">City</label><input id="p-city" name="city" type="text" autocomplete="address-level2" required></div>
 <div class="f"><label for="p-plays">Where do you play?</label><input id="p-plays" name="plays" type="text" placeholder="Pool hall or league"></div>
 </div>
@@ -391,19 +393,21 @@ footer nav{flex-wrap:wrap;gap:4px 18px}
 <label><input type="radio" name="interest" value="Base">Base</label><label><input type="radio" name="interest" value="Alarm">Alarm</label><label><input type="radio" name="interest" value="Tester">Tester</label>
 </div></fieldset>
 <div class="f"><label for="p-notes">Notes</label><textarea id="p-notes" name="notes" placeholder="Custom colors, questions, anything"></textarea></div>
+<p class="small" style="margin:0 0 10px">Email or phone, whichever you like. You only need one.</p>
+<div class="hp" aria-hidden="true"><label>Website<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
 <p class="err" id="pre-err" role="alert"></p>
 <button class="cbtn wht" type="submit" style="box-shadow:5px 5px 0 #000">Join the list</button>
-<p class="small">Your signup goes to Oli Black on WhatsApp, and it's only used for the Blu case list.</p>
+<p class="small">Your signup goes straight to Oli Black, and it's only used for the Blu case list.</p>
 </form>
 <div class="ok" id="pre-ok" role="status" tabindex="-1">
-<h3>You're almost on the list!</h3>
-<p>We opened WhatsApp with your signup filled in. <b>Tap Send in WhatsApp to finish your signup.</b></p>
-<p><a class="cbtn wht" id="pre-wa" href="#" target="_blank" rel="noopener">Open WhatsApp to send</a></p>
-<p class="small">WhatsApp didn't open? Tap the button above.</p>
+<h3>You're on the list!</h3>
+<p>Thanks. Oli Black has your signup. <b>You don't need to do anything else.</b></p>
+<p class="small">Want to say hi on WhatsApp too? That's up to you.</p>
+<p><a class="cbtn wht" id="pre-wa" href="#" target="_blank" rel="noopener">Message Oli on WhatsApp</a></p>
 </div>
 </div>
 <div class="side">
-<div class="box blk"><h3 style="font-size:26px;font-weight:900;margin:0 0 8px">How it works</h3><p class="small" style="color:#fff">1. Fill in the form.<br>2. WhatsApp opens with your signup.<br>3. Tap Send. You're on the list.</p></div>
+<div class="box blk"><h3 style="font-size:26px;font-weight:900;margin:0 0 8px">How it works</h3><p class="small" style="color:#fff">1. Fill in the form.<br>2. Tap Join the list.<br>3. You're on the list. WhatsApp is optional.</p></div>
 <div class="box blk"><h3 style="font-size:26px;font-weight:900;margin:0 0 8px">Spread the word</h3>
 <div class="share"><button type="button" id="share2">Share</button><a id="sh-wa" href="#" target="_blank" rel="noopener">WhatsApp</a><a id="sh-x" href="#" target="_blank" rel="noopener">X</a><a id="sh-fb" href="https://www.facebook.com/810076238861168" target="_blank" rel="noopener">Facebook</a></div>
 <p class="tags" style="margin-top:12px">#TeamBlu #OliBlack #BluDogCoin</p><span id="shared2" role="status" class="small"></span></div>
@@ -418,17 +422,21 @@ footer nav{flex-wrap:wrap;gap:4px 18px}
 <form class="cf" id="give" novalidate>
 <div class="two2">
 <div class="f"><label for="g-name">Name</label><input id="g-name" name="name" type="text" autocomplete="name" required></div>
-<div class="f"><label for="g-phone">Phone or WhatsApp</label><input id="g-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required></div>
-</div>
+<div class="f"><label for="g-email">Email</label><input id="g-email" name="email" type="email" autocomplete="email" inputmode="email"></div>
+<div class="f"><label for="g-phone">Phone or WhatsApp</label><input id="g-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel"></div>
 <div class="f"><label for="g-city">City</label><input id="g-city" name="city" type="text" autocomplete="address-level2" required></div>
+</div>
+<p class="small" style="margin:0 0 10px">Email or phone, whichever you like. You only need one.</p>
+<div class="hp" aria-hidden="true"><label>Website<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
 <p class="err" id="give-err" role="alert"></p>
 <button class="cbtn wht" type="submit" style="box-shadow:5px 5px 0 #000">Sign me up</button>
 <p class="small">Signing up is only interest. It isn't an entry and there are no rules or prizes yet.</p>
 </form>
 <div class="ok" id="give-ok" role="status" tabindex="-1">
-<h3>Almost done!</h3>
-<p>We opened WhatsApp with your giveaway signup. <b>Tap Send in WhatsApp to finish your signup.</b></p>
-<p><a class="cbtn wht" id="give-wa" href="#" target="_blank" rel="noopener">Open WhatsApp to send</a></p>
+<h3>You're signed up!</h3>
+<p>Thanks. You'll hear first if the giveaway happens. <b>You don't need to do anything else.</b></p>
+<p class="small">Want to say hi on WhatsApp too? That's up to you.</p>
+<p><a class="cbtn wht" id="give-wa" href="#" target="_blank" rel="noopener">Message Oli on WhatsApp</a></p>
 </div>
 </div>
 <div class="side">
@@ -572,36 +580,50 @@ document.getElementById('share').addEventListener('click',async()=>{
 });
 </script>
 <script src="tv.js"></script>
-<script src="lang.js?v=4"></script><script src="share.js?v=1"></script>
+<script src="lang.js?v=5"></script><script src="share.js?v=1"></script>
 <script>
-// Pre-order interest list and giveaway signup (Dec 31, 2026).
-// The site is a plain GitHub page, so each signup goes to Oli Black as a filled-in WhatsApp message
-// (his pick). A copy is also kept on the visitor's own device. No tokens, no wallet, no payment.
+// Pre-order interest list and giveaway signup (Dec 31, 2026; email + sheet Jan 1, 2027).
+// Each signup is saved to Oli Black's private Google Sheet through his own Google Apps Script web app.
+// Email or phone, one is enough. WhatsApp is an optional extra after signing up.
+// If SHEET is empty, the forms fall back to the old way: a filled-in WhatsApp message.
+// A copy is also kept on the visitor's own device. No tokens, no wallet, no payment.
 {
 const WA='15599937799';
-// Google Sheet copy of each signup (Website Test sheet). Empty = off.
-const SHEET='https://script.google.com/macros/s/AKfycbzyTxQR8vxWqkouV7uv4uC2Dz1_DdtT2U-wCbEW9sLFRKaqVKoxbdmA-v37jIwo9QRP/exec';
+const SHEET='https://script.google.com/macros/s/AKfycbxalbmhgwjhylV6j5_fLeZLOcDvfowwvYsS2vS3ghJ--9hliUY7x1VxNAdIxJsb31Q/exec';
+// Second copy to the earlier Website Test sheet (added Jan 1 by another session). Empty = off.
+const SHEET2='https://script.google.com/macros/s/AKfycbzyTxQR8vxWqkouV7uv4uC2Dz1_DdtT2U-wCbEW9sLFRKaqVKoxbdmA-v37jIwo9QRP/exec';
 const t=s=>window.bluT?window.bluT(s):s;
 const val=(f,n)=>{const e=f.elements[n];if(!e)return'';if(e instanceof RadioNodeList)return e.value||'';return(e.value||'').trim()};
 function setup(id,title,fields){
- const f=document.getElementById(id),err=document.getElementById(id+'-err'),ok=document.getElementById(id+'-ok'),wa=document.getElementById(id+'-wa');
- f.addEventListener('submit',e=>{
+ const f=document.getElementById(id),err=document.getElementById(id+'-err'),ok=document.getElementById(id+'-ok'),wa=document.getElementById(id+'-wa'),btn=f.querySelector('button[type=submit]');
+ f.addEventListener('submit',async e=>{
   e.preventDefault();err.textContent='';
   const d={};fields.forEach(([k])=>d[k]=val(f,k));
   const miss=fields.filter(([k,,req])=>req&&!d[k]).map(([,l])=>l);
   if(miss.length){err.textContent=t('Please fill in: ')+miss.map(t).join(', ')+'.';const first=fields.find(([k,,req])=>req&&!d[k]);if(first)f.elements[first[0]].focus();return}
+  if(!d.email&&!d.phone){err.textContent=t('Please add your email or your phone.');f.elements.email.focus();return}
+  if(d.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)){err.textContent=t('Please check your email.');f.elements.email.focus();return}
   if(d.phone&&d.phone.replace(/\D/g,'').length<7){err.textContent=t('Please check your phone or WhatsApp number.');f.elements.phone.focus();return}
   const lines=[t(title)].concat(fields.filter(([k])=>d[k]).map(([k,l])=>t(l)+': '+(k==='films'||k==='interest'?t(d[k]):d[k]))).concat(['#TeamBlu #OliBlack']);
   const url='https://wa.me/'+WA+'?text='+encodeURIComponent(lines.join('\n'));
   try{const all=JSON.parse(localStorage.getItem('blu-signups')||'[]');all.push({form:id,at:new Date().toISOString(),...d});localStorage.setItem('blu-signups',JSON.stringify(all))}catch(x){}
-  if(SHEET){try{const body=new URLSearchParams({form:id==='pre'?'Pre-order':'Giveaway',email:'',...d});fetch(SHEET,{method:'POST',mode:'no-cors',keepalive:true,body})}catch(x){}}
+  if(SHEET2){try{const body=new URLSearchParams({form:id==='pre'?'Pre-order':'Giveaway',...d});fetch(SHEET2,{method:'POST',mode:'no-cors',keepalive:true,body})}catch(x){}}
   wa.href=url;
+  if(!SHEET){f.hidden=true;ok.classList.add('show');ok.focus();ok.scrollIntoView({block:'center'});try{window.open(url,'_blank','noopener')}catch(x){}return}
+  btn.disabled=true;const label=btn.textContent;btn.textContent=t('Saving...');
+  let saved=false;
+  try{
+   const body=new URLSearchParams({form:id,lang:(window.bluLang?window.bluLang():'en'),website:val(f,'website'),...d});
+   const r=await fetch(SHEET,{method:'POST',body});
+   const j=await r.json();saved=!!(j&&j.ok);
+  }catch(x){saved=false}
+  btn.disabled=false;btn.textContent=label;
+  if(!saved){err.innerHTML='';err.append(t("Sorry, that didn't save. Please try again, or "));const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.textContent=t('send it on WhatsApp');err.append(a,'.');return}
   f.hidden=true;ok.classList.add('show');ok.focus();ok.scrollIntoView({block:'center'});
-  try{window.open(url,'_blank','noopener')}catch(x){}
  });
 }
-setup('pre','Blu case pre-order list',[['name','Name',1],['phone','Phone/WhatsApp',1],['city','City',1],['plays','Plays at',0],['films','Films training',0],['interest','Interest',0],['notes','Notes',0]]);
-setup('give','Blu case giveaway signup',[['name','Name',1],['phone','Phone/WhatsApp',1],['city','City',1]]);
+setup('pre','Blu case pre-order list',[['name','Name',1],['email','Email',0],['phone','Phone/WhatsApp',0],['city','City',1],['plays','Plays at',0],['films','Films training',0],['interest','Interest',0],['notes','Notes',0]]);
+setup('give','Blu case giveaway signup',[['name','Name',1],['email','Email',0],['phone','Phone/WhatsApp',0],['city','City',1]]);
 
 const site='https://oliblack.xyz/',SAY='The Blu case by Oli Black. Join the pre-order list. #TeamBlu #OliBlack #BluDogCoin';
 function links(){const say=t(SAY);
